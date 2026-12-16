@@ -1,0 +1,75 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-uitripled/0.1.0/oms-uitripled/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-uitripled/0.1.0/oms-uitripled/references/ui-primitives.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-uitripled/0.1.0/oms-uitripled/references/setup.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-uitripled/0.1.0/oms-uitripled/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-uitripled/0.1.0/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-uitripled/0.1.0/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 8,
+    "files_modified": 6,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-16T12:43:07Z",
+  "run_id": "8zLhD1AM",
+  "headless_decisions": [
+    {
+      "gate": "init.update-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: no user to prompt"
+    }
+  ],
+  "warnings": [
+    "test-report: not routed: GAP-014 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-015 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-016 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-017 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-018 (brief-scope-stale): a person edits the brief's scope globs by hand so each matches the files it meant, since update-skill does not rewrite them, and adds a `scope.include` glob for each restored file whose exports the skill documents (a `scope.exclude` one for each it leaves out), because a restored export stays only while an include glob matches no file",
+    "test-report: not routed: GAP-019 (metadata-drift): update-skill recounts `stats.exports_public_api`, `stats.exports_documented` and `stats.effective_denominator` each time it writes metadata.json, so a metadata patch to them does not hold (under `--allow-workspace-drift` it keeps the recorded public API counts and `stats.effective_denominator` instead, and for a docs-only skill the recorded `stats.effective_denominator`); Create Skill rebuilds diverging barrel counts from the source and recounts a `stats.effective_denominator` the brief's `scope.tier_a_include` set disagrees with (denominator drift), a person fixes denominator deflation on a brief with no tier A list by adding `scope.tier_a_include` to it, and documented-surface counts that differ by the `Type::method` entries the named-export count leaves out need no fix",
+    "test-report: not routed: GAP-001 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-002 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-011 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-012 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-013 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-020 (multi-denominator): no fix is needed, since the barrel and the documented surface measure different sets by design and the report records both counts",
+    "provenance: Button: located at packages/components/react-shadcn/src/ui/button.tsx:41, but no record of it there; signature not repaired",
+    "provenance: Card: located at packages/components/react-shadcn/src/ui/card.tsx:4, but no record of it there; signature not repaired",
+    "provenance: CardContent: located at packages/components/react-shadcn/src/ui/card.tsx:58, but no record of it there; signature not repaired",
+    "provenance: CardHeader: located at packages/components/react-shadcn/src/ui/card.tsx:19, but no record of it there; signature not repaired",
+    "provenance: Dialog: located at packages/components/react-shadcn/src/ui/dialog.tsx:9, but no record of it there; signature not repaired",
+    "provenance: DialogContent: located at packages/components/react-shadcn/src/ui/dialog.tsx:32, but no record of it there; signature not repaired",
+    "provenance: Input: located at packages/components/react-shadcn/src/ui/input.tsx:6, but no record of it there; signature not repaired",
+    "metadata: stats.components_registered kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.components_documented kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.props_interfaces_extracted kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.components_unique kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.demo_files_excluded kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.design_variants kept from an earlier run; check it still describes this run's counts",
+    "provenance: 18 orphaned entries, in the provenance map and not in metadata exports[]: Component, ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection"
+  ]
+}

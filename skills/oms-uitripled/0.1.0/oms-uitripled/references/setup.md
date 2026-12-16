@@ -3,6 +3,7 @@
 ## Contents
 
 - [ThemeProvider](#themeprovider)
+- [THEME_STORAGE_KEY](#theme_storage_key)
 - [useTheme](#usetheme)
 - [UILibraryProvider](#uilibraryprovider)
 - [useUILibrary](#useuilibrary)
@@ -35,7 +36,28 @@ import { ThemeProvider } from "@/components/theme-provider";
 - `attribute="class"` — toggles `.dark` / `.light` class on the `html` element
 - `enableSystem` — respects `prefers-color-scheme`
 - `disableTransitionOnChange={false}` — animated theme transitions enabled
-- `storageKey="uitripled-theme"` — constant is exported as `THEME_STORAGE_KEY`
+- `storageKey="uitripled-theme"` — constant is exported as `THEME_STORAGE_KEY` (see [THEME_STORAGE_KEY](#theme_storage_key))
+
+## THEME_STORAGE_KEY
+
+**Source:** `packages/components/react-shadcn/src/components/theme-provider.tsx`
+**Provenance:** `[SRC:packages/components/react-shadcn/src/components/theme-provider.tsx:L11]`
+
+```ts
+export const THEME_STORAGE_KEY = "uitripled-theme";
+```
+
+The theme's storage key: `ThemeProvider` passes it to the `next-themes` provider as its `storageKey`, and no prop changes it `[SRC:packages/components/react-shadcn/src/components/theme-provider.tsx:L26]`. Import it from the same file as `ThemeProvider` when your own code needs that key, instead of repeating the string, as `theme-provider.tsx` does when it renders the `next-themes` provider `[SRC:packages/components/react-shadcn/src/components/theme-provider.tsx:L3]`:
+
+```tsx
+"use client";
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import { THEME_STORAGE_KEY } from "@/components/theme-provider";
+
+<NextThemesProvider attribute="class" storageKey={THEME_STORAGE_KEY} enableSystem>
+  {children}
+</NextThemesProvider>
+```
 
 ## useTheme
 

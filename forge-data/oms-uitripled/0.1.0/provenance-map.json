@@ -6,7 +6,7 @@
   "source_commit": "a5ffb45be05335d2c547436664cfbfb8c22d04df",
   "source_ref": "HEAD",
   "generated_at": "2026-04-11T00:00:00Z",
-  "last_update": "2026-11-02T19:35:59Z",
+  "last_update": "2026-12-16T12:40:15Z",
   "update_type": "gap-driven",
   "update_operations": [
     {
@@ -69,8 +69,6 @@
       "export_name": "THEME_STORAGE_KEY",
       "export_type": "const",
       "source_library": "@uitripled/react-shadcn",
-      "params": [],
-      "return_type": "string",
       "source_file": "packages/components/react-shadcn/src/components/theme-provider.tsx",
       "source_line": 11,
       "confidence": "T1-low",
@@ -3949,11 +3947,88 @@
       "extraction_method": "source-read",
       "ast_node_type": null,
       "signature_source": "T1-low"
+    },
+    {
+      "export_name": "Button",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/button.tsx",
+      "source_line": 41,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "Card",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/card.tsx",
+      "source_line": 4,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "CardContent",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/card.tsx",
+      "source_line": 58,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "CardHeader",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/card.tsx",
+      "source_line": 19,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "Dialog",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/dialog.tsx",
+      "source_line": 9,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "DialogContent",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/dialog.tsx",
+      "source_line": 32,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
+    },
+    {
+      "export_name": "Input",
+      "export_type": "const",
+      "source_library": "@uitripled/react-shadcn",
+      "source_file": "packages/components/react-shadcn/src/ui/input.tsx",
+      "source_line": 6,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "signature_source": "T1-low"
     }
   ],
-  "test_report_run_id": "20261102T190559Z-00c1915d",
-  "files_changed": 203,
-  "exports_affected": 291,
+  "test_report_run_id": "20261216T115004Z-159143e1",
+  "files_changed": 5,
+  "exports_affected": 8,
   "confidence_tier": "Deep",
   "manual_sections_preserved": 4
 }
