@@ -4,7 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.2/oms-cognee/context-snippet.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-storybook-react-vite/10.3.5/oms-storybook-react-vite/context-snippet.md"
     },
     {
       "type": "config",
@@ -17,15 +17,15 @@
   ],
   "summary": {
     "skills": [
-      "oms-cognee"
+      "oms-storybook-react-vite"
     ],
-    "always_on_tokens": 928,
+    "always_on_tokens": 950,
     "on_trigger_tokens": {
-      "oms-cognee": 15282
+      "oms-storybook-react-vite": 4559
     }
   },
-  "timestamp": "2026-12-16T13:18:22Z",
-  "run_id": "vbzjW9SQ",
+  "timestamp": "2026-12-16T13:23:43Z",
+  "run_id": "4w4j5cNY",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",
@@ -35,10 +35,10 @@
       "evidence": {
         "test_results": [
           {
-            "skill": "oms-cognee",
+            "skill": "oms-storybook-react-vite",
             "verdict": "pass",
-            "score": 99,
-            "report": "test-report-oms-cognee-20261216T115006Z-5b076bc7.md"
+            "score": 100,
+            "report": "test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md"
           }
         ]
       }
@@ -51,7 +51,6 @@
     }
   ],
   "warnings": [
-    "gotchas_left_off: oms-cognee: **Gotchas left off the line:** top-level `cognee.pipelines` is `cognee.modules.pipelines`; `from cognee.pipelines import run_pipeline` gives the lightweight runner, not the dataset-aware orchestrator (SKILL.md `## Deprecations & Gotchas`); search() now defaults to HYBRID_COMPLETION (pin query_type when the result shape matters) (SKILL.md `## Deprecations & Gotchas`); a blocking remember() raises CognifyFailedError on failure; status \"errored\" appears only with run_in_background=True or raise_on_error=False (SKILL.md `## Deprecations & Gotchas`); cognee.agent_memory requires the wrapped function to be async (a sync one raises CogneeValidationError) (SKILL.md `## Deprecations & Gotchas`); a bare cognee.serve() runs the Auth0 device flow only when a device client ID is configured, else raises CogneeConfigurationError (SKILL.md `## Deprecations & Gotchas`); visualize_graph HTML embeds session history by default: pass include_session_events=False before sharing the file (SKILL.md `## Deprecations & Gotchas`); cognee.start_ui is sync and needs pid_callback (SKILL.md `## Deprecations & Gotchas`); cognee.start_visualization_server is a module, not a function: call cognee.start_visualization_server.visualization_server(port) (SKILL.md `## Deprecations & Gotchas`); `prune.prune_data()`, `prune.prune_system()`, `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call (Quick Start). The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most.",
-    "gotchas_dropped_stale: oms-cognee: **Stale gotchas dropped:** the prior 8-pitfall value (run_startup_migrations GONE; search() HYBRID_COMPLETION default; low_level not top-level; bare serve() Auth0 device flow; agent_memory`s save_traces is now save_session_traces; cognee.delete DEPRECATED since v0.3.9; start_ui sync with pid_callback; add/cognify/search/... are async), dropped because the line`s 3 slots went to current gotchas, and because it joins several pitfalls that no single place of SKILL.md states whole. A dropped pitfall comes back only as a new gotcha: state one still relevant by hand as a bullet under a gotchas heading in SKILL.md, between MANUAL markers, then re-run export."
+    "gotchas_carried: oms-storybook-react-vite: Gotchas preserved from prior export (one-cycle carry-forward): v10 consolidates @storybook/* sub-packages into one `storybook` package — imports changed (storybook/test, storybook/preview-api, storybook/theming); training data still shows old @storybook/test imports; CSF2 default-export stories are invalid v10 style — use CSF3 named exports with `satisfies Meta<typeof X>`; import composeStories/setProjectAnnotations from `@storybook/react-vite` — storybook/preview-api`s composeStories is core`s renderer-agnostic form and requires a globalConfig argument. They will be DROPPED on the next export unless the current SKILL.md states them and no place in it contradicts them with another version or name, except one that joins several pitfalls, such as a whole older line, which is dropped unless one bullet of a section whose heading names gotchas, pitfalls, caveats, warnings, deprecations, migration, breaking changes or import corrections, one `## Key API Summary` row whose purpose says deprecated or removed, or the Quick Start`s one async requirement states it whole. Review now if they are still applicable. For one that joins several pitfalls in a single skill, run update-skill (`@Ferris US oms-storybook-react-vite`, without `--detect-only` or `--dry-run`) before the next export, even when the source has not changed: it restates in SKILL.md, as a gotchas bullet, each of its pitfalls that SKILL.md still states with a citation, and the next export keeps on the line as many of those as its 3 slots hold, naming the rest as left off."
   ]
 }

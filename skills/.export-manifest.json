@@ -53,7 +53,7 @@
           "ides": [
             "claude-code"
           ],
-          "last_exported": "2026-11-02",
+          "last_exported": "2026-12-16",
           "status": "active"
         }
       }
@@ -71,5 +71,5 @@
       }
     }
   },
-  "updated_at": "2026-12-16T13:17:38.821861+00:00"
+  "updated_at": "2026-12-16T13:23:21.995394+00:00"
 }
