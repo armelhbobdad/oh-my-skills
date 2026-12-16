@@ -343,3 +343,60 @@
 
 - Active symlink: active_symlink_update: ok (1.6.14); verify: ok (1.6.14)
 - Workspace clone: not moved (gap-driven: the repair read the pinned commit 4fb106d, which the clone already holds)
+
+## Update Operation: 2026-12-16
+
+**Trigger:** test report 20261216T173613Z-6eaf8ab6 (interactive, `--from-test-report`, SKF 14.0.2)
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 4fb106d3 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 2 (gap-driven: 4 of the test report's 54 gaps translated, GAP-001 (recall) and GAP-002 (search) as MODIFIED_EXPORT, GAP-052 (search) and GAP-053 (recall) as STRUCTURAL_FIX; 50 not routed)
+
+### Merge Results
+- Exports updated: 2 (recall and search, re-documented from their T1 records at the pinned commit; every signature the skill documents for them already equals those records, so no text changed)
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 2
+- Conflicts resolved: 0
+- Gotchas restated: 0
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: {"resolved_count": 0, "files_scanned": 0, "signature_files_scanned": 2, "exports_matched": 0, "tier": "Deep"}
+
+### Repairs Applied
+- Structural fixes: {"gap_id": "GAP-052", "summary": "Edit references/core-workflow.md:64: its call `search(node_name=...)` passes no `query_text`, which the declaration at cognee/api/v1/search/search.py:45 requires (no default). Take the form of SKILL.md:135, `search(query_text, query_type=SearchType.HYBRID_COMPLETION, ...) -> list[SearchResult]`, which agrees with cognee/api/v1/search/search.py:45: write the call with its required first argument, e.g. `search(query_text, node_name=[...])`.", "file": "references/core-workflow.md", "line": 64}
+- Structural fixes: {"gap_id": "GAP-053", "summary": "Edit references/core-workflow.md:64: its call `recall(node_name=...)` passes no `query_text`, which the declaration at cognee/api/v1/recall/recall.py:620 requires (no default). Take the form of SKILL.md:158, `recall(query_text: str, query_type: SearchType | None = None, *, ...) -> list[RecallResponse]`, which agrees with cognee/api/v1/recall/recall.py:620: write the call with its required first argument, e.g. `recall(query_text, node_name=[...])`.", "file": "references/core-workflow.md", "line": 64}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: WARN (quality score 90/100: frontmatter 30, description 30, body 10, links 10, file 10; 0 errors, 1 warning: body.max_tokens, body token estimate 7406 exceeds max 5000; --fix changed nothing; body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: PASS (110/110 entries, 109 exports; 0 missing/orphaned/stale; 0 citation findings (1374 citations scanned, 200 matched); fix and relabel changed nothing; 78 node kinds checked; 3 module/alias line checks skipped)
+- Diff: SKIP (gap-driven: no previous version folder)
+- Security: PASS (the built-in checks found nothing in 7 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: —
+- Original description preserved: —
+- Notes: —
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: —
+- Notes: No trigger fired: the repair edited only references/core-workflow.md line 64, so the api names, the version, the gotchas line (gotchas resolve returned the prior line, with no already-carried drop) and the quick-start and key-types anchors are unchanged.
+
+- Active symlink: active_symlink_update: ok (1.6.14); verify: ok (1.6.14)
+- Workspace clone: not moved (gap-driven: the repair read the pinned commit 4fb106d, which the clone already holds)

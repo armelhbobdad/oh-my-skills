@@ -4,7 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "skills/oms-cognee/1.6.14/oms-cognee/references/pipelines-and-datapoints.md"
+      "path": "skills/oms-cognee/1.6.14/oms-cognee/references/core-workflow.md"
     },
     {
       "type": "skill",
@@ -21,19 +21,17 @@
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 1,
+    "exports_affected": 4,
     "files_modified": 4,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-16T17:32:27Z",
-  "run_id": "RFNyTXfO",
+  "timestamp": "2026-12-16T19:46:50Z",
+  "run_id": "T0JG8Zik",
   "headless_decisions": [],
   "warnings": [
-    "test-report: not routed: GAP-039 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
-    "test-report: not routed: GAP-050 (external-validator): a person applies the SKF Skill Check diagnostic or Tessl Review suggestion to SKILL.md, or makes SKF Skill Check run again when the gap says it did not run",
-    "test-report: not routed: GAP-001 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-002 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-042 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-054 (external-validator): a person applies the SKF Skill Check diagnostic or Tessl Review suggestion to SKILL.md, or makes SKF Skill Check run again when the gap says it did not run",
     "test-report: not routed: GAP-003 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-004 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-005 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
@@ -70,15 +68,18 @@
     "test-report: not routed: GAP-036 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-037 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-038 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-039 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-040 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-041 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-042 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-043 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-044 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-045 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-046 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-047 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "test-report: not routed: GAP-048 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-049 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-050 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-051 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
     "Spec compliance: WARN (body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)"
   ]
 }

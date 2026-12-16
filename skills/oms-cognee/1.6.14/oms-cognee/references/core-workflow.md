@@ -61,7 +61,7 @@ Provenance: `[AST:cognee/api/v1/add/add.py:L51]`
 | `data` | str \| list[str] \| UploadFile \| list[UploadFile] \| DataItem \| list[DataItem] \| Any | — | yes | Content to ingest. See "Accepted data types" below. |
 | `dataset_name` | str | `DEFAULT_DATASET_NAME` (`"main_dataset"`) | no | Logical dataset for organization. `[SRC:cognee/modules/data/constants.py:L8]` |
 | `user` | User | None | no | Auth context. Uses default user if None. |
-| `node_set` | list[str] \| None | None | no | NodeSet names to tag these documents with: cognify links their documents and chunks to those NodeSet nodes, so `search(node_name=...)` / `recall(node_name=...)` can scope retrieval to them. Not access control. Re-adding an existing document without `node_set` keeps its stored tags; `[]` clears them. `[SRC:cognee/api/v1/add/add.py:L204-L208]` |
+| `node_set` | list[str] \| None | None | no | NodeSet names to tag these documents with: cognify links their documents and chunks to those NodeSet nodes, so `search(query_text, node_name=...)` / `recall(query_text, node_name=...)` can scope retrieval to them. Not access control. Re-adding an existing document without `node_set` keeps its stored tags; `[]` clears them. `[SRC:cognee/api/v1/add/add.py:L204-L208]` |
 | `vector_db_config` | dict \| None | None | no | Per-call vector DB override. |
 | `graph_db_config` | dict \| None | None | no | Per-call graph DB override. |
 | `dataset_id` | UUID \| None | None | no | Specific dataset UUID (overrides `dataset_name`); the way to write to a dataset another user shared with you. An id that matches no dataset raises `DatasetNotFoundError`. `[SRC:cognee/api/v1/add/add.py:L211-L213]` |
