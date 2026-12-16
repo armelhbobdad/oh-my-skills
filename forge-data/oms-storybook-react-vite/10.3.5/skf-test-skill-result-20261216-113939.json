@@ -1,0 +1,44 @@
+{
+  "skill": "skf-test-skill",
+  "status": "success",
+  "skill_name": "oms-storybook-react-vite",
+  "verdict": "PASS",
+  "score": 100,
+  "threshold": 80,
+  "report_path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md",
+  "next_workflow": "export-skill",
+  "exit_code": 0,
+  "halt_reason": null,
+  "outputs": [
+    {
+      "type": "report",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md"
+    }
+  ],
+  "summary": {
+    "score": 100,
+    "threshold": 80,
+    "result": "PASS",
+    "testMode": "naive",
+    "activeCategories": [
+      "exportCoverage",
+      "signatureAccuracy",
+      "typeCoverage",
+      "externalValidation"
+    ],
+    "gapCounts": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 1,
+      "Low": 0,
+      "Info": 17
+    },
+    "hardGate": "passed"
+  },
+  "runId": "20261216T105709Z-987df3c0",
+  "healthCheckDispatched": true,
+  "timestamp": "2026-12-16T11:39:39Z",
+  "run_id": "20261216T105709Z-987df3c0",
+  "headless_decisions": [],
+  "warnings": []
+}
