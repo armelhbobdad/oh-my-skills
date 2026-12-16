@@ -1,0 +1,56 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-uitripled"
+    ],
+    "always_on_tokens": 958,
+    "on_trigger_tokens": {
+      "oms-uitripled": 4452
+    }
+  },
+  "timestamp": "2026-12-16T16:17:31Z",
+  "run_id": "nRI6M5PK",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-uitripled",
+            "verdict": "pass",
+            "score": 100,
+            "report": "test-report-oms-uitripled-20261216T152720Z-768db353.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": [
+    "export_gate_warnings: oms-uitripled: Warnings for oms-uitripled (none of them stops the export): scripts/cli.js; scripts/index.ts"
+  ]
+}

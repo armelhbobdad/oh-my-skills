@@ -4,7 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.0/oms-uitripled/context-snippet.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
     },
     {
       "type": "config",
@@ -19,13 +19,13 @@
     "skills": [
       "oms-uitripled"
     ],
-    "always_on_tokens": 950,
+    "always_on_tokens": 958,
     "on_trigger_tokens": {
-      "oms-uitripled": 4311
+      "oms-uitripled": 4452
     }
   },
-  "timestamp": "2026-12-16T13:34:04Z",
-  "run_id": "mdIO6T5y",
+  "timestamp": "2026-12-16T16:17:31Z",
+  "run_id": "nRI6M5PK",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",
@@ -38,7 +38,7 @@
             "skill": "oms-uitripled",
             "verdict": "pass",
             "score": 100,
-            "report": "test-report-oms-uitripled-20261216T125524Z-df0bbcc9.md"
+            "report": "test-report-oms-uitripled-20261216T152720Z-768db353.md"
           }
         ]
       }
@@ -50,5 +50,7 @@
       "reason": "headless: auto-approve context file update"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "export_gate_warnings: oms-uitripled: Warnings for oms-uitripled (none of them stops the export): scripts/cli.js; scripts/index.ts"
+  ]
 }

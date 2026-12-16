@@ -59,9 +59,16 @@
       }
     },
     "oms-uitripled": {
-      "active_version": "0.1.0",
+      "active_version": "0.1.1",
       "versions": {
         "0.1.0": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "0.1.1": {
           "ides": [
             "claude-code"
           ],
@@ -71,5 +78,5 @@
       }
     }
   },
-  "updated_at": "2026-12-16T13:33:41.298363+00:00"
+  "updated_at": "2026-12-16T16:17:11.282444+00:00"
 }
