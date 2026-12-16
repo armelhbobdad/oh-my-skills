@@ -21,7 +21,7 @@
       }
     },
     "oms-cognee": {
-      "active_version": "1.6.2",
+      "active_version": "1.6.14",
       "versions": {
         "0.5.8": {
           "ides": [
@@ -38,6 +38,13 @@
           "status": "archived"
         },
         "1.6.2": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "1.6.14": {
           "ides": [
             "claude-code"
           ],
@@ -59,9 +66,16 @@
       }
     },
     "oms-uitripled": {
-      "active_version": "0.1.0",
+      "active_version": "0.1.1",
       "versions": {
         "0.1.0": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "0.1.1": {
           "ides": [
             "claude-code"
           ],
@@ -71,5 +85,5 @@
       }
     }
   },
-  "updated_at": "2026-12-16T13:33:41.298363+00:00"
+  "updated_at": "2026-12-16T20:33:45.809547+00:00"
 }

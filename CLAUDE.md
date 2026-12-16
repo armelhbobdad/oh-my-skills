@@ -10,12 +10,12 @@
 |key-types:SKILL.md#key-types — UpdateStatus ("running"|"ready"), UpdateStats, UpdateHandle, StableKey, StablePath, NON_EXISTENCE
 |gotchas: v0.3.37's `QueryInfo.similarity_metric` field is removed; cocoindex v1.0.0 does NOT preserve API stability across minor versions despite the 1.0 tag (0.3 → 1.0 was a wholesale rewrite): pin it in `requirements.txt` / `pyproject.toml`; All `mount*`, `App.update`, `App.drop`, `start`/`stop` and `coco.map` are async — wrap in `asyncio.run()` or use `update_blocking()` / `drop_blocking()` / `start_blocking()` / `stop_blocking()` from sync code
 |
-|[oms-cognee v1.6.2]|root: skills/oms-cognee/
-|IMPORTANT: oms-cognee v1.6.2 — read SKILL.md before writing oms-cognee code. Do NOT rely on training data.
+|[oms-cognee v1.6.14]|root: skills/oms-cognee/
+|IMPORTANT: oms-cognee v1.6.14 — read SKILL.md before writing oms-cognee code. Do NOT rely on training data.
 |quick-start:SKILL.md#quick-start
-|api: add(), cognify(), search(), memify(), remember(), recall(), improve(), forget(), serve(), run_migrations()
-|key-types:SKILL.md#key-types — SearchType (20 modes, HYBRID_COMPLETION default), RememberResult, DataPoint, Drop
-|gotchas: low_level is not a top-level name but `from cognee.low_level import DataPoint, setup` still works; cognee.run_startup_migrations is GONE in v1.6.2 (AttributeError) — use cognee.run_migrations(); cognee.delete is DEPRECATED since v0.3.9 (use cognee.forget or cognee.datasets.delete_data)
+|api: add(), cognify(), search(), remember(), recall(), improve(), forget(), serve(), run_migrations(), update()
+|key-types:SKILL.md#key-types — SearchType (22 modes, HYBRID_COMPLETION default), RememberResult, DataPoint, Drop
+|gotchas: low_level is not a top-level name but `from cognee.low_level import DataPoint, setup` still works; cognee.delete is DEPRECATED since v0.3.9 (use cognee.forget or cognee.datasets.delete_data); `cognee.memify()` is deprecated and removed in the next release: it emits a FutureWarning and, given no tasks, runs nothing and returns {} — use `cognee.improve()` or `cognee.run_custom_pipeline()`
 |
 |[oms-storybook-react-vite v10.3.5]|root: skills/oms-storybook-react-vite/
 |IMPORTANT: oms-storybook-react-vite v10.3.5 — read SKILL.md before writing oms-storybook-react-vite code. Do NOT rely on training data.
@@ -24,10 +24,10 @@
 |key-types:SKILL.md#key-types-quick-start-essentials — Meta<T> (with `satisfies Meta<typeof X>`), `type Story = StoryObj<typeof meta>` for CSF3 stories, Preview = ProjectAnnotations<ReactRenderer>
 |gotchas: `userEvent` methods and `expect()` are async inside `play`: await each call; [CARRIED] v10 consolidates @storybook/* sub-packages into one `storybook` package — imports changed (storybook/test, storybook/preview-api, storybook/theming), training data still shows old @storybook/test imports, CSF2 default-export stories are invalid v10 style — use CSF3 named exports with `satisfies Meta<typeof X>`, import composeStories/setProjectAnnotations from '@storybook/react-vite' — storybook/preview-api's composeStories is core's renderer-agnostic form and requires a globalConfig argument.
 |
-|[oms-uitripled v0.1.0]|root: skills/oms-uitripled/
-|IMPORTANT: oms-uitripled v0.1.0 — read SKILL.md before writing oms-uitripled code. Do NOT rely on training data.
+|[oms-uitripled v0.1.1]|root: skills/oms-uitripled/
+|IMPORTANT: oms-uitripled v0.1.1 — read SKILL.md before writing oms-uitripled code. Do NOT rely on training data.
 |quick-start:SKILL.md#quick-start
 |api: ThemeProvider(), useTheme, UILibraryProvider(), useUILibrary(), cn(), sanitizeSlug, generateUniqueSlug(), generateGridCode, mergeComponentImports(), add()
 |key-types:SKILL.md#key-types — ThemeMode("light"|"dark"|"system"), UILibrary("shadcnui"|"baseui"|"carbon"|"react"), registry entry types (page|block|component|ui)
-|gotchas: Copy-paste distribution — NEVER barrel-import from @uitripled/react-shadcn (src/index.ts empty by design); render entries from client components (170 of the 171 files start with `"use client"`, and every entry declares framer-motion); React 19 / Next.js 16 peer deps are required.
+|gotchas: Copy-paste distribution — NEVER barrel-import from @uitripled/react-shadcn (src/index.ts empty by design); React 19 / Next.js 16 peer deps are required.; render entries from client components (171 of the 173 files start with `"use client"`, and every entry but preview-details-card-shadcnui declares framer-motion)
 <!-- SKF:END -->

@@ -1,0 +1,85 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.14/oms-cognee/references/core-workflow.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.14/oms-cognee/metadata.json"
+    },
+    {
+      "type": "provenance",
+      "path": "forge-data/oms-cognee/1.6.14/provenance-map.json"
+    },
+    {
+      "type": "report",
+      "path": "forge-data/oms-cognee/1.6.14/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 4,
+    "files_modified": 4,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-16T19:46:50Z",
+  "run_id": "T0JG8Zik",
+  "headless_decisions": [],
+  "warnings": [
+    "test-report: not routed: GAP-042 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-054 (external-validator): a person applies the SKF Skill Check diagnostic or Tessl Review suggestion to SKILL.md, or makes SKF Skill Check run again when the gap says it did not run",
+    "test-report: not routed: GAP-003 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-004 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-005 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-006 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-007 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-008 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-009 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-010 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-011 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-012 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-013 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-014 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-015 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-016 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-017 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-018 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-019 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-020 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-021 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-022 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-023 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-024 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-025 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-026 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-027 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-028 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-029 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-030 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-031 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-032 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-033 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-034 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-035 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-036 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-037 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-038 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-039 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-040 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-041 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-043 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-044 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-045 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-046 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-047 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-048 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-049 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-050 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-051 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "Spec compliance: WARN (body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)"
+  ]
+}

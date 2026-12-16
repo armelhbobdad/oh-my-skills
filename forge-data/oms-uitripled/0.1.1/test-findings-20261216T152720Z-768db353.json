@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "run_id": "20261216T152720Z-768db353",
+  "stages": [
+    "coverage-check",
+    "coherence-check",
+    "external-validators",
+    "report"
+  ],
+  "records": [
+    {
+      "id": "GAP-001",
+      "severity": "Info",
+      "category": "observation",
+      "group": "Structural",
+      "title": "Not checked by script: Component",
+      "source": "references/types.md:93",
+      "remediation": "Correct the documentation to match the source; no script checks this.",
+      "issue": "the skill documents `Component` at `references/types.md:93` otherwise than the source: The declaration does not declare the fields `componentName?: string`, `baseuiVariants?: any[]`, `baseuiCodePath?: string` and `author?: { username: string; }` that the item lists, and it types `variants` as `Array<{ id: string; name: string; description: string; component: React.ComponentType<any>; code?: string; }>`, not `any[]` (the type argument `any` differs from the object type). (`packages/utils/src/types.ts:24`)",
+      "export": "Component",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-002",
+      "severity": "Info",
+      "category": "observation",
+      "group": "Structural",
+      "title": "Documented extra: UILibraryContextValue",
+      "source": "packages/components/react-shadcn/src/ui-library-provider.tsx:14",
+      "remediation": "No change: `UILibraryContextValue` is a documented extra, a name the source still declares at `packages/components/react-shadcn/src/ui-library-provider.tsx:14` outside the enumerated surface, and its documentation stays. Its documented signature was not checked against that declaration.",
+      "issue": "`references/setup.md:112` documents `UILibraryContextValue`, which the enumerated source API surface lacks and the source still declares",
+      "export": "UILibraryContextValue",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-003",
+      "severity": "Info",
+      "category": "observation",
+      "group": "Structural",
+      "title": "Documented extra: add",
+      "source": "packages/uitripled/src/commands/add.ts:8",
+      "remediation": "No change: `add` is a documented extra, a name the source still declares at `packages/uitripled/src/commands/add.ts:8` outside the enumerated surface, and its documentation stays. Its documented signature was not checked against that declaration.",
+      "issue": "`references/catalog.md:115` documents `add`, which the enumerated source API surface lacks and the source still declares",
+      "export": "add",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-004",
+      "severity": "Info",
+      "category": "observation",
+      "group": "Structural",
+      "title": "Documented extra: fetchComponent",
+      "source": "packages/uitripled/src/utils/registry.ts:5",
+      "remediation": "No change: `fetchComponent` is a documented extra, a name the source still declares at `packages/uitripled/src/utils/registry.ts:5` outside the enumerated surface, and its documentation stays. Its documented signature was not checked against that declaration.",
+      "issue": "`SKILL.md:198` documents `fetchComponent`, which the enumerated source API surface lacks and the source still declares",
+      "export": "fetchComponent",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-005",
+      "severity": "Medium",
+      "category": "stale-documentation",
+      "group": "Coverage",
+      "title": "Stale documentation: shadcn add",
+      "source": "SKILL.md",
+      "remediation": "Check `shadcn add` against the source and update or remove its documentation at SKILL.md: the enumerated source surface does not export it.",
+      "issue": "the skill documents `shadcn add`, which the enumerated source API surface lacks",
+      "export": "shadcn add",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-006",
+      "severity": "Medium",
+      "category": "stale-documentation",
+      "group": "Coverage",
+      "title": "Stale documentation: uitripled",
+      "source": "SKILL.md:24",
+      "remediation": "Check `uitripled` against the source and update or remove its documentation at SKILL.md:24: the enumerated source surface does not export it.",
+      "issue": "`SKILL.md:24` documents `uitripled`, which the enumerated source API surface lacks",
+      "export": "uitripled",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-007",
+      "severity": "Medium",
+      "category": "stale-documentation",
+      "group": "Coverage",
+      "title": "Stale documentation: uitripled add",
+      "source": "SKILL.md:198",
+      "remediation": "Check `uitripled add` against the source and update or remove its documentation at SKILL.md:198: the enumerated source surface does not export it.",
+      "issue": "`SKILL.md:198` documents `uitripled add`, which the enumerated source API surface lacks",
+      "export": "uitripled add",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-008",
+      "severity": "Medium",
+      "category": "brief-scope-stale",
+      "group": "Coverage",
+      "title": "stale brief scope: scope.include globs match no source file",
+      "source": "forge-data/oms-uitripled/skill-brief.yaml",
+      "remediation": "Edit `scope.include` in `forge-data/oms-uitripled/skill-brief.yaml` by hand so each glob matches the files it meant in this version of the source (update-skill does not rewrite an include glob).",
+      "issue": "the `scope.include` globs `apps/docs/app/**/page.mdx`, `apps/docs/components/demos/**` match no file in the source tested; no root export was restored",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-009",
+      "severity": "Medium",
+      "category": "metadata-drift",
+      "group": "Coverage",
+      "title": "metadata drift: barrel export counts diverge",
+      "source": "skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json",
+      "remediation": "Re-run Create Skill, which rebuilds `exports[]` and `stats.exports_public_api` in `skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json` from the source. Update Skill does not repair this drift: each time it writes the skill it recounts `stats.exports_public_api` from the source and keeps `exports[]`, adding or dropping only the names its provenance map changes, so a metadata patch does not hold.",
+      "issue": "stats.exports_public_api=454, exports[].length=311 → 31% drift",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-010",
+      "severity": "Info",
+      "category": "multi-denominator",
+      "group": "Coverage",
+      "title": "multi-denominator reporting: barrel vs documented surface",
+      "source": "skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json",
+      "remediation": "No action required: the barrel and the documented surface measure different sets by design, and the report records both counts.",
+      "issue": "barrel=454, documented=329",
+      "stage": "coverage-check"
+    },
+    {
+      "id": "GAP-011",
+      "severity": "Medium",
+      "category": "scripts-assets",
+      "group": "Coherence",
+      "title": "naive-coherence: scripts/assets directory exists but Scripts & Assets section missing",
+      "source": "SKILL.md",
+      "remediation": "Add a `## Scripts & Assets` section to SKILL.md that lists each file in `scripts/` with its purpose.",
+      "stage": "coherence-check"
+    },
+    {
+      "id": "GAP-012",
+      "severity": "Info",
+      "category": "discovery",
+      "group": "Discovery",
+      "title": "Discovery testing not performed: subagents unavailable, routing test requires isolated context",
+      "source": "SKILL.md:3",
+      "remediation": "Re-run test-skill in an environment that can spawn a subagent without file or shell tools: on Claude Code, define an agent type in .claude/agents/ whose frontmatter sets `name`, `description` and `tools: WebFetch`, then run the routing test against the SKILL.md:3 frontmatter `description` before export.",
+      "issue": "No agent type the Agent tool lists on this host is free of file and shell tools (each listed type carries Read, Bash or every tool), and the project defines none in .claude/agents/, so no isolated router could route the three realistic prompts; the main thread does not self-route, since it knows which skill is under test.",
+      "stage": "report"
+    }
+  ]
+}
