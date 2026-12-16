@@ -41,6 +41,8 @@ scope:
   - cognee/memory/entries.py
   - cognee/modules/migration/export.py
   - cognee/modules/session_lifecycle/models.py
+  - cognee/modules/conflicts/methods.py
+  - cognee/modules/conflicts/models.py
   exclude:
   - cognee/tests/**
   - cognee/infrastructure/**
@@ -163,11 +165,11 @@ scope:
   - path: scope.include
     action: corrected
     category: stale-glob
-    evidence: 'cognee/pipelines.py and cognee/modules/observability/trace_context/**
+    evidence: cognee/pipelines.py and cognee/modules/observability/trace_context/**
       matched no file at ba3631f2 (strict re-test 20261103T100018Z-79591395, GAP-064);
       they are now cognee/pipelines/** and cognee/modules/observability/trace_context.py.
       cognee/modules/search/types/SearchType.py and cognee/modules/agent_memory/decorator.py
-      were added because they define documented exports (commit 87b7590).'
+      were added because they define documented exports (commit 87b7590).
     reason: 'With every glob matching, the stale-scope guard no longer restores the
       whole cognee/__init__.py barrel, so the denominator went from 92 to 66: 26 names
       from cognee/modules/migration moved out of scope. With the 6 the brief already
@@ -178,15 +180,81 @@ scope:
   - path: cognee/migration/**, cognee/modules/migration/**
     action: promoted
     category: scope-expansion
-    evidence: exports the cognee.migration names (COGX*, GraphEdge, GraphSnapshot, the
-      *Source classes, IMPORT_MODES, build_snapshot, datapoint_registry, read_archive,
-      read_manifest, rehydrate_node) through `cognee/__init__.py` (`from . import migration`)
-    reason: 'Keep the 26 cognee.migration names measured, as the published 99.00% run
-      did: the stale-glob correction above had moved them out of scope without anyone
-      deciding to. With both globs, the barrel denominator is 92 again and only the 6
-      long-excluded names sit outside scope.include.'
+    evidence: exports the cognee.migration names (COGX*, GraphEdge, GraphSnapshot,
+      the *Source classes, IMPORT_MODES, build_snapshot, datapoint_registry, read_archive,
+      read_manifest, rehydrate_node) through `cognee/__init__.py` (`from . import
+      migration`)
+    reason: 'Keep the 26 cognee.migration names measured, as the published 99.00%
+      run did: the stale-glob correction above had moved them out of scope without
+      anyone deciding to. With both globs, the barrel denominator is 92 again and
+      only the 6 long-excluded names sit outside scope.include.'
     date: '2026-11-03'
     workflow: manual
+  - path: cognee/api/v1/memify/memify.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `memify` through `cognee/__init__.py`
+    reason: already in scope through cognee/api/v1/**; no promotion needed
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/infrastructure/session/session_node_set.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `SessionNodeSetConflictError` through `cognee/__init__.py`
+    reason: path is under a scope.exclude glob, so a promotion would not take effect;
+      widen the brief's excludes to document it
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/conflicts/methods.py
+    action: promoted
+    category: scope-expansion
+    evidence: exports `list_conflicts`, `resolve_conflict` through `cognee/__init__.py`
+    reason: new conflicts API re-exported from cognee/__init__.py at v1.6.14
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/conflicts/models.py
+    action: promoted
+    category: scope-expansion
+    evidence: exports `ConflictDetail`, `ConflictFact` through `cognee/__init__.py`
+    reason: new conflicts API re-exported from cognee/__init__.py at v1.6.14
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/pipelines/operations/pipeline.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `run_pipeline` through `cognee/__init__.py`
+    reason: already in scope through cognee/modules/pipelines/**; no promotion needed
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/pipelines/operations/run_parallel.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `run_tasks_parallel` through `cognee/__init__.py`
+    reason: already in scope through cognee/modules/pipelines/**; no promotion needed
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/pipelines/operations/run_tasks.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `run_tasks` through `cognee/__init__.py`
+    reason: already in scope through cognee/modules/pipelines/**; no promotion needed
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/modules/pipelines/tasks/task.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `Task` through `cognee/__init__.py`
+    reason: already in scope through cognee/modules/pipelines/**; no promotion needed
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: cognee/shared/utils.py
+    action: skipped
+    category: scope-expansion
+    evidence: exports `start_visualization_server` through `cognee/__init__.py`
+    reason: path is under a scope.exclude glob, so a promotion would not take effect;
+      widen the brief's excludes to document it
+    date: '2026-12-16'
+    workflow: skf-update-skill
 doc_urls:
 - url: https://docs.cognee.ai/
   label: Official cognee documentation
