@@ -1,0 +1,39 @@
+{
+  "skill": "skf-test-skill",
+  "status": "error",
+  "skill_name": "oms-cognee",
+  "verdict": "FAIL",
+  "score": null,
+  "threshold": null,
+  "report_path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.14/test-report-oms-cognee-20261216T164543Z-98c427aa.md",
+  "next_workflow": "update-skill",
+  "exit_code": 2,
+  "halt_reason": "hard-gate-blocked",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.14/test-report-oms-cognee-20261216T164543Z-98c427aa.md"
+    }
+  ],
+  "summary": {
+    "score": null,
+    "threshold": null,
+    "result": "FAIL",
+    "testMode": "naive",
+    "activeCategories": [],
+    "gapCounts": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 1,
+      "Low": 1,
+      "Info": 47
+    },
+    "hardGate": "blocked"
+  },
+  "runId": "20261216T164543Z-98c427aa",
+  "healthCheckDispatched": true,
+  "timestamp": "2026-12-16T17:20:08Z",
+  "run_id": "20261216T164543Z-98c427aa",
+  "headless_decisions": [],
+  "warnings": []
+}
