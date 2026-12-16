@@ -1,0 +1,6 @@
+# Skill Forge 12 values restored by npx bmad-module-skill-forge migrate (2026-12-16).
+[modules.skf]
+snippet_skill_root_override = "skills/"
+
+[core]
+project_name = "oh-my-skills"

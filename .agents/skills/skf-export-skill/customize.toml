@@ -1,0 +1,98 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Workflow customization surface for skf-export-skill.
+# Team overrides:     {project-root}/_bmad/custom/skf-export-skill.toml
+# Personal overrides: {project-root}/_bmad/custom/skf-export-skill.user.toml
+
+[workflow]
+
+# --- Configurable below. Overrides merge per BMad structural rules: ---
+#   scalars: override wins • arrays (persistent_facts, activation_steps_*): append
+#   arrays-of-tables with `code`/`id`: replace matching items, append new ones.
+
+# Steps SKILL.md On Activation step 3 runs once this file resolves: after
+# the config load (step 1) and the headless flag (step 2), before step 4
+# resolves the helpers and creates the run folder, and before any stage.
+# Overrides append. Use for org-wide pre-flight checks (auth, network,
+# compliance) that must precede any export work.
+
+activation_steps_prepend = []
+
+# Steps to run after activation but before the first stage executes.
+# Overrides append. Use for context loads or banner customization that
+# should run once activation completes successfully.
+
+activation_steps_append = []
+
+# Persistent facts the workflow keeps in mind for the whole run
+# (publishing standards, distribution-instruction house style, snippet
+# token-budget guardrails). Overrides append.
+#
+# Each entry is one of:
+#   - a literal sentence, e.g. "All exported skills must include a CHANGELOG entry."
+#   - a file reference prefixed with `file:`, e.g.
+#     "file:{project-root}/docs/export-policy.md" (globs supported; file
+#     contents are loaded and treated as facts).
+#   - an entry prefixed with `!`, which loads nothing and drops each earlier
+#     entry it names.
+#
+# The default below loads every project-context.md under {project-root}.
+# A `!` entry in an override drops it; to stop loading those files, set in
+# {project-root}/_bmad/custom/skf-export-skill.toml:
+#   [workflow]
+#   persistent_facts = ["!file:{project-root}/**/project-context.md"]
+
+persistent_facts = [
+  "file:{project-root}/**/project-context.md",
+]
+
+# Optional post-export hook: a shell command run from {project-root}, not an
+# instruction. When non-empty, step 5 runs
+# `<value> --result-path="<per-run result JSON>"` after it writes that file
+# (before the terminal health-check step); a --dry-run writes none and never
+# invokes it. Example, in {project-root}/_bmad/custom/skf-export-skill.toml:
+#   [workflow]
+#   on_complete = "{project-root}/scripts/publish-skill.sh"
+# Useful for downstream distribution, notification, or pipeline chaining. A
+# failure shows as a warning line in the run's output and never fails the
+# workflow.
+# Unlike BMad core, where on_complete is an instruction, this workflow hands
+# the value to the shell, so an instruction such as "run Test Skill" fails.
+# Empty = no-op (default).
+
+on_complete = ""
+
+# --- Optional override. An empty string means the default named below. ---
+
+# The snippet template step 2 fills for each skill. Default:
+# assets/snippet-format.md, a path from the skill root. Keep a house-style
+# copy outside the skill folder, which every update overwrites, and name it
+# as {project-root}/<path to the copy>. Override it to restyle the free
+# lines or add one (an owner or license line, for example). Scripts parse
+# the rest, so a copy keeps these as they are:
+#   - line 1, `[{skill-name} v{version}]|root: {skill_root}{skill-name}/`
+#     (for a stack, `[{project}-stack v{version}]|root: ...`): assemble
+#     builds each managed-section row from it and refuses a snippet whose
+#     first line differs (skipped_malformed_snippet);
+#   - line 2, which starts `|IMPORTANT:` with the skill name as its first
+#     word (a single skill's also says `writing {skill-name} code`):
+#     skf-validate-output.py checks the start, and rename-skill rewrites the
+#     name in each place;
+#   - the `|api:` label, and the `|gotchas:` label with its `; ` separator
+#     and its `[CARRIED]` marker: the rebuild helper's `gotchas` action
+#     reads them back in step 2, to rank the prior api names first and to
+#     carry gotchas forward for one export;
+#   - no line that is a bare `|`, which splits rows in the managed section.
+# Step 2 checks each draft with skf-validate-output.py --snippet-check,
+# which fails, among other things, a line 1 that does not start with the
+# skill at its metadata.json version, a blank or bare `|` line, and a
+# `SKILL.md#slug` or `references/<file>.md#slug` anchor the package has no
+# heading for; a draft that still fails after one correction stops the
+# export with exit 4 (context-rebuild-failed). The quick-start and
+# key-types lines, and the stack and integrations lines, are free to
+# change, as long as each anchor they hold resolves. The managed-section
+# format and the IDE mapping have no override: drop-skill and rename-skill
+# rebuild the same section through the shared helper, so a copy only
+# export read would put them out of step.
+
+snippet_format_path = "assets/snippet-format.md"
