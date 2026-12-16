@@ -1,0 +1,88 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/blocks-and-sections.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/catalog.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/integration.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/motion-components.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/native-components.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/types.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/ui-primitives.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/utils.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/cli.js"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/index.ts"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 51,
+    "files_modified": 15,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-16T15:21:23Z",
+  "run_id": "5XgOcg9R",
+  "headless_decisions": [],
+  "warnings": [
+    "source-version-lower: HEAD reads 0.0.1, older than 0.1.0; this update keeps the patch-version rule",
+    "metadata: stats.components_registered kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.components_documented kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.props_interfaces_extracted kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.components_unique kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.demo_files_excluded kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.design_variants kept from an earlier run; check it still describes this run's counts",
+    "gotchas_dropped_stale: **Stale gotchas dropped:** render entries from client components (170 of the 171 files start with `\"use client\"`, and every entry declares framer-motion): the line's 3 slots went to current gotchas. The pitfalls that do not join several no longer appear in the current SKILL.md, or a place in it now contradicts them with another version or name. A dropped pitfall comes back only as a new gotcha, and no update-skill run can restate it once the `|gotchas:` line update-skill reads no longer holds it: if one is still relevant and SKILL.md does not state it yet (for one that joins several pitfalls, each of them) in a bullet of a section whose heading names gotchas, pitfalls, caveats, warnings, deprecations, migration, breaking changes or import corrections (other SKILL.md prose that says it does not add it back), state it by hand in `/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md`, in such a bullet between `<!-- [MANUAL:name] -->` and `<!-- [/MANUAL:name] -->` markers so a later update keeps it, then re-run export. For one that joins several pitfalls, state it whole in one such place, or each of its pitfalls in its own.",
+    "provenance: 17 orphaned entries, in the provenance map and not in metadata.json exports[]: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection",
+    "workspace-clone-not-updated: user-instruction (this run was told to leave the shared source clones in ~/.skf/workspace/repos/ as they are, so verify-publish.md §9's advance did not run); /home/armel/.skf/workspace/repos/github.com/moumen-soliman/uitripled holds a5ffb45be05335d2c547436664cfbfb8c22d04df, so test-skill stops with workspace-drift until it holds 05d18376db775072ed61d0cab8ea184f8f527429"
+  ]
+}

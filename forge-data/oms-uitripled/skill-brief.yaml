@@ -1,89 +1,363 @@
 ---
-name: "oms-uitripled"
-version: "0.1.0"
-source_type: "source"
-source_repo: "https://github.com/moumen-soliman/uitripled"
-language: "TypeScript"
-description: "Build React 19 / Next.js 16 applications by composing pages and blocks from the uitripled shadcn/ui-style distribution. Covers the react-shadcn variant, its registry.json catalog, the uitripled CLI installer, and composition exemplars from the project's own docs site."
-forge_tier: "Deep"
-created: "2026-04-11"
-created_by: "armel"
-source_authority: "community"
+name: oms-uitripled
+version: 0.1.0
+source_type: source
+source_repo: https://github.com/moumen-soliman/uitripled
+language: TypeScript
+description: Build React 19 / Next.js 16 applications by composing pages and blocks
+  from the uitripled shadcn/ui-style distribution. Covers the react-shadcn variant,
+  its registry.json catalog, the uitripled CLI installer, and composition exemplars
+  from the project's own docs site.
+forge_tier: Deep
+created: '2026-04-11'
+created_by: armel
+source_authority: community
 scope:
-  type: "component-library"
-  registry_path: "packages/registry/registry.json"
+  type: component-library
+  registry_path: packages/registry/registry.json
   ui_variants:
-    - name: "react-shadcn"
-      package: "packages/components/react-shadcn"
+  - name: react-shadcn
+    package: packages/components/react-shadcn
   demo_patterns:
-    - "**/demo/**"
-    - "**/*-demo.tsx"
-    - "**/*.stories.*"
-    - "**/*.story.*"
+  - '**/demo/**'
+  - '**/*-demo.tsx'
+  - '**/*.stories.*'
+  - '**/*.story.*'
   include:
-    - "packages/registry/registry.json"
-    - "packages/registry/src/**"
-    - "packages/components/react-shadcn/src/**"
-    - "packages/components/react-shadcn/package.json"
-    - "packages/uitripled/src/**"
-    - "packages/uitripled/bin/**"
-    - "packages/uitripled/package.json"
-    - "packages/uitripled/README.md"
-    - "packages/utils/src/**"
-    - "packages/utils/package.json"
-    - "README.md"
-    - "apps/docs/app/**/page.tsx"
-    - "apps/docs/app/**/page.mdx"
-    - "apps/docs/components/demos/**"
+  - packages/registry/registry.json
+  - packages/registry/src/**
+  - packages/components/react-shadcn/src/**
+  - packages/components/react-shadcn/package.json
+  - packages/uitripled/src/**
+  - packages/uitripled/bin/**
+  - packages/uitripled/package.json
+  - packages/uitripled/README.md
+  - packages/utils/src/**
+  - packages/utils/package.json
+  - README.md
+  - apps/docs/app/**/page.tsx
+  - apps/docs/app/**/page.mdx
+  - apps/docs/components/demos/**
+  - packages/components/react-shadcn/src/components/native/native-action-dropdown-shadcnui.tsx
+  - packages/components/react-shadcn/src/components/native/native-marquee-shadcnui.tsx
   exclude:
-    - "**/demo/**"
-    - "**/*-demo.tsx"
-    - "**/*.stories.*"
-    - "**/*.story.*"
-    - "**/stories/**"
-    - "**/examples/**"
-    - "**/*.test.*"
-    - "**/*.spec.*"
-    - "**/tsup.config.ts"
-    - "**/tsconfig.json"
-    - "**/eslint.config.*"
-    - "**/node_modules/**"
-    - "**/dist/**"
-    - "packages/components/react-baseui/**"
-    - "packages/components/react-carbon/**"
-    - "packages/scripts/**"
-    - "packages/config/**"
-    - ".changeset/**"
-    - ".cursor/**"
-    - ".vscode/**"
-    - ".github/**"
-    - "apps/docs/app/**/layout.tsx"
-    - "apps/docs/app/**/loading.tsx"
-    - "apps/docs/app/**/error.tsx"
-    - "apps/docs/app/**/not-found.tsx"
-    - "apps/docs/app/**/route.ts"
-    - "apps/docs/app/api/**"
-    - "apps/docs/middleware.ts"
-    - "apps/docs/next.config.ts"
-    - "apps/docs/postcss.config.mjs"
-    - "apps/docs/eslint.config.mjs"
-    - "apps/docs/public/**"
-    - "apps/docs/scripts/**"
-    - "apps/docs/types/**"
-  notes: |
-    Consumption model: shadcn/ui-style CLI-driven copy-paste distribution. The registry.json + `uitripled add <name>` CLI are the primary API surface. Subpath imports exist but are a preview/fallback — agents MUST NOT generate barrel imports like `import { X } from '@uitripled/react-shadcn'`; the package's `src/index.ts` is empty by design.
-
-    Registry tiering rule: during extraction, tier entries by `type` field. `registry:page` and `registry:block` are the INDEX surface (discoverable by category/subcategory). `registry:component` is the REFERENCE surface (resolved via each entry's `registryDependencies` DAG when pages/blocks are composed).
-
-    Field semantics: distinguish `registryDependencies` (other uitripled registry entries, installed via CLI) from `dependencies` (npm packages). They must not be conflated in extracted output.
-
-    Mandatory setup entry points: `packages/components/react-shadcn/src/components/theme-provider.tsx` and `packages/components/react-shadcn/src/ui-library-provider.tsx` must be flagged as required setup before any page/block usage.
-
-    Composition exemplars: `apps/docs/app/**/page.{tsx,mdx}` and `apps/docs/components/demos/**` are NOT documentation scaffolding — they are validated compositions that teach the agent how real pages assemble registry items. Excluded: Next.js build infrastructure (layout/loading/error/route/middleware/configs/public/api).
-
-    Deferred variants: react-baseui (165 files) and react-carbon (52 files) are intentionally excluded from v1. Reason: asymmetric maturity (react-shadcn has 259 files and is the primary variant; baseui and carbon both depend on react-shadcn and are experimental). Will fork as separate skills (oms-uitripled-baseui, oms-uitripled-carbon) if demand emerges.
-
-    Version anchoring: semver 0.1.0 reflects the component package version (the CLI at packages/uitripled is separately at 1.1.0, but the CLI is delivery mechanism, not product). True identity anchors:
-      - target_commit: a5ffb45be05335d2c547436664cfbfb8c22d04df (master HEAD at brief creation)
-      - registry_content_hash (sha256): a51b64916a74283b364f5fe1b59aacd36a33134d6431565b3e2df732bff9f540
-    update-skill should diff against target_commit for identity and detect registry drift via content hash.
+  - '**/demo/**'
+  - '**/*-demo.tsx'
+  - '**/*.stories.*'
+  - '**/*.story.*'
+  - '**/stories/**'
+  - '**/examples/**'
+  - '**/*.test.*'
+  - '**/*.spec.*'
+  - '**/tsup.config.ts'
+  - '**/tsconfig.json'
+  - '**/eslint.config.*'
+  - '**/node_modules/**'
+  - '**/dist/**'
+  - packages/components/react-baseui/**
+  - packages/components/react-carbon/**
+  - packages/scripts/**
+  - packages/config/**
+  - .changeset/**
+  - .cursor/**
+  - .vscode/**
+  - .github/**
+  - apps/docs/app/**/layout.tsx
+  - apps/docs/app/**/loading.tsx
+  - apps/docs/app/**/error.tsx
+  - apps/docs/app/**/not-found.tsx
+  - apps/docs/app/**/route.ts
+  - apps/docs/app/api/**
+  - apps/docs/middleware.ts
+  - apps/docs/next.config.ts
+  - apps/docs/postcss.config.mjs
+  - apps/docs/eslint.config.mjs
+  - apps/docs/public/**
+  - apps/docs/scripts/**
+  - apps/docs/types/**
+  notes: "Consumption model: shadcn/ui-style CLI-driven copy-paste distribution. The\
+    \ registry.json + `uitripled add <name>` CLI are the primary API surface. Subpath\
+    \ imports exist but are a preview/fallback — agents MUST NOT generate barrel imports\
+    \ like `import { X } from '@uitripled/react-shadcn'`; the package's `src/index.ts`\
+    \ is empty by design.\n\nRegistry tiering rule: during extraction, tier entries\
+    \ by `type` field. `registry:page` and `registry:block` are the INDEX surface\
+    \ (discoverable by category/subcategory). `registry:component` is the REFERENCE\
+    \ surface (resolved via each entry's `registryDependencies` DAG when pages/blocks\
+    \ are composed).\n\nField semantics: distinguish `registryDependencies` (other\
+    \ uitripled registry entries, installed via CLI) from `dependencies` (npm packages).\
+    \ They must not be conflated in extracted output.\n\nMandatory setup entry points:\
+    \ `packages/components/react-shadcn/src/components/theme-provider.tsx` and `packages/components/react-shadcn/src/ui-library-provider.tsx`\
+    \ must be flagged as required setup before any page/block usage.\n\nComposition\
+    \ exemplars: `apps/docs/app/**/page.{tsx,mdx}` and `apps/docs/components/demos/**`\
+    \ are NOT documentation scaffolding — they are validated compositions that teach\
+    \ the agent how real pages assemble registry items. Excluded: Next.js build infrastructure\
+    \ (layout/loading/error/route/middleware/configs/public/api).\n\nDeferred variants:\
+    \ react-baseui (165 files) and react-carbon (52 files) are intentionally excluded\
+    \ from v1. Reason: asymmetric maturity (react-shadcn has 259 files and is the\
+    \ primary variant; baseui and carbon both depend on react-shadcn and are experimental).\
+    \ Will fork as separate skills (oms-uitripled-baseui, oms-uitripled-carbon) if\
+    \ demand emerges.\n\nVersion anchoring: semver 0.1.0 reflects the component package\
+    \ version (the CLI at packages/uitripled is separately at 1.1.0, but the CLI is\
+    \ delivery mechanism, not product). True identity anchors:\n  - target_commit:\
+    \ a5ffb45be05335d2c547436664cfbfb8c22d04df (master HEAD at brief creation)\n \
+    \ - registry_content_hash (sha256): a51b64916a74283b364f5fe1b59aacd36a33134d6431565b3e2df732bff9f540\n\
+    update-skill should diff against target_commit for identity and detect registry\
+    \ drift via content hash.\n"
+  amendments:
+  - path: apps/docs/public/llms.txt
+    action: skipped
+    reason: not public API (the lane takes in only public API the package exports);
+      the brief also excludes apps/docs/public/**, so a promotion would not take effect.
+    heuristic: llms.txt
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: apps/docs/public/llms-full.txt
+    action: skipped
+    reason: not public API (the lane takes in only public API the package exports);
+      the brief also excludes apps/docs/public/**, so a promotion would not take effect.
+    heuristic: llms-full.txt
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-action-dropdown-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeActionDropdownDemo` through `packages/components/react-shadcn/src/components/native/demo/native-action-dropdown-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-avatar-expand-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeAvatarExpandDefault`, `NativeAvatarExpandDemo`, `NativeAvatarExpandExtraLarge`,
+      `NativeAvatarExpandLarge`, `NativeAvatarExpandNoImage`, `NativeAvatarExpandSmall`
+      through `packages/components/react-shadcn/src/components/native/demo/native-avatar-expand-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-avatar-with-name-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeAvatarWithNameDefault`, `NativeAvatarWithNameDemo`, `NativeAvatarWithNameLarge`,
+      `NativeAvatarWithNameLeft`, `NativeAvatarWithNameNoImage`, `NativeAvatarWithNameRight`,
+      `NativeAvatarWithNameSmall`, `NativeAvatarWithNameTop` through `packages/components/react-shadcn/src/components/native/demo/native-avatar-with-name-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-button-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeButtonDefault`, `NativeButtonDisabled`, `NativeButtonGlow`,
+      `NativeButtonLoading`, `NativeButtonOutline` through `packages/components/react-shadcn/src/components/native/demo/native-button-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-delete-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeDeleteCustomText`, `NativeDeleteDefault`, `NativeDeleteDemo`,
+      `NativeDeleteDisabled`, `NativeDeleteLarge`, `NativeDeleteNoIcon`, `NativeDeleteSmall`
+      through `packages/components/react-shadcn/src/components/native/demo/native-delete-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-dialog-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeDialogDemo` through `packages/components/react-shadcn/src/components/native/demo/native-dialog-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-hover-card-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeHoverCardBordered`, `NativeHoverCardCustomButton`, `NativeHoverCardCustomButtonText`,
+      `NativeHoverCardDefault`, `NativeHoverCardDemo`, `NativeHoverCardExtraLarge`,
+      `NativeHoverCardGlass`, `NativeHoverCardLarge`, `NativeHoverCardMinimal`, `NativeHoverCardNoDescription`,
+      `NativeHoverCardNoUsername`, `NativeHoverCardSmall`, `NativeHoverCardWithFallback`
+      through `packages/components/react-shadcn/src/components/native/demo/native-hover-card-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-image-checkbox-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeImageCheckboxDefault`, `NativeImageCheckboxDemo`, `NativeImageCheckboxExtraLarge`,
+      `NativeImageCheckboxGrid`, `NativeImageCheckboxLarge`, `NativeImageCheckboxSelected`,
+      `NativeImageCheckboxSmall` through `packages/components/react-shadcn/src/components/native/demo/native-image-checkbox-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-likes-counter-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeLikesCounterDefault`, `NativeLikesCounterDemo`, `NativeLikesCounterGhost`,
+      `NativeLikesCounterInteractive`, `NativeLikesCounterOutline`, `NativeLikesCounterSizes`,
+      `NativeLikesCounterSubtle` through `packages/components/react-shadcn/src/components/native/demo/native-likes-counter-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-liquid-button-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeLiquidButtonCustomColor`, `NativeLiquidButtonDefault`,
+      `NativeLiquidButtonDemo`, `NativeLiquidButtonError`, `NativeLiquidButtonGlow`,
+      `NativeLiquidButtonGradient`, `NativeLiquidButtonLoading`, `NativeLiquidButtonSizes`,
+      `NativeLiquidButtonSuccess`, `NativeLiquidButtonVariants`, `NativeLiquidButtonWave`,
+      `NativeLiquidButtonWithProgress` through `packages/components/react-shadcn/src/components/native/demo/native-liquid-button-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-magnetic-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeMagneticDefault`, `NativeMagneticDemo`, `NativeMagneticLink`,
+      `NativeMagneticStrong` through `packages/components/react-shadcn/src/components/native/demo/native-magnetic-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-marquee-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeMarqueeDemo`, `NativeMarqueeVertical` through `packages/components/react-shadcn/src/components/native/demo/native-marquee-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-morphing-button-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeMorphingButtonCustomIcon`, `NativeMorphingButtonDefault`,
+      `NativeMorphingButtonDemo` through `packages/components/react-shadcn/src/components/native/demo/native-morphing-button-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-nested-list-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeNestedListDemo` through `packages/components/react-shadcn/src/components/native/demo/native-nested-list-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-notch-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeNotchDefault`, `NativeNotchLeftAlign`, `NativeNotchRelative`
+      through `packages/components/react-shadcn/src/components/native/demo/native-notch-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-notification-bell-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeNotificationBellCustomIcon`, `NativeNotificationBellDefault`,
+      `NativeNotificationBellDemo`, `NativeNotificationBellEmpty` through `packages/components/react-shadcn/src/components/native/demo/native-notification-bell-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-profile-notch-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeProfileNotchDefault`, `NativeProfileNotchOverlay` through
+      `packages/components/react-shadcn/src/components/native/demo/native-profile-notch-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-start-now-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeStartNowCustomLabels`, `NativeStartNowDefault`, `NativeStartNowDemo`,
+      `NativeStartNowDisabled`, `NativeStartNowGradient`, `NativeStartNowHeartIcon`,
+      `NativeStartNowLarge`, `NativeStartNowNoSparkles`, `NativeStartNowOutline`,
+      `NativeStartNowRocketIcon`, `NativeStartNowSmall`, `NativeStartNowSolid`, `NativeStartNowStarIcon`,
+      `NativeStartNowZapIcon` through `packages/components/react-shadcn/src/components/native/demo/native-start-now-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-tabs-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeTabsDemo` through `packages/components/react-shadcn/src/components/native/demo/native-tabs-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-tooltip-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeTooltipBlur`, `NativeTooltipDemo`, `NativeTooltipScale`
+      through `packages/components/react-shadcn/src/components/native/demo/native-tooltip-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-typewriter-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeTypewriterDefault`, `NativeTypewriterDemo`, `NativeTypewriterLoop`,
+      `NativeTypewriterMultiline` through `packages/components/react-shadcn/src/components/native/demo/native-typewriter-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-user-card-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeUserCardDemo` through `packages/components/react-shadcn/src/components/native/demo/native-user-card-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/native-verified-badge-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `NativeVerifiedBadgeCustomIcon`, `NativeVerifiedBadgeDefault`,
+      `NativeVerifiedBadgeDemo`, `NativeVerifiedBadgeOutlineVariants`, `NativeVerifiedBadgeShield`,
+      `NativeVerifiedBadgeSizes`, `NativeVerifiedBadgeWithLabel`, `NativeVerifiedBadgeWithTooltip`
+      through `packages/components/react-shadcn/src/components/native/demo/native-verified-badge-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/demo/social-login-demo.tsx
+    action: skipped
+    reason: demo files; the lane takes in only public API, never demos, and the brief
+      already excludes **/demo/** and **/*-demo.tsx.
+    category: scope-expansion
+    evidence: exports `SocialButtonsGlow`, `SocialButtonsScale`, `SocialButtonsShine`,
+      `SocialButtonsSlide` through `packages/components/react-shadcn/src/components/native/demo/social-login-demo.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/native-action-dropdown-shadcnui.tsx
+    action: promoted
+    reason: new public components at 05d18376, registry:component entries; the lane
+      takes them in
+    category: scope-expansion
+    evidence: exports `ActionDropdownNode`, `NativeActionDropdown`, `NativeActionDropdownProps`
+      through `packages/components/react-shadcn/src/components/native/native-action-dropdown-shadcnui.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill
+  - path: packages/components/react-shadcn/src/components/native/native-marquee-shadcnui.tsx
+    action: promoted
+    reason: new public components at 05d18376, registry:component entries; the lane
+      takes them in
+    category: scope-expansion
+    evidence: exports `NativeMarquee`, `SideFadeGradients`, `useMarquee` through `packages/components/react-shadcn/src/components/native/native-marquee-shadcnui.tsx`
+    date: '2026-12-16'
+    workflow: skf-update-skill

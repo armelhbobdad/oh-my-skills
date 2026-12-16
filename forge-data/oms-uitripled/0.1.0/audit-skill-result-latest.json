@@ -1,0 +1,33 @@
+{
+  "skill": "skf-audit-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.0/drift-report-20261216-182621.md"
+    }
+  ],
+  "summary": {
+    "drift_count": 87,
+    "severity": "CRITICAL",
+    "next_workflow": "update-skill",
+    "audit_ref": "HEAD",
+    "upstream_moved": true,
+    "upstream_ref": "HEAD"
+  },
+  "timestamp": "2026-12-16T14:37:16Z",
+  "run_id": "20261216-182621",
+  "headless_decisions": [
+    {
+      "gate": "init.upstream-drift",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: upstream moved (HEAD -> HEAD); auditing HEAD per upstream_drift_choice=C.",
+      "evidence": {
+        "baseline_ref": "HEAD",
+        "upstream_ref": "HEAD"
+      }
+    }
+  ],
+  "warnings": []
+}
