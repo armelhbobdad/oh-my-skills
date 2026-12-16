@@ -4,7 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/context-snippet.md"
     },
     {
       "type": "config",
@@ -17,15 +17,15 @@
   ],
   "summary": {
     "skills": [
-      "oms-uitripled"
+      "oms-cognee"
     ],
-    "always_on_tokens": 958,
+    "always_on_tokens": 984,
     "on_trigger_tokens": {
-      "oms-uitripled": 4452
+      "oms-cognee": 19794
     }
   },
-  "timestamp": "2026-12-16T16:17:31Z",
-  "run_id": "nRI6M5PK",
+  "timestamp": "2026-12-16T20:34:08Z",
+  "run_id": "cp4A8VWt",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",
@@ -35,10 +35,10 @@
       "evidence": {
         "test_results": [
           {
-            "skill": "oms-uitripled",
+            "skill": "oms-cognee",
             "verdict": "pass",
-            "score": 100,
-            "report": "test-report-oms-uitripled-20261216T152720Z-768db353.md"
+            "score": 99,
+            "report": "test-report-oms-cognee-20261216T194918Z-2b471138.md"
           }
         ]
       }
@@ -51,6 +51,6 @@
     }
   ],
   "warnings": [
-    "export_gate_warnings: oms-uitripled: Warnings for oms-uitripled (none of them stops the export): scripts/cli.js; scripts/index.ts"
+    "gotchas_left_off: oms-cognee: **Gotchas left off the line:** `cognee.run_startup_migrations` (the v1.0.0 name) no longer exists and raises `AttributeError` — use `cognee.run_migrations()` (SKILL.md `## Deprecations & Gotchas`); top-level `cognee.pipelines` is `cognee.modules.pipelines`, but `from cognee.pipelines import run_pipeline` gives the lightweight runner with no dataset locking or run records — import the orchestrator from `cognee.modules.pipelines` (SKILL.md `## Deprecations & Gotchas`); `search()` defaults to `SearchType.HYBRID_COMPLETION`, which silently defers to `GRAPH_COMPLETION` in some cases and does not name the type that ran — pin `query_type` when the result shape matters (SKILL.md `## Deprecations & Gotchas`); a blocking `remember()` (the default) raises `CognifyFailedError` on a failed graph build, and status \"errored\" appears only with `run_in_background=True` or `raise_on_error=False` (SKILL.md `## Deprecations & Gotchas`); `cognee.agent_memory` requires the wrapped function to be async (a sync one raises `CogneeValidationError`) (SKILL.md `## Deprecations & Gotchas`); `cognee.serve()` takes only `url` and `api_key`, raises `CogneeConfigurationError` on 401/403, and while connected routes V1 and V2 calls to the remote instance (SKILL.md `## Deprecations & Gotchas`); `visualize_graph` HTML embeds session history by default — pass `include_session_events=False` before sharing the file (SKILL.md `## Deprecations & Gotchas`); `cognee.start_ui` is sync (not async) and requires a `pid_callback` positional argument (SKILL.md `## Deprecations & Gotchas`); `cognee.start_visualization_server` is a module, not a function — call `cognee.start_visualization_server.visualization_server(port)` (SKILL.md `## Deprecations & Gotchas`); `prune.prune_data()`, `prune.prune_system()`, `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call (Quick Start). The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of `skills/oms-cognee/1.6.14/oms-cognee/context-snippet.md` a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it."
   ]
 }
