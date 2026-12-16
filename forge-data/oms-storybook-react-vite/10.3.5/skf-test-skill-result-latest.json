@@ -5,14 +5,14 @@
   "verdict": "PASS",
   "score": 100,
   "threshold": 80,
-  "report_path": "forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261109T231529Z-b6787f7b.md",
+  "report_path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md",
   "next_workflow": "export-skill",
   "exit_code": 0,
   "halt_reason": null,
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261109T231529Z-b6787f7b.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-storybook-react-vite/10.3.5/test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md"
     }
   ],
   "summary": {
@@ -28,19 +28,17 @@
     ],
     "gapCounts": {
       "Critical": 0,
-      "High": 0,
-      "Medium": 76,
+      "High": 1,
+      "Medium": 1,
       "Low": 0,
-      "Info": 16
+      "Info": 17
     },
     "hardGate": "passed"
   },
-  "runId": "20261109T231529Z-b6787f7b",
+  "runId": "20261216T105709Z-987df3c0",
   "healthCheckDispatched": true,
-  "timestamp": "2026-11-10T00:16:38Z",
-  "run_id": "20261109T231529Z-b6787f7b",
+  "timestamp": "2026-12-16T11:39:39Z",
+  "run_id": "20261216T105709Z-987df3c0",
   "headless_decisions": [],
-  "warnings": [
-    "customization_resolver_unavailable: not found"
-  ]
+  "warnings": []
 }

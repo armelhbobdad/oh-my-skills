@@ -5,14 +5,14 @@
   "verdict": "PASS",
   "score": 99,
   "threshold": 80,
-  "report_path": "forge-data/oms-cognee/1.6.2/test-report-oms-cognee-20261110T000723Z-492d3893.md",
+  "report_path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.2/test-report-oms-cognee-20261216T115006Z-5b076bc7.md",
   "next_workflow": "export-skill",
   "exit_code": 0,
   "halt_reason": null,
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-cognee/1.6.2/test-report-oms-cognee-20261110T000723Z-492d3893.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.2/test-report-oms-cognee-20261216T115006Z-5b076bc7.md"
     }
   ],
   "summary": {
@@ -29,18 +29,16 @@
     "gapCounts": {
       "Critical": 0,
       "High": 0,
-      "Medium": 4,
+      "Medium": 2,
       "Low": 1,
-      "Info": 61
+      "Info": 41
     },
     "hardGate": "passed"
   },
-  "runId": "20261110T000723Z-492d3893",
+  "runId": "20261216T115006Z-5b076bc7",
   "healthCheckDispatched": true,
-  "timestamp": "2026-11-10T00:56:44Z",
-  "run_id": "20261110T000723Z-492d3893",
+  "timestamp": "2026-12-16T12:33:57Z",
+  "run_id": "20261216T115006Z-5b076bc7",
   "headless_decisions": [],
-  "warnings": [
-    "customization_resolver_unavailable: not found"
-  ]
+  "warnings": []
 }

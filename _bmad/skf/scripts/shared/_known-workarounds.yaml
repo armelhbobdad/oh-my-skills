@@ -1,0 +1,9 @@
+# The shared seed registry skf-preapply.py reads by default (--registry).
+#
+# Every entry rewrites each Markdown file under --target-dir, so an entry whose
+# fix no source supports would write unsourced text into a skill. This registry
+# ships with no entry. An entry is added only with a source a reader can check
+# (an issue, a pull request or an upstream commit) and a test of its fix.
+# A project keeps its own entries in a file it passes with --local-registry.
+version: 1
+workarounds: []

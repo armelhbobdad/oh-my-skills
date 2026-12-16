@@ -207,3 +207,60 @@ All 6 findings trace to extraction bugs during the original `skf-create-skill` r
 ### Active Link
 - active_symlink_update: ok (0.1.0)
 - Workspace clone: not moved (gap-driven repair at the pinned commit)
+
+## Update Operation: 2026-12-16
+
+**Trigger:** test report 20261216T115004Z-159143e1
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** a5ffb45b (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 8
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 8
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: {"resolved_count": 0, "files_scanned": 0, "signature_files_scanned": 5, "exports_matched": 0, "tier": "Deep"}
+
+### Repairs Applied
+- Structural fixes: none
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100, 0 errors, 0 warnings; `--fix` changed nothing)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (fix applied nothing and relabeled no node kind; re-run: 0 missing, 0 stale, 0 citation and 0 node-kind findings, 321 citations and 10 node kinds checked against the pinned tree. WARN: 18 orphaned entries, in the map and not in `exports[]`: Component, ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 12 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: —
+- Original description preserved: —
+- Notes: —
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: —
+- Notes: Gap-driven repair: the prior api names all remain exported, the version is unchanged, gotchas resolve returned the prior line with nothing dropped, and the quick-start and key-types anchors still resolve in SKILL.md.
+
+### Active Link
+- active_symlink_update: ok (0.1.0)
+- Workspace clone: not moved (gap-driven repair at the pinned commit)

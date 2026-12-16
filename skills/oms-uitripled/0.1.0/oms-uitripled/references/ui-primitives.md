@@ -1,6 +1,6 @@
 # UI Primitives Reference (react-shadcn `src/ui/`)
 
-The shadcn/ui primitives `@uitripled/react-shadcn` ships in `src/ui/` (Button, Card and Dialog among them), what the copied components import as `@/components/ui/<file>`. Most wrap a Radix UI primitive. `Button`, `Card`, `CardContent`, `CardHeader`, `Input`, `Dialog` and `DialogContent` appear in the subpath-import example of `references/integration.md`, the props types (`BadgeProps`, `ButtonProps`, `InputProps`, `LabelProps`, `PasswordInputProps`, `TextareaProps`) are in `references/types.md`, and the two components that share their name with a motion component, `AnimatedCheckbox` and `PasswordInput`, are described under [Same-named components](#same-named-components); this file lists the other exports. Signatures are copied from the source at `a5ffb45`.
+The shadcn/ui primitives `@uitripled/react-shadcn` ships in `src/ui/` (Button, Card and Dialog among them), what the copied components import as `@/components/ui/<file>`. Most wrap a Radix UI primitive. The props types (`BadgeProps`, `ButtonProps`, `InputProps`, `LabelProps`, `PasswordInputProps`, `TextareaProps`) are in `references/types.md`, and the two components that share their name with a motion component, `AnimatedCheckbox` and `PasswordInput`, are described under [Same-named components](#same-named-components); this file lists the other exports, `Button`, `Card`, `CardContent`, `CardHeader`, `Dialog`, `DialogContent` and `Input` among them (the subpath-import example of `references/integration.md` imports those seven). Signatures are copied from the source at `a5ffb45`.
 
 ## Contents
 
@@ -42,15 +42,21 @@ const AvatarImage = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Ima
 function Badge({ className, variant, ...props }: BadgeProps)
 const badgeVariants = cva(…)
 // ui/button.tsx
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(…)
 const buttonVariants = cva(…)
 // ui/card.tsx
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(…)
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(…)
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(…)
 const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(…)
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(…)
 const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(…)
 // ui/checkbox.tsx
 const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>>(…)
 // ui/dialog.tsx
+const Dialog = DialogPrimitive.Root;
 const DialogClose = DialogPrimitive.Close;
+const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>>(…)
 const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Description>, React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>>(…)
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => …
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => …
@@ -74,6 +80,8 @@ const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 const DropdownMenuSubContent = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.SubContent>, React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>>(…)
 const DropdownMenuSubTrigger = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.SubTrigger>, React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & { inset?: boolean; }>(…)
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+// ui/input.tsx
+const Input = React.forwardRef<HTMLInputElement, InputProps>(…)
 // ui/label.tsx
 const Label = React.forwardRef<HTMLLabelElement, LabelProps>(…)
 // ui/scroll-area.tsx
@@ -117,12 +125,18 @@ const TooltipTrigger = TooltipPrimitive.Trigger;
 | `AvatarImage` | wraps `AvatarPrimitive.Image` from `@radix-ui/react-avatar` | `[SRC:packages/components/react-shadcn/src/ui/avatar.tsx:L50]` |
 | `Badge` | `<div>` styled by `badgeVariants({ variant })` | `[SRC:packages/components/react-shadcn/src/ui/badge.tsx:L34]` |
 | `badgeVariants` | class-variance-authority classes; `variant`: `default`, `secondary`, `destructive`, `outline`; defaults `variant: default` | `[SRC:packages/components/react-shadcn/src/ui/badge.tsx:L34]` |
+| `Button` | renders a `<button>`, or a Radix `Slot` (`@radix-ui/react-slot`) when `asChild` is true, with the classes `buttonVariants({ variant, size, className })` gives, and forwards its ref; `ButtonProps` adds `asChild` (default `false`) and the `buttonVariants` `variant` and `size` to the `<button>` attributes | `[SRC:packages/components/react-shadcn/src/ui/button.tsx:L41]` |
 | `buttonVariants` | class-variance-authority classes; `variant`: `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`; `size`: `default`, `sm`, `lg`, `icon`; defaults `variant: default`, `size: default` | `[SRC:packages/components/react-shadcn/src/ui/button.tsx:L55]` |
+| `Card` | the card container: a `<div>` with `rounded-lg border border-border bg-card text-card-foreground shadow-sm`, merged with `className` by `cn`; forwards its ref | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L4]` |
+| `CardContent` | the card body: a `<div>` with `p-6 pt-0`, merged with `className`; forwards its ref | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L58]` |
 | `CardDescription` | part of the shadcn/ui `card` primitive | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L81]` |
 | `CardFooter` | part of the shadcn/ui `card` primitive | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L82]` |
+| `CardHeader` | the card header: a `<div>` with `flex flex-col space-y-1.5 p-6`, merged with `className`; forwards its ref | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L19]` |
 | `CardTitle` | part of the shadcn/ui `card` primitive | `[SRC:packages/components/react-shadcn/src/ui/card.tsx:L84]` |
 | `Checkbox` | wraps `CheckboxPrimitive.Root` from `@radix-ui/react-checkbox` | `[SRC:packages/components/react-shadcn/src/ui/checkbox.tsx:L30]` |
+| `Dialog` | wraps `DialogPrimitive.Root` from `@radix-ui/react-dialog`, the dialog's root | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L9]` |
 | `DialogClose` | wraps `DialogPrimitive.Close` from `@radix-ui/react-dialog` | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L113]` |
+| `DialogContent` | renders `DialogPrimitive.Content` inside a `DialogPortal`, after a `DialogOverlay`, as a centered `max-w-lg` panel whose classes are merged with `className`, and adds after its children a close button (`DialogPrimitive.Close` holding a `lucide-react` `X` icon and a screen-reader `Close` label); forwards its ref | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L32]` |
 | `DialogDescription` | wraps `DialogPrimitive.Description` from `@radix-ui/react-dialog` | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L115]` |
 | `DialogFooter` | part of the shadcn/ui `dialog` primitive | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L116]` |
 | `DialogHeader` | part of the shadcn/ui `dialog` primitive | `[SRC:packages/components/react-shadcn/src/ui/dialog.tsx:L117]` |
@@ -145,6 +159,7 @@ const TooltipTrigger = TooltipPrimitive.Trigger;
 | `DropdownMenuSubContent` | wraps `DropdownMenuPrimitive.SubContent` from `@radix-ui/react-dropdown-menu` | `[SRC:packages/components/react-shadcn/src/ui/dropdown-menu.tsx:L197]` |
 | `DropdownMenuSubTrigger` | wraps `DropdownMenuPrimitive.SubTrigger` from `@radix-ui/react-dropdown-menu` | `[SRC:packages/components/react-shadcn/src/ui/dropdown-menu.tsx:L198]` |
 | `DropdownMenuTrigger` | wraps `DropdownMenuPrimitive.Trigger` from `@radix-ui/react-dropdown-menu` | `[SRC:packages/components/react-shadcn/src/ui/dropdown-menu.tsx:L199]` |
+| `Input` | renders an `<input>` with the shadcn input classes merged with `className`, passes `type` through, sets `autoComplete="off"` ahead of the spread props (a passed `autoComplete` replaces it), and forwards its ref; `InputProps` is `React.InputHTMLAttributes<HTMLInputElement>` | `[SRC:packages/components/react-shadcn/src/ui/input.tsx:L6]` |
 | `Label` | part of the shadcn/ui `label` primitive | `[SRC:packages/components/react-shadcn/src/ui/label.tsx:L22]` |
 | `ScrollArea` | part of the shadcn/ui `scroll-area` primitive | `[SRC:packages/components/react-shadcn/src/ui/scroll-area.tsx:L32]` |
 | `ScrollBar` | part of the shadcn/ui `scroll-area` primitive | `[SRC:packages/components/react-shadcn/src/ui/scroll-area.tsx:L32]` |
@@ -170,6 +185,48 @@ const TooltipTrigger = TooltipPrimitive.Trigger;
 | `TooltipContent` | wraps `TooltipPrimitive.Content` from `@radix-ui/react-tooltip` | `[SRC:packages/components/react-shadcn/src/ui/tooltip.tsx:L32]` |
 | `TooltipProvider` | wraps `TooltipPrimitive.Provider` from `@radix-ui/react-tooltip` | `[SRC:packages/components/react-shadcn/src/ui/tooltip.tsx:L32]` |
 | `TooltipTrigger` | wraps `TooltipPrimitive.Trigger` from `@radix-ui/react-tooltip` | `[SRC:packages/components/react-shadcn/src/ui/tooltip.tsx:L32]` |
+
+The copied components compose `Card`, `CardHeader`, `CardContent`, `Input`, `Button`, `Dialog` and `DialogContent` this way: `cta-hero-block.tsx` pairs an email `Input` with a `size="lg"` `Button`, and `stocks-dashboard.tsx` lays out `Card` parts and opens a `Dialog` it controls through `open` and `onOpenChange` `[SRC:packages/components/react-shadcn/src/components/sections/cta-hero-block.tsx:L95]` `[SRC:packages/components/react-shadcn/src/components/components/stocks-dashboard/stocks-dashboard.tsx:L128]` `[SRC:packages/components/react-shadcn/src/components/components/stocks-dashboard/stocks-dashboard.tsx:L224]`:
+
+```tsx
+"use client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+
+export function Signup() {
+  const [email, setEmail] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <Card className="relative overflow-hidden">
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <CardTitle>Newsletter</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Input
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Button size="lg" onClick={() => setIsOpen(true)}>
+          Get Started
+        </Button>
+      </CardContent>
+      <Dialog open={isOpen} onOpenChange={() => setIsOpen(false)}>
+        <DialogContent className="max-w-2xl mx-4 sm:mx-auto">
+          <DialogHeader>
+            <DialogTitle>{email}</DialogTitle>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </Card>
+  );
+}
+```
 
 ## Same-named components
 

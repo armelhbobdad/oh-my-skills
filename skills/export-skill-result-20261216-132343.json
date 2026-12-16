@@ -1,0 +1,56 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-storybook-react-vite/10.3.5/oms-storybook-react-vite/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-storybook-react-vite"
+    ],
+    "always_on_tokens": 950,
+    "on_trigger_tokens": {
+      "oms-storybook-react-vite": 4559
+    }
+  },
+  "timestamp": "2026-12-16T13:23:43Z",
+  "run_id": "4w4j5cNY",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-storybook-react-vite",
+            "verdict": "pass",
+            "score": 100,
+            "report": "test-report-oms-storybook-react-vite-20261216T105709Z-987df3c0.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": [
+    "gotchas_carried: oms-storybook-react-vite: Gotchas preserved from prior export (one-cycle carry-forward): v10 consolidates @storybook/* sub-packages into one `storybook` package — imports changed (storybook/test, storybook/preview-api, storybook/theming); training data still shows old @storybook/test imports; CSF2 default-export stories are invalid v10 style — use CSF3 named exports with `satisfies Meta<typeof X>`; import composeStories/setProjectAnnotations from `@storybook/react-vite` — storybook/preview-api`s composeStories is core`s renderer-agnostic form and requires a globalConfig argument. They will be DROPPED on the next export unless the current SKILL.md states them and no place in it contradicts them with another version or name, except one that joins several pitfalls, such as a whole older line, which is dropped unless one bullet of a section whose heading names gotchas, pitfalls, caveats, warnings, deprecations, migration, breaking changes or import corrections, one `## Key API Summary` row whose purpose says deprecated or removed, or the Quick Start`s one async requirement states it whole. Review now if they are still applicable. For one that joins several pitfalls in a single skill, run update-skill (`@Ferris US oms-storybook-react-vite`, without `--detect-only` or `--dry-run`) before the next export, even when the source has not changed: it restates in SKILL.md, as a gotchas bullet, each of its pitfalls that SKILL.md still states with a citation, and the next export keeps on the line as many of those as its 3 slots hold, naming the rest as left off."
+  ]
+}

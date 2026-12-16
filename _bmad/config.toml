@@ -1,0 +1,18 @@
+[core]
+project_name = "oms-wt-w6"
+output_folder = "{project-root}/_bmad-output"
+
+[modules.core-tools]
+design_system = ""
+
+[modules.creative]
+record_folder = "{project-root}/creative"
+
+[modules.skf]
+sidecar_path = "{project-root}/_bmad/_memory/forger-sidecar"
+health_check_repo = "armelhbobdad/bmad-module-skill-forge"
+health_check_autosubmit = false
+ides = "claude-code"
+snippet_skill_root_override = ""
+skills_output_folder = "{project-root}/skills"
+forge_data_folder = "{project-root}/forge-data"
