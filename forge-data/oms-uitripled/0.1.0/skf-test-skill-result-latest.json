@@ -3,20 +3,20 @@
   "status": "success",
   "skill_name": "oms-uitripled",
   "verdict": "PASS",
-  "score": 100,
+  "score": 98.9,
   "threshold": 80,
-  "report_path": "forge-data/oms-uitripled/0.1.0/test-report-oms-uitripled-20261110T153107Z-82714bca.md",
+  "report_path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.0/test-report-oms-uitripled-20261216T115004Z-159143e1.md",
   "next_workflow": "export-skill",
   "exit_code": 0,
   "halt_reason": null,
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-uitripled/0.1.0/test-report-oms-uitripled-20261110T153107Z-82714bca.md"
+      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.0/test-report-oms-uitripled-20261216T115004Z-159143e1.md"
     }
   ],
   "summary": {
-    "score": 100,
+    "score": 98.9,
     "threshold": 80,
     "result": "PASS",
     "testMode": "naive",
@@ -29,18 +29,16 @@
     "gapCounts": {
       "Critical": 0,
       "High": 0,
-      "Medium": 2,
+      "Medium": 14,
       "Low": 0,
-      "Info": 4
+      "Info": 6
     },
     "hardGate": "passed"
   },
-  "runId": "20261110T153107Z-82714bca",
+  "runId": "20261216T115004Z-159143e1",
   "healthCheckDispatched": true,
-  "timestamp": "2026-11-10T16:26:33Z",
-  "run_id": "20261110T153107Z-82714bca",
+  "timestamp": "2026-12-16T12:27:03Z",
+  "run_id": "20261216T115004Z-159143e1",
   "headless_decisions": [],
-  "warnings": [
-    "customization_resolver_unavailable: not found"
-  ]
+  "warnings": []
 }
