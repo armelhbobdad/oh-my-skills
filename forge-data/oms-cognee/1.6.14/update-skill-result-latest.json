@@ -4,58 +4,81 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/SKILL.md"
+      "path": "skills/oms-cognee/1.6.14/oms-cognee/references/pipelines-and-datapoints.md"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/references/config.md"
+      "path": "skills/oms-cognee/1.6.14/oms-cognee/metadata.json"
     },
     {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/references/core-workflow.md"
+      "type": "provenance",
+      "path": "forge-data/oms-cognee/1.6.14/provenance-map.json"
     },
     {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/references/full-api-reference.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/references/pipelines-and-datapoints.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/metadata.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-cognee/1.6.14/oms-cognee/context-snippet.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.14/provenance-map.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-cognee/1.6.14/evidence-report.md"
+      "type": "report",
+      "path": "forge-data/oms-cognee/1.6.14/evidence-report.md"
     }
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 119,
-    "files_modified": 9,
+    "exports_affected": 1,
+    "files_modified": 4,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-16T16:36:09Z",
-  "run_id": "RrjVnQ82",
+  "timestamp": "2026-12-16T17:32:27Z",
+  "run_id": "RFNyTXfO",
   "headless_decisions": [],
   "warnings": [
-    "provenance: 415 new export(s) off the public surface of this public-api skill not added (the summary's not_public lists each with its file): CognifyTaskResolver, build_portable_cognify_task_resolver, build_portable_indexing_task_resolver, build_standard_cognify_tasks, check_gliner_demo_arguments, drop_deprecated_temporal_cognify, get_default_tasks, get_dlt_tasks, get_indexing_tasks, graph_model_schema_for_workers and 405 more",
-    "provenance: 5 new entries took source_library cognee, the map's first, as the map names several libraries (cognee, cognee.start_visualization_server) and each entry's file or folder does not settle which: get_api_key_management_router in cognee/api/v1/api_keys/routers/get_api_key_management_router.py, get_checks_router in cognee/api/v1/cloud/routers/get_checks_router.py, memify in cognee/api/v1/memify/memify.py, get_permissions_router in cognee/api/v1/permissions/routers/get_permissions_router.py, get_settings_router in cognee/api/v1/settings/routers/get_settings_router.py; check each entry's source_library",
-    "gotchas_left_off: **Gotchas left off the line:** `cognee.run_startup_migrations` (the v1.0.0 name) no longer exists (AttributeError) — use `cognee.run_migrations()` (SKILL.md ## Deprecations & Gotchas); `from cognee.pipelines import run_pipeline` gives the lightweight BoundTask runner, not the dataset-aware orchestrator — import that one from `cognee.modules.pipelines` (SKILL.md ## Deprecations & Gotchas); `search()` defaults to `HYBRID_COMPLETION`, which silently defers to `GRAPH_COMPLETION` in some cases and does not name the type that ran — pin `query_type` when the result shape matters (SKILL.md ## Deprecations & Gotchas); a blocking `remember()` raises on failure (`CognifyFailedError`); status \"errored\" appears only with `run_in_background=True` or `raise_on_error=False` (SKILL.md ## Deprecations & Gotchas); `cognee.agent_memory` requires the wrapped function to be async (a sync one raises `CogneeValidationError`) (SKILL.md ## Deprecations & Gotchas); `cognee.serve()` takes only `url` and `api_key` and raises `CogneeConfigurationError` on 401/403; while connected, `remember`/`recall`/`improve`/`forget` and `add`/`cognify`/`update`/`search` forward to the remote instance (SKILL.md ## Deprecations & Gotchas); `visualize_graph` HTML embeds session history by default — pass `include_session_events=False` before sharing the file (SKILL.md ## Deprecations & Gotchas); `cognee.start_ui` is sync (do not await it) and requires a `pid_callback` positional argument (SKILL.md ## Deprecations & Gotchas); `cognee.start_visualization_server` is a module, not a function — call `cognee.start_visualization_server.visualization_server(port)` (SKILL.md ## Deprecations & Gotchas); `add()`, `cognify()`, `search()`, `remember()`, `recall()` and the `cognee.prune` methods are async: await each call (Quick Start). The line's 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of the context snippet a prior pitfall that SKILL.md states only in other prose, then re-run export.",
-    "gotchas_dropped_stale: **Stale gotchas dropped:** cognee.run_startup_migrations is GONE in v1.6.2 (AttributeError) — use cognee.run_migrations() (the line's 3 slots went to current gotchas). The current SKILL.md states that `cognee.run_startup_migrations` no longer exists only as \"the v1.0.0 name\" at v1.6.14, not with the version v1.6.2 the pitfall gives; it comes back only as a new gotcha (it is the first left-off one above).",
-    "skill-md-confidence-bullet-stale: SKILL.md's Overview \"Confidence:\" bullet still gives the 1.6.2 provenance counts, T1 (36 entries) and T1-low (50), and lists as T1-low names the 1.6.14 map may now hold as T1; the 1.6.14 provenance map holds 110 entries, T1 78 and T1-low 32. The merge left the bullet for the rebuilt map, and write.md and verify-publish.md allow no SKILL.md edit after the merge, so correct the bullet by hand from forge-data/oms-cognee/1.6.14/provenance-map.json.",
-    "spec-compliance: body.max_tokens: body token estimate 7406 exceeds max 5000; no Tier 2 section without a [MANUAL] block left to move, so nothing was split (quality score 90/100)",
-    "workspace-clone-not-updated: skipped by user instruction (leave the shared source clones in ~/.skf/workspace/repos/ as they are; verify-publish.md §9 advance not run); /home/armel/.skf/workspace/repos/github.com/topoteretes/cognee holds ba3631f2ed363a6ea50d649c34c56885af6b36fe, so test-skill stops with workspace-drift until it holds 4fb106d3954fd87fd437b7ca52db7a9d6bb98093"
+    "test-report: not routed: GAP-039 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-050 (external-validator): a person applies the SKF Skill Check diagnostic or Tessl Review suggestion to SKILL.md, or makes SKF Skill Check run again when the gap says it did not run",
+    "test-report: not routed: GAP-001 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-002 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-003 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-004 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-005 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-006 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-007 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-008 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-009 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-010 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-011 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-012 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-013 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-014 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-015 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-016 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-017 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-018 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-019 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-020 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-021 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-022 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-023 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-024 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-025 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-026 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-027 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-028 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-029 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-030 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-031 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-032 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-033 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-034 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-035 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-036 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-037 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-038 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-040 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-041 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-042 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-043 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-044 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-045 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-046 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-047 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-048 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "Spec compliance: WARN (body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)"
   ]
 }

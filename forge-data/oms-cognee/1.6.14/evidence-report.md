@@ -287,3 +287,59 @@
 
 - Active symlink: active_symlink_update: flipped (1.6.2 -> 1.6.14); verify: ok (1.6.14)
 - Workspace clone: not moved (verify-publish.md §9 skipped by user instruction: the shared clone stays at ba3631f2; test-skill stops with workspace-drift until it holds 4fb106d3)
+
+## Update Operation: 2026-12-16
+
+**Trigger:** test report 20261216T164543Z-98c427aa (interactive, `--from-test-report`, SKF 14.0.2)
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 4fb106d3 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0 (gap-driven: 1 of the test report's 50 gaps translated, GAP-049 as a STRUCTURAL_FIX; 49 not routed)
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 2
+- Conflicts resolved: 0
+- Gotchas restated: 0
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes: {"gap_id": "GAP-049", "summary": "Both forms agree with the declaration at cognee/modules/pipelines/operations/run_parallel.py:8: references/full-api-reference.md:309 writes its declared return annotation `Callable[[Any], Generator[Any, Any, Any]]`, and references/pipelines-and-datapoints.md:303 writes `-> Task`, the value the body returns at cognee/modules/pipelines/operations/run_parallel.py:45 (a return annotation the body contradicts, which the signature rules read as agreeing). Only the return type differs. Edit references/pipelines-and-datapoints.md:303 so its form writes the return that references/full-api-reference.md:309 writes, keeping the note that the body returns a `Task`, so the two references give one return type for `run_tasks_parallel`.", "file": "references/pipelines-and-datapoints.md", "line": 303}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: WARN (quality score 90/100: frontmatter 30, description 30, body 10, links 10, file 10; 0 errors, 1 warning: body.max_tokens, body token estimate 7406 exceeds max 5000; --fix changed nothing; body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: PASS (110/110 entries, 109 exports; 0 missing/orphaned/stale; 0 citation findings (1374 citations scanned, 200 matched); fix and relabel changed nothing; 78 node kinds checked; 3 module/alias line checks skipped)
+- Diff: SKIP (gap-driven: no previous version folder)
+- Security: PASS (the built-in checks found nothing in 7 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: —
+- Original description preserved: —
+- Notes: —
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: —
+- Notes: No trigger fired: the repair edited only references/pipelines-and-datapoints.md, so the api names, the version, the gotchas line (gotchas resolve returned the prior line, with no already-carried drop) and the quick-start and key-types anchors are unchanged.
+
+- Active symlink: active_symlink_update: ok (1.6.14); verify: ok (1.6.14)
+- Workspace clone: not moved (gap-driven: the repair read the pinned commit 4fb106d, which the clone already holds)

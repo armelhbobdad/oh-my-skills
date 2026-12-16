@@ -300,7 +300,7 @@ Provenance: `[AST:cognee/modules/pipelines/operations/run_tasks.py:L166]`
 ## run_tasks_parallel
 
 ```python
-def run_tasks_parallel(tasks: list[Task]) -> Task  # declared annotation: Callable[[Any], Generator[Any, Any, Any]]; the body returns Task(parallel_run)
+def run_tasks_parallel(tasks: list[Task]) -> Callable[[Any], Generator[Any, Any, Any]]  # declared annotation: Callable[[Any], Generator[Any, Any, Any]]; the body returns Task(parallel_run)
 ```
 
 Wraps a list of tasks in a new `Task` that runs all of them concurrently via `asyncio.gather`. Returns the last task's result if multiple tasks are supplied; returns `[]` if only one task. Each task's `run()` result goes to `asyncio.create_task`, so the wrapped executables must be coroutine functions. `[SRC:cognee/modules/pipelines/operations/run_parallel.py:L39-L45]` The runner sees only the combined step, a coroutine task with the defaults `batch_size=1`, `enriches=False` and `needs_llm=True`: the inner tasks' `batch_size`, `enriches` and `needs_llm` are not used, and `ctx` is not injected. The first exception an inner task raises fails the step; the other inner tasks are not cancelled. `[SRC:cognee/modules/pipelines/operations/run_parallel.py:L19-L22]` · `[SRC:cognee/modules/pipelines/operations/run_parallel.py:L34-L36]`
