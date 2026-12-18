@@ -630,3 +630,63 @@ Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (
 - Notes: The repair changed one phrase of one reference file: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).
+
+## Update Operation: 2026-12-18 (two type names the skill documents as other types, gap-driven repair of 11.0.7)
+
+**Trigger:** test report 20261218T120524Z-d18cd0cf (GAP-001 alone), and the maintainer's request for `ActionOptions`, which that report does not list
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** d8b372ae (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 2: `onMockCall` (GAP-001, a signature change) and `ActionOptions` (REQ-1, a structural fix). REQ-1 numbers the maintainer's request: it is not a gap of a test report
+
+### Merge Results
+- Exports updated: 1
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- `onMockCall` takes its callback type from two declarations read by eye: code/core/src/test/spy.ts:57 and that file's own unexported `type Listener` at :54. The row and its provenance entry give the same type. The recipe runner reads `callback: Listener`, the text the test rejected, so its record was not used, and the entry's `signature_source` went from T1 to T1-low
+- `ActionOptions` writes out the members of the unexported `interface Options` of code/core/src/actions/models/ActionOptions.ts:3, and says that `TelejsonOptions` is telejson's own `Options` type, imported at :1. Its provenance entry records no type text, so it did not change
+- Left as they were by the maintainer's instruction: the other 68 gaps of report d18cd0cf, the missing export `hideArgTypes` and the four provenance lines among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: {"resolved_count": 0, "files_scanned": 0, "signature_files_scanned": 1, "exports_matched": 0, "tier": "Deep"}
+
+### Repairs Applied
+- Structural fixes:
+  - {"gap_id": "REQ-1", "summary": "Write out the members of ActionOptions.ts's own Options interface in the ActionOptions type, and say that TelejsonOptions is telejson's own Options type, imported under that name", "file": "references/core-api.md", "line": 336}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS (`onMockCall` relabeled from T1 to T1-low, from the by-eye record of its signature)
+- Provenance: WARN (no line, prefix or node kind was fixed; `MaybeMocked`, `MaybeMockedDeep`, `MaybePartiallyMocked` and `MaybePartiallyMockedDeep` stay at code/core/src/test/spy.ts:18 by the maintainer's instruction, so the verifier's line moves were skipped; 230 entries name an export metadata.json does not list, the same list as before this run)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 10 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed two rows of one reference file: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).
