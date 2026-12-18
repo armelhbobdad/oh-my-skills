@@ -509,3 +509,65 @@ Active symlink: active_symlink_update: flipped (10.3.5 -> 11.0.7). Workspace clo
 - Notes: The repair changed three reference files only: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).
+
+## Update Operation: 2026-12-18 (six lines the maintainer named, gap-driven repair of 11.0.7)
+
+**Trigger:** the maintainer's request, taken in place of the gaps of test report 20261218T104624Z-7c25d958, which passed and lists none of these lines
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** d8b372ae (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 2 (REQ-1 `spyOn`, REQ-3 `isMockFunction`), with four structural fixes (REQ-2 `MockInstance`, REQ-4 `PreviewProps`, REQ-5 the `definePreview` example, REQ-6 `TagList`). REQ-n numbers the request's lines: none is a gap of a test report
+
+### Merge Results
+- Exports updated: 2 (provenance map: 2 entries updated, `spyOn` and `isMockFunction`)
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- `spyOn` and `isMockFunction`: the recipe runner reads no signature at code/core/src/test/spy.ts:62 (a cast) and :20 (a re-export), so their parameters and return types were read by eye from the declarations of @vitest/spy 5.0.5 (dist/index.d.ts:411-426 and :396), which code/core/package.json:341 installs. The map holds one overload of `spyOn`, the method form (:422), as it did before; `VitestMock` names @vitest/spy's own `Mock`, as spy.ts:8 imports it. Both entries keep their T1 labels, since an ast-grep recipe matched each line
+- Left as they were by the maintainer's instruction: all 68 gaps of report 7c25d958, GAP-001 `hideArgTypes` and the four provenance lines GAP-065 to GAP-068 among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: {"resolved_count": 0, "files_scanned": 0, "signature_files_scanned": 1, "exports_matched": 0, "tier": "Deep"}
+
+### Repairs Applied
+- Structural fixes:
+  - {"gap_id": "REQ-2", "summary": "Add mockThrow and mockThrowOnce, both (value: unknown): this, to the MockInstance members", "file": "references/core-api.md", "line": 70}
+  - {"gap_id": "REQ-4", "summary": "Write out the type of PreviewProps.withSource, the SourceProps interface of components/Source.tsx, so it does not read as the exported one", "file": "references/source-declarations.md", "line": 203}
+  - {"gap_id": "REQ-5", "summary": "Write addons: [] in the definePreview example and keep its comment", "file": "references/story-types.md", "line": 361}
+  - {"gap_id": "REQ-6", "summary": "Say that TagListProps also has an optional onSelect, which TagList does not use", "file": "references/source-declarations.md", "line": 265}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no line, prefix or node kind was fixed; `MaybeMocked`, `MaybeMockedDeep`, `MaybePartiallyMocked` and `MaybePartiallyMockedDeep` stay at code/core/src/test/spy.ts:18 by the maintainer's instruction, so the verifier's line moves were skipped; 230 entries name an export metadata.json does not list, the same list as before this run)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 10 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed six lines of three reference files: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).

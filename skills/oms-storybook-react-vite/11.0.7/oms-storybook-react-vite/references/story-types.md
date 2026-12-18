@@ -358,7 +358,7 @@ An arg of the meta is typed as the component declares it, so a `fn()` arg has no
 ```ts
 // .storybook/preview.ts
 import { definePreview } from '@storybook/react-vite';  // @storybook/react exports it only as __definePreview
-const preview = definePreview({ /* config */ });
+const preview = definePreview({ addons: [], /* config */ });
 export default preview;
 
 // Button.stories.ts

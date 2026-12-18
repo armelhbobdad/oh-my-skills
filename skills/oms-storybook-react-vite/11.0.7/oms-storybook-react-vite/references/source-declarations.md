@@ -200,7 +200,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `PreviewProps` | type | `PreviewProps = PropsWithChildren<{ isLoading?: true; layout?: Layout; inline?: boolean; isColumn?: boolean; columns?: number; withSource?: SourceProps; isExpanded?: boolean; withToolbar?: boolean; className?: string; additionalA …` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L24]` |
+| `PreviewProps` | type | `PreviewProps = PropsWithChildren<{ isLoading?: true; layout?: Layout; inline?: boolean; isColumn?: boolean; columns?: number; withSource?: SourceCodeProps & { isLoading?: boolean; error?: SourceError; warning?: string }; isExpanded?: boolean; withToolbar?: boolean; className?: string; additionalA …`, where `withSource` takes the `SourceProps` interface of `components/Source.tsx`, written out here, not the `Source` block's exported `SourceProps` of `doc-blocks.md` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L24]` `[AST:code/addons/docs/src/blocks/components/Source.tsx:L53]` |
 | `PreviewSkeleton` | function | `const PreviewSkeleton = () =>` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L307]` |
 
 ## `code/addons/docs/src/blocks/components/SnippetWarning.tsx`
@@ -262,7 +262,7 @@ An entry does export something under these names, so an import from that entry i
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
 | `TagListProps` | interface | `TagListProps { label: string; tags: Set<string> \| string[]; onSelect?: (tag: string) => void; }` | `[AST:code/addons/docs/src/blocks/examples/TagList.tsx:L3]` |
-| `TagList` | function | `const TagList = ({ label, tags }: TagListProps) =>` | `[AST:code/addons/docs/src/blocks/examples/TagList.tsx:L9]` |
+| `TagList` | function | `const TagList = ({ label, tags }: TagListProps) =>`; `TagListProps` also has an optional `onSelect`, which this component does not use | `[AST:code/addons/docs/src/blocks/examples/TagList.tsx:L9]` |
 
 ## `code/core/src/highlight/constants.ts`
 
