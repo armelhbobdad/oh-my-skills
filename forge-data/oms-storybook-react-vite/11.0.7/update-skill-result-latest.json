@@ -1,0 +1,80 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/context-snippet.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/addons.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/core-api.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/csf3-patterns.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/doc-blocks.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/framework-config.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/source-declarations.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/story-types.md"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 530,
+    "files_modified": 12,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-18T09:55:31Z",
+  "run_id": "J6v6KAwN",
+  "headless_decisions": [],
+  "warnings": [
+    "category-d-left-out: 7 demo files of code/addons/docs/src/blocks/examples/ that Category D found as new assets were left out at the user's decision; the brief still takes them, so the next update finds them again",
+    "brief-left-out: getService and registerService of storybook/preview-api are left out of the skill and its provenance map (skill brief note 11, and the user's instruction), so the next update finds them again as new exports",
+    "provenance: 9 new entries took source_library @storybook/react, the map's first, as the map names several libraries (@storybook/react, @storybook/react-vite, @storybook/builder-vite, storybook, @storybook/addon-docs, @storybook/addon-themes, @storybook/addon-a11y, @storybook/addon-vitest, @storybook/addon-docs/blocks, @storybook/addon-docs (internal, not exported), storybook/preview-api, storybook/test, @storybook/addon-a11y/preview, storybook/manager-api, storybook/viewport, storybook/theming) and each entry's file or folder does not settle which: getControlId in code/addons/docs/src/blocks/controls/helpers.ts, getControlSetterButtonId in code/addons/docs/src/blocks/controls/helpers.ts, JsonNodeAccordion in code/addons/docs/src/blocks/controls/react-editable-json-tree/JsonNodeAccordion.tsx, Button in code/addons/docs/src/blocks/examples/Button.tsx, TagList in code/addons/docs/src/blocks/examples/TagList.tsx, TagListProps in code/addons/docs/src/blocks/examples/TagList.tsx, getStoryHref in code/addons/docs/src/blocks/getStoryHref.ts, DocsParameters in code/addons/docs/src/types.ts, DocsTypes in code/addons/docs/src/types.ts; check each entry's source_library",
+    "source-library-corrected: the nine entries the previous warning names now carry @storybook/addon-docs, set by hand as write.md §3 asks",
+    "metadata-corrected-by-hand: dependencies, compatibility and ast_node_count of metadata.json described v10.3.5, and the metadata call keeps them; set from v11.0.7 (react-vite peerDependencies, the runner's 710 matches), and the stale update_mode and update_source keys removed",
+    "provenance: MaybeMocked line 18 does not define it; definition line 3 is its import. Left at line 18, export type * from '@vitest/spy', by the user's decision",
+    "provenance: MaybeMockedDeep line 18 does not define it; definition line 4 is its import. Left at line 18, export type * from '@vitest/spy', by the user's decision",
+    "provenance: MaybePartiallyMocked line 18 does not define it; definition line 5 is its import. Left at line 18, export type * from '@vitest/spy', by the user's decision",
+    "provenance: MaybePartiallyMockedDeep line 18 does not define it; definition line 6 is its import. Left at line 18, export type * from '@vitest/spy', by the user's decision",
+    "provenance: 230 entries name an export metadata.json exports[] does not list (declarations and internal names; 293 at v10.3.5)",
+    "gotchas_left_off: 8 gotchas stated in SKILL.md under '## v11 Breaking Changes a Story Author Meets' and '## Gotchas' have no slot on the context snippet's line, whose 3 slots are taken",
+    "gotchas_dropped_stale: the prior pitfall that joined three (package consolidation, CSF2 exports, composeStories import) was already carried forward once; SKILL.md '## Gotchas' now states each on its own",
+    "source-declarations-edited-after-merge: the intro of references/source-declarations.md was corrected after the merge was published, before the active link moved; Skill Check, the security scan and the [MANUAL] check ran again after it",
+    "workspace-clone-not-updated: user-declined; /home/armel/.skf/workspace/repos/github.com/storybookjs/storybook holds e486d3826bcd40c52db1c766966d1c8ec16df6cb, so test-skill stops with workspace-drift until it holds d8b372ae20f34043f4aebb174244af3333f38243"
+  ]
+}

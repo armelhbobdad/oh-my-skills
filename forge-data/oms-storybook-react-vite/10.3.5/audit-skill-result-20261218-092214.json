@@ -1,0 +1,35 @@
+{
+  "skill": "skf-audit-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "forge-data/oms-storybook-react-vite/10.3.5/drift-report-20261218-090716.md"
+    }
+  ],
+  "summary": {
+    "drift_count": 514,
+    "severity": "CRITICAL",
+    "next_workflow": "update-skill",
+    "audit_ref": "v11.0.7",
+    "upstream_moved": true,
+    "upstream_ref": "v11.0.7"
+  },
+  "timestamp": "2026-12-18T09:22:14Z",
+  "run_id": "20261218-090716",
+  "headless_decisions": [
+    {
+      "gate": "init.upstream-drift",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: upstream moved (v10.3.5 -> v11.0.7); auditing v11.0.7 per upstream_drift_choice=C.",
+      "evidence": {
+        "baseline_ref": "v10.3.5",
+        "upstream_ref": "v11.0.7"
+      }
+    }
+  ],
+  "warnings": [
+    "provenance_map_only_names: 10 of the 18 removed exports (A11yGlobals_exact, A11yReport_exact, ThemesGlobals_def, a11y_decorators, a11y_initialGlobals, a11y_parameters, mockChannel_def, withThemeByClassName_exact, withThemeByDataAttribute_exact, withThemeFromJSXProvider_exact) are names only the provenance map uses, not upstream removals, and 186 of the 214 added exports were already in v10.3.5"
+  ]
+}
