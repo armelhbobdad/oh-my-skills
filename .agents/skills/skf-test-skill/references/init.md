@@ -89,6 +89,7 @@ Bind `{skill_name}` from the workflow argument: a skill name, or a path inside `
 - `--tier=<Quick|Forge|Forge+|Deep>`: test at this tier, bypassing the §4 forge-tier.yaml sidecar HALT. Store `tier_flag: '<value>'` in workflow context when present; §4 will set `detected_tier` directly from this value and read neither forge-tier.yaml nor `tier_override`, so the flag wins over `tier_override`. A value that is not one of the four (case-sensitive) HALTs here, before anything runs (`halt_reason: "input-invalid"`, phase `init:flags`): "Error: --tier=<value> is not one of Quick, Forge, Forge+, Deep".
 - `--threshold=<N>`: override the pass threshold for this run. §1b resolves it: CLI wins over per-pipeline defaults and the `workflow.default_threshold` scalar.
 - `--discovery-catalog=all`: widen the discovery catalog of step 6 §4b.0. Store `discovery_catalog_all: true` in workflow context when present.
+- `--surface=<export|command>`: the surface coverage-check §2b scores a CLI skill on; it wins over the brief's `scope.coverage_surface`. `command` makes the commands the source declares, read statically, decide the verdict, with the export score shown beside it; `export` keeps the export surface even where it counts no name. Store `coverage_surface: '<value>'` in workflow context when present. Any other value HALTs here, before anything runs (`halt_reason: "input-invalid"`, phase `init:flags`): "Error: --surface=<value> is not one of export, command".
 
 **No skill name given.** In `{headless_mode}` there is no one to ask: HALT (`halt_reason: "input-missing"`, phase `init:skill-name`, no `skill_name` in the payload): "**test-skill needs a skill name.** Re-run with the name of the skill to test." Interactively, list the skills there are to test, then ask. Use `{skillInventoryHelper}` (SKF's `skf-skill-inventory.py` helper under the module root) (§2 uses it too; if it is missing, HALT (`halt_reason: "helper-missing"`, phase `init:skill-name`) with §2's not-found message) and run:
 
@@ -296,7 +297,7 @@ Then create it under the in-progress name `{forge_version}/.skf-test-report-{ski
 ---
 workflowType: 'test-skill'
 skillName: '{skill_name}'
-skillDir: '{resolved_skill_package}'
+skillDir: '{skill_dir_record}'
 runId: '{run_id}'
 testMode: ''
 forgeTier: '{detected_tier}'
@@ -316,7 +317,7 @@ nextWorkflow: ''
 ---
 ```
 
-Replace the template's frontmatter with this block (the two hold the same keys). Then replace `{{skillName}}` in the template's H1 with `{skill_name}`, so the report's title is `# Test Report: {skill_name}`: report.md §4c halts on a report without that line. `toolingStatus` is the `tooling_status` §3b set: score.md §3a reads it back for Cap 1. `threshold` and `thresholdSource` are the pass threshold §1b resolved and its source: score.md §1 reads them back, and score.md §6's `settle` rewrites `threshold` with the threshold the verdict was settled against. Coverage-check writes `analysisConfidence` once source-access-protocol.md resolves the source access (its Docs-Only Run writes `docs-only`), and score.md §7, or step-hard-gate.md §3 on a run the hard gate blocks, writes it again: `full`, `provenance-map`, `metadata-only`, `remote-only` or `docs-only`. report.md §4c halts on a report that holds none of them. `docsOnly` stays empty until coverage-check §0 writes it, and score.md §3a reads both back.
+Replace the template's frontmatter with this block (the two hold the same keys). `{skill_dir_record}` is `{resolved_skill_package}` relative to `{project-root}`, written with `/`, when it sits inside `{project-root}`, and `{resolved_skill_package}` as it is when it does not: the report is committed with the forge data, so it names no folder of this machine it can avoid. Then replace `{{skillName}}` in the template's H1 with `{skill_name}`, so the report's title is `# Test Report: {skill_name}`: report.md §4c halts on a report without that line. `toolingStatus` is the `tooling_status` §3b set: score.md §3a reads it back for Cap 1. `threshold` and `thresholdSource` are the pass threshold §1b resolved and its source: score.md §1 reads them back, and score.md §6's `settle` rewrites `threshold` with the threshold the verdict was settled against. Coverage-check writes `analysisConfidence` once source-access-protocol.md resolves the source access (its Docs-Only Run writes `docs-only`), and score.md §7, or step-hard-gate.md §3 on a run the hard gate blocks, writes it again: `full`, `provenance-map`, `metadata-only`, `remote-only` or `docs-only`. report.md §4c halts on a report that holds none of them. `docsOnly` stays empty until coverage-check §0 writes it, and score.md §3a reads both back.
 
 ### 7. Report Initialization Status
 

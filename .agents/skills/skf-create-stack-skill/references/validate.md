@@ -17,7 +17,7 @@ Validate all written output files against their expected structure and verify co
 ## Rules
 
 - Validate structure and completeness, not content quality
-- Only §3 writes to the committed package: SKF Skill Check's `--fix` may rewrite `SKILL.md`, and a `body.max_lines` finding moves sections into `references/`. Every other section leaves the package as step 7 committed it
+- Only §3 writes to the committed package (`<skill-dir>` in the commands below, `{skill_package}`): SKF Skill Check's `--fix` may rewrite `SKILL.md`, and a `body.max_lines` finding moves sections into `references/`. Every other section leaves the package as step 7 committed it
 - Advisory mode: always proceed to report regardless of findings
 
 ## MANDATORY SEQUENCE
@@ -114,6 +114,8 @@ uv run {securityScanHelper} run --package "<skill-dir>"
 It runs SKF's built-in security checks, which need no account or token, so every run scans the package; rely on the JSON it prints, never on an exit code. Record each `findings[]` entry's `text` as an advisory **WARNING** finding: security findings do not block the report. Record its `note` in the §10 validation results, as "security scan: {note}" for `pass` and `warn` and as "security scan skipped: {note}" for `skipped`. When `{securityScanHelper}` is missing, record no finding, only the §10 note "security scan skipped: skf-security-scan.py missing"; when the call prints no JSON object, the note "security scan skipped: skf-security-scan.py printed no result".
 
 Bind `{security_result}` ← the helper's `security_result` (`pass`, `warn` or `skipped`), or `skipped` when the helper is missing or printed no JSON object. Step 9 puts it in the result envelope and the result contract.
+
+**A skipped scan goes to the run log too**, so a headless caller reads why `security_result` is `skipped`: append a `workflow_warnings[]` entry (`step: "step-08"`, `severity: "warn"`, `code: "security-scan-skipped"`, `message`: the note the §10 line gives after "security scan skipped: "), recorded at once as §2's `skill-check-unavailable` entry is.
 
 ### 10. Display Validation Results
 

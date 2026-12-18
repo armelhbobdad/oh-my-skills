@@ -131,6 +131,12 @@ Subcommands:
              folders nothing in which changed for a week (see "Run root
              hygiene" below). Setup's On Activation runs it.
 
+  claim-run  Make a run folder named for the time its run started,
+             `<prefix><YYYYMMDD-HHmmss>`, that no other run holds, and
+             print its path and stamp (see "Run folders named for a
+             second" below). Audit Skill, Verify Stack and Refine
+             Architecture make their run folders with it.
+
 Workflow schemas. A workflow's envelope schema is
 `schemas/skf-<name>-result-envelope.v<N>.json`, found beside this script in
 both the source tree and an installed project. --workflow takes the
@@ -148,6 +154,7 @@ validator (Ajv's default mode) still compiles the schema:
     "halt_status":       "blocked",
     "exit_codes":        {"<halt_reason>": <exit code>, ...},
     "success_exit_code": 0,
+    "finish_halt_reasons": {"<status>": "<halt_reason>", ...},
     "result_file":       "update-skill-result" | null,
     "result_stamp":      "run_id",
     "halt_defaults":     {"<field>": <value>, ...}
@@ -157,12 +164,16 @@ validator (Ajv's default mode) still compiles the schema:
   envelope); halt_status is the status a halt envelope carries unless its
   payload names one; exit_codes maps each halt_reason to its exit code, and
   success_exit_code is the code a null halt_reason carries (both optional);
-  result_file is the stem of the run's result files (null: none);
-  result_stamp "run_id" (optional) names the per-run result file after the
-  run's own stamp instead of the clock (see "Result files"); halt_defaults
-  (optional) gives a halt the value of each envelope field its payload and
-  its halt state leave out, before the placeholders below, and never applies
-  to a finished run (skf-brief-skill's: skill_name `unknown`).
+  finish_halt_reasons (optional) maps a finished run's status, neither
+  success nor halt_status, to the one halt_reason it carries, whose exit
+  code exit_codes gives (skf-campaign's: completed-with-failures,
+  skills-failed, exit code 14); result_file is the stem of the run's
+  result files (null: none); result_stamp "run_id" (optional) names the
+  per-run result file after the run's own stamp instead of the clock (see
+  "Result files"); halt_defaults (optional) gives a halt the value of each
+  envelope field its payload and its halt state leave out, before the
+  placeholders below, and never applies to a finished run
+  (skf-brief-skill's: skill_name `unknown`).
 
 Building an envelope (every workflow but skf-init-forge). Each payload key is an
 envelope field of the same name, except `result_contract` and
@@ -177,13 +188,18 @@ envelope field of the same name, except `result_contract` and
   - exit_code, when the payload has none, is exit_codes[halt_reason], or
     for a finished run with a null halt_reason success_exit_code (else 0);
     a halt without a mapped halt_reason must give its exit_code. A status
-    equal to halt_status needs a halt_reason and any other status a null
-    one, and exit_code must match the mapping, when the schema declares
-    them.
+    equal to halt_status needs a halt_reason, a status finish_halt_reasons
+    maps needs the halt_reason it maps (which no other status may carry),
+    and any other status a null one, and exit_code must match the mapping,
+    when the schema declares them.
   - Stamped from the run, never typed: `timestamp` (ISO-8601 UTC, from the
     clock), `run_id` (the --run-dir folder name without its
     `<workflow>-` prefix) and `result_path` (the per-run result file this
     call wrote, or null), each when the schema declares it.
+  - `cost`, when the schema declares it, is stamped too and never typed (a
+    payload's own `cost` is dropped): what the run can know of its cost
+    without estimating, each key only when its source exists, and no
+    `cost` at all when none does (see "Cost" below).
   - headless_decisions and warnings: the payload's own entries, then the
     sink's, duplicates dropped. A `customization_resolver_unavailable`
     reason becomes the warning `customization_resolver_unavailable:
@@ -245,6 +261,45 @@ A write that fails adds the warning `result_file_write_failed: <path>:
 <reason>`, and a failed per-run record leaves `result_path` null. A
 workflow whose `result_file` is null writes none: it ignores --result-dir
 with the warning `result_dir_ignored: <workflow> writes no result file`.
+
+Paths in the result files. The files are committed with the forge data,
+so they name a path inside the project relative to the project root. That
+root is the folder holding the `_bmad-output/.skf-run` the run folder sits
+in (a `--batch` target's folder one level deeper included), else the
+--project-root given (Export Skill's interactive runs make no run folder).
+With it, each `outputs[].path` that is an absolute path inside the project
+is written relative to the root with `/`; a path outside the project stays
+absolute, and an item with no `path` string is kept as it is. A
+`report_path` the record holds keeps its absolute value and gains
+`report_relative_path`, its relative form, right after it; the envelope
+line gains it too when the workflow's schema declares it. With no root,
+every path is written as given.
+
+Cost. The `cost` object holds only values a workflow can read, never an
+estimate:
+
+  started_at   ISO-8601 UTC: the run's start, read as UTC from the clock
+               stamp its run id starts with, `YYYYMMDDTHHMMSSZ`
+               (skf-run-lock.py's run ids: Test Skill, Rename Skill) or
+               `YYYYMMDD-HHmmss` (Audit Skill, Verify Stack, Refine
+               Architecture, each stamped from the UTC clock, never in the
+               machine's zone). A stamp moved a few seconds forward because
+               another run had taken the folder's name gives a start a few
+               seconds late. A run folder `mktemp` named
+               (`<workflow>-XXXXXXXX`) records no start, so its envelope has
+               neither this key nor the next.
+  wall_time_s  whole seconds from started_at to the clock this call reads
+               for `timestamp`. When the clock reads earlier than the
+               start, both keys are left out.
+  effort       the effort level the session runs at, from CLAUDE_EFFORT,
+               which Claude Code sets for its Bash tool and hook commands
+               (`low`, `medium`, `high`, `xhigh`, `max`); left out when the
+               variable is unset or not one lower-case word.
+
+The model, tokens and dollars are not in it: Claude Code documents no
+variable that names the active model, and it reports tokens and dollars
+to the caller of `claude -p --output-format json` (`total_cost_usd`,
+`modelUsage`), not to the session's tools.
 
 Clock. The timestamp is the system clock's time, read with time.time().
 The helper imports only argparse, json, os, pathlib, re, shutil, stat,
@@ -455,6 +510,7 @@ the first of `uv run`, `python3`, `python` and `py -3` that works.
   uv run skf-emit-result-envelope.py record --run-dir "{run_dir}" --warning "customization_resolver_unavailable: <reason>"
   uv run skf-emit-result-envelope.py record --run-dir "{run_dir}" --warnings-file "{run_dir}/translate.json"
   uv run skf-emit-result-envelope.py sweep-runs --run-root "{project-root}/_bmad-output/.skf-run" --prefix skf-setup-
+  uv run skf-emit-result-envelope.py claim-run --run-root "{project-root}/_bmad-output/.skf-run" --prefix skf-audit-skill- --stamp "{timestamp}"
 
 Run root hygiene (`sweep-runs`). Every workflow's run folders sit in one
 run root, `_bmad-output/.skf-run/`, and BMAD keeps planning output that
@@ -484,6 +540,37 @@ is never a candidate:
    "removed": [name, ...], "failed": [name, ...]}. A usage error (a root
   not called `.skf-run`, a prefix of another shape, --days below 1)
   exits 1 with a JSON error on stderr.
+
+Run folders named for a second (`claim-run`). A workflow whose run folder
+and report files carry the second the run started, `<YYYYMMDD-HHmmss>`,
+names its run folder `<prefix><stamp>` in the run root, and two runs that
+start in the same second would take one name. claim-run makes the folder
+with one mkdir, which fails when the name exists, so no two runs ever hold
+the same folder, and moves on to the next second's name when another run
+holds it:
+
+  - --run-root must name a folder called `.skf-run`; it is created when
+    missing, as `mkdir -p` would. --prefix is `skf-` plus a workflow name
+    and a `-`, as sweep-runs takes it.
+  - --stamp is the `YYYYMMDD-HHmmss` the run took at activation, from
+    whichever clock its workflow reads; it is tried first. When a folder
+    or a file of that name exists, the stamp moves on by one second (the
+    calendar's, so 20261231-235959 is followed by 20270101-000000) and
+    the call tries again, up to 60 names. With no --stamp, or one that is
+    not a `YYYYMMDD-HHmmss` time, the first name is the clock's, in UTC.
+  - The folder name stays `<prefix><YYYYMMDD-HHmmss>`: what reads the time
+    back from it (the result file stamp of a `result_stamp: "run_id"`
+    workflow) reads the stamp the run kept. The run binds its timestamp
+    and its run folder from the output, so every file it names from the
+    timestamp is that run's alone too.
+
+  It prints one JSON object and exits 0 when it made the folder:
+  {"status": "ok", "run_dir": str, "timestamp": str, "requested": str|null}
+  (`run_dir` absolute; `requested` the --stamp given, null for none). A
+  usage error (a root not called `.skf-run`, a prefix of another shape)
+  exits 1, and a folder it cannot make (the run root not writable, 60
+  names taken) exits 2, each with a JSON error on stderr and no folder
+  made.
 
 Exit codes:
   0 success
@@ -551,7 +638,7 @@ RENAME_WORKFLOW = "skf-rename-skill"
 # The `$defs` entry whose `const` holds a schema's emitter settings.
 META_KEY = "skf-envelope"
 META_FIELDS = ("workflow", "prefix", "wrapper", "halt_status", "exit_codes",
-               "success_exit_code", "result_file", "result_stamp", "halt_defaults")
+               "success_exit_code", "finish_halt_reasons", "result_file", "result_stamp", "halt_defaults")
 SINK_DECISIONS = "headless-decisions.jsonl"
 SINK_WARNINGS = "warnings.jsonl"
 # The run's halt state, which emit-halt --run-dir reads (see "Run sink").
@@ -743,6 +830,9 @@ def _assemble_warnings(payload: dict) -> list[str]:
         warnings.append(f"ccc_registry_stale_removed: {p}")
     if payload.get("qmd_status") == "daemon_stopped":
         warnings.append("qmd_daemon_stopped")
+    # The banner's `ccc doctor` line, for a run that shows no banner: the ccc index fails until it is resolved.
+    if _normalize_tools(payload.get("tools"))["ccc"] and _ccc_daemon(payload) == "error":
+        warnings.append("ccc_daemon_error")
     # A registered collection QMD lists with no file answers no search; its
     # folder's cause says whether re-indexing can refill it.
     causes = _dict(payload.get("hygiene_empty_causes"))
@@ -785,6 +875,11 @@ def _assemble_warnings(payload: dict) -> list[str]:
         warnings += [f"orphan_removed: {name}" for name in _strings(orphan.get("removed"))]
         warnings += [f"orphan_remove_failed: {name}" for name in _strings(orphan.get("failed"))]
     return warnings
+
+
+def _ccc_daemon(payload: dict):
+    """The ccc daemon's state detect-tools reported (healthy, error, ...), or None."""
+    return _dict(_dict(payload.get("tools")).get("ccc")).get("daemon")
 
 
 def _dict(value) -> dict:
@@ -1410,7 +1505,7 @@ def render_report(payload: dict, copy: dict) -> list[str]:
     added, removed, changed = inner["tools_added"], inner["tools_removed"], inner["tier_changed"]
     index = inner["ccc_index"]["status"]
     probes = _dict(payload.get("tools"))
-    ccc_daemon = _dict(probes.get("ccc")).get("daemon")
+    ccc_daemon = _ccc_daemon(payload)
     root = str(payload.get("project_root") or "{project-root}").rstrip("/\\")
     hygiene = payload.get("hygiene_result")
     settings_written = payload.get("settings_yml_written")
@@ -2025,6 +2120,47 @@ def _stamps(seconds: int) -> tuple[str, str]:
     return f"{y:04d}-{mo:02d}-{d:02d}T{h:02d}:{mi:02d}:{s:02d}Z", f"{y:04d}{mo:02d}{d:02d}-{h:02d}{mi:02d}{s:02d}"
 
 
+def _civil_seconds(y: int, mo: int, d: int, h: int, mi: int, s: int) -> int:
+    """The Unix time of a UTC date and time (Howard Hinnant's days_from_civil), the inverse of _utc_parts."""
+    y -= 1 if mo <= 2 else 0
+    era = y // 400
+    yoe = y - era * 400
+    doy = (153 * (mo + (-3 if mo > 2 else 9)) + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return (era * 146097 + doe - 719468) * 86400 + h * 3600 + mi * 60 + s
+
+
+_RUN_START_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})Z|-(\d{2})(\d{2})(\d{2}))(?![0-9])")
+_EFFORT_RE = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
+
+
+def run_start(run_id) -> int | None:
+    """The Unix time a run started, from the clock stamp its run id starts with, or None (see "Cost")."""
+    m = _RUN_START_RE.match(run_id) if isinstance(run_id, str) else None
+    if m is None:
+        return None
+    y, mo, d = (int(g) for g in m.group(1, 2, 3))
+    h, mi, s = (int(g) for g in (m.group(4, 5, 6) if m.group(4) is not None else m.group(7, 8, 9)))
+    if not (1 <= mo <= 12 and 1 <= d <= 31 and h <= 23 and mi <= 59 and s <= 59):
+        return None
+    start = _civil_seconds(y, mo, d, h, mi, s)
+    return start if _utc_parts(start)[:3] == (y, mo, d) else None  # 20260231 is no date
+
+
+def run_cost(run_id, now: int, environ=None) -> dict:
+    """The `cost` object of an envelope built at Unix time `now` (see "Cost"); {} when nothing is known."""
+    environ = os.environ if environ is None else environ
+    cost: dict = {}
+    start = run_start(run_id)
+    if start is not None and start <= now:
+        cost["started_at"] = _stamps(start)[0]
+        cost["wall_time_s"] = now - start
+    effort = environ.get("CLAUDE_EFFORT")
+    if isinstance(effort, str) and _EFFORT_RE.match(effort.strip()):
+        cost["effort"] = effort.strip()
+    return cost
+
+
 # ─── generic envelope assembly ──────────────────────────────────────────────
 
 
@@ -2068,8 +2204,9 @@ def build_envelope(schema: dict, payload: dict, *, halt: bool, stamps: dict | No
     """Assemble a workflow's envelope from its payload (see the module docstring).
 
     `stamps` holds the timestamp, run_id and result_path the run supplies,
-    None where it has none; `decisions` and `warnings` are the run's full
-    lists, the payload's own entries included. Pure apart from _die.
+    None where it has none, and its `cost` ({} or absent: none); `decisions`
+    and `warnings` are the run's full lists, the payload's own entries
+    included. Pure apart from _die.
     """
     meta = _meta_of(schema)
     stamps = stamps or {}
@@ -2077,7 +2214,12 @@ def build_envelope(schema: dict, payload: dict, *, halt: bool, stamps: dict | No
     warnings = warnings if warnings is not None else _merged(
         payload_warnings(payload), _resolver_warning(payload))
     if meta["workflow"] == SETUP_WORKFLOW:
-        return _setup_envelope(payload, halt, warnings)
+        envelope = _setup_envelope(payload, halt, warnings)
+        inner = envelope["skf_setup"]
+        inner.pop("cost", None)
+        if stamps.get("cost") and "cost" in _inner_schema(schema).get("properties", {}):
+            inner["cost"] = dict(stamps["cost"])
+        return envelope
 
     inner_schema = _inner_schema(schema)
     props = inner_schema.get("properties", {})
@@ -2117,6 +2259,9 @@ def build_envelope(schema: dict, payload: dict, *, halt: bool, stamps: dict | No
         body.pop(key, None)
         if key in props and (values or key in required):
             body[key] = list(values)
+    body.pop("cost", None)  # stamped, never typed
+    if "cost" in props and stamps.get("cost"):
+        body["cost"] = dict(stamps["cost"])
     if "exit_code" in props and "exit_code" not in body:
         # A halt reads its halt_reason even where the schema has no field for
         # it, and never falls back to the success code.
@@ -2174,10 +2319,19 @@ def contract_errors(schema: dict, envelope) -> list[str]:
     halt_status = meta.get("halt_status")
     if halt_status and "status" in props and "halt_reason" in props:
         status, reason = inner.get("status"), inner.get("halt_reason")
-        if status == halt_status and reason is None:
-            errors.append(f"halt_reason must be set when status is {halt_status!r}")
-        if status != halt_status and reason is not None:
-            errors.append(f"halt_reason must be null when status is {status!r}; got {reason!r}")
+        # A finish of its own (finish_halt_reasons) carries the one halt_reason it maps, which no other status may.
+        finishes = meta.get("finish_halt_reasons") or {}
+        owner = next((s for s, r in finishes.items() if isinstance(reason, str) and r == reason), None)
+        if isinstance(status, str) and status in finishes:
+            if reason != finishes[status]:
+                errors.append(f"halt_reason must be {finishes[status]!r} when status is {status!r}; got {reason!r}")
+        elif owner is not None:
+            errors.append(f"halt_reason {reason!r} comes only with status {owner!r}; got {status!r}")
+        else:
+            if status == halt_status and reason is None:
+                errors.append(f"halt_reason must be set when status is {halt_status!r}")
+            if status != halt_status and reason is not None:
+                errors.append(f"halt_reason must be null when status is {status!r}; got {reason!r}")
     if meta.get("exit_codes") and "exit_code" in inner:
         reason = inner.get("halt_reason")
         expected = _derived_exit_code(meta, reason) if (reason is not None or "success_exit_code" in meta) else None
@@ -2242,11 +2396,83 @@ def _write_json_atomic(path: Path, value) -> None:
         raise
 
 
-def _result_record(payload: dict, envelope: dict, timestamp, run_id, decisions: list, warnings: list):
-    """The result file's content: the stamped result contract, or the envelope."""
+def project_root_of(run_path: Path | None) -> Path | None:
+    """The project a run folder sits in: the folder that holds the nearest `_bmad-output/.skf-run` above it.
+
+    A run folder is {project-root}/_bmad-output/.skf-run/<workflow>-<run_id>/, or one level deeper for a
+    `--batch` target (<batch>/<target>/, as skf-quick-batch.py names it). None for no run folder or one
+    elsewhere.
+    """
+    if run_path is None:
+        return None
+    for folder in Path(os.path.abspath(run_path)).parents:
+        if folder.name == ".skf-run" and folder.parent.name == "_bmad-output":
+            return folder.parent.parent
+    return None
+
+
+def project_relative(value, root: Path | None):
+    """`value` as a project-relative path written with `/` when it is an absolute path inside `root`.
+
+    A relative value, a value that is not a string and every value when
+    `root` is None come back unchanged; an absolute path outside the project
+    stays absolute (written with `/`), never a `../` chain.
+    """
+    if not isinstance(value, str) or not value or root is None:
+        return value
+    path = Path(value)
+    if not path.is_absolute():
+        return value
+    for candidate, base in ((Path(os.path.normpath(path)), Path(os.path.normpath(root))),
+                            (path.resolve(), Path(root).resolve())):
+        try:
+            relative = candidate.relative_to(base)
+        except ValueError:
+            continue
+        return relative.as_posix() or "."
+    return path.as_posix()
+
+
+def with_relative_report_path(record: dict, root: Path | None) -> dict:
+    """`record` with `report_relative_path`, project_relative's form of `report_path`, right after it (null
+    for a null report_path). Unchanged without `report_path` or with no project root."""
+    if root is None or "report_path" not in record:
+        return record
+    value = record["report_path"]
+    out = {}
+    for key, item in record.items():
+        if key == "report_relative_path":
+            continue
+        out[key] = item
+        if key == "report_path":
+            out["report_relative_path"] = project_relative(value, root) if isinstance(value, str) else None
+    return out
+
+
+def _relative_outputs(record: dict, root: Path | None) -> dict:
+    """`record` with each `outputs[].path` the result contract lists as project_relative writes it.
+
+    An item that is not an object, or holds no `path` string, is kept as it is: the record is still written.
+    """
+    outputs = record.get("outputs")
+    if root is None or not isinstance(outputs, list):
+        return record
+    rewritten = [{**item, "path": project_relative(item["path"], root)}
+                 if isinstance(item, dict) and isinstance(item.get("path"), str) else item
+                 for item in outputs]
+    return {**record, "outputs": rewritten}
+
+
+def _result_record(payload: dict, envelope: dict, timestamp, run_id, decisions: list, warnings: list,
+                   root: Path | None = None):
+    """The result file's content: the stamped result contract, or the envelope.
+
+    With the project root, each `outputs[].path` is written project-relative
+    and a `report_path` gains its `report_relative_path` sibling.
+    """
     contract = payload.get("result_contract")
     if contract is None:
-        return envelope
+        return with_relative_report_path(envelope, root)
     record = dict(contract)
     for key in CONTRACT_DEFAULTS:
         if key not in record and key in payload:
@@ -2256,7 +2482,7 @@ def _result_record(payload: dict, envelope: dict, timestamp, run_id, decisions: 
         record["run_id"] = run_id
     record["headless_decisions"] = list(decisions)
     record["warnings"] = list(warnings)
-    return record
+    return with_relative_report_path(_relative_outputs(record, root), root)
 
 
 def fold_rename_record(payload: dict, run_dir: Path | None, label: str) -> dict:
@@ -2315,8 +2541,10 @@ def run_emit(workflow: str | None, *, halt: bool, label: str, run_dir: str | Non
     caller that keeps an older helper's tolerance. A `payload` given here
     is used instead of stdin (emit-blocked's and emit-halt's options).
     `project_root`, `sidecar_path` and `forge_data_folder` give skf-init-forge's
-    paths (setup_paths()); `orphan_action`, `headless` and `quiet` its
-    orphan decision (orphan_decision()). `resolver_from` names the file
+    paths (setup_paths()); `project_root` is also, for any workflow, the root
+    the result files' paths are written relative to when no run folder under
+    `_bmad-output/.skf-run` gives one (project_root_of()); `orphan_action`,
+    `headless` and `quiet` its orphan decision (orphan_decision()). `resolver_from` names the file
     that holds the resolver's failure reason (resolver_reason_from()). A
     halt reads the run's halt state first (read_halt_state()): an
     interactive run prints nothing, and the state fills what the payload
@@ -2326,14 +2554,16 @@ def run_emit(workflow: str | None, *, halt: bool, label: str, run_dir: str | Non
     meta = _meta_of(schema)
     workflow = meta["workflow"]
     finished_setup = workflow == SETUP_WORKFLOW and not halt
-    if (project_root, sidecar_path, forge_data_folder) != (None, None, None) and not finished_setup:
-        _die(1, f"{label}: --project-root, --sidecar-path and --forge-data-folder give the paths of a "
-                "finished skf-init-forge run")
+    if (sidecar_path, forge_data_folder) != (None, None) and not finished_setup:
+        _die(1, f"{label}: --sidecar-path and --forge-data-folder give the paths of a finished skf-init-forge "
+                "run")
     orphan_flags = orphan_action is not None or headless or quiet
     if orphan_flags and not finished_setup:
         _die(1, f"{label}: --orphan-action, --headless and --quiet give the orphan decision of a finished "
                 "skf-init-forge run")
     run_path = Path(run_dir) if run_dir else None
+    # The root the result files' paths are written relative to: a run folder's project wins over --project-root.
+    root = project_root_of(run_path) or (Path(os.path.abspath(project_root)) if project_root else None)
     props = _inner_schema(schema).get("properties", {})
     state_fields: dict = {}
     state_problems: list[str] = []
@@ -2377,10 +2607,12 @@ def run_emit(workflow: str | None, *, halt: bool, label: str, run_dir: str | Non
         run_id = name[len(prefix):] if name.startswith(prefix) and len(name) > len(prefix) else name
 
     timestamp = file_stamp = None
+    now = int(time.time())
     if writes or "timestamp" in _inner_schema(schema).get("properties", {}):
-        timestamp, file_stamp = _stamps(int(time.time()))
+        timestamp, file_stamp = _stamps(now)
         if meta.get("result_stamp") == "run_id" and _is_file_stamp(run_id):
             file_stamp = run_id
+    cost = run_cost(run_id, now)
 
     sink_decisions, sink_warnings, problems = read_sink(run_path)
     item_schema = _decision_schema(schema)
@@ -2405,9 +2637,11 @@ def run_emit(workflow: str | None, *, halt: bool, label: str, run_dir: str | Non
         warnings = _merged(payload_warnings(payload), _resolver_warning(payload),
                            sink_warnings, problems, tolerated, extra)
         stamps = {"timestamp": timestamp, "run_id": run_id,
-                  "result_path": per_run.as_posix() if per_run else None}
+                  "result_path": per_run.as_posix() if per_run else None, "cost": cost}
         envelope = build_envelope(schema, payload, halt=halt, stamps=stamps,
                                   decisions=decisions, warnings=warnings)
+        if "report_relative_path" in _inner_schema(schema).get("properties", {}):
+            envelope = with_relative_report_path(envelope, root)
         errors = contract_errors(schema, envelope)
         if errors:
             if per_run is not None:
@@ -2421,7 +2655,7 @@ def run_emit(workflow: str | None, *, halt: bool, label: str, run_dir: str | Non
 
     envelope, warnings = assemble()
     if per_run is not None:
-        record = _result_record(payload, envelope, timestamp, run_id, decisions, warnings)
+        record = _result_record(payload, envelope, timestamp, run_id, decisions, warnings, root)
         latest = result_path_dir / f"{stem}-latest.json"
         for path in (per_run, latest):
             try:
@@ -2798,6 +3032,83 @@ def sweep_runs(run_root: Path, prefix: str, days: int = STALE_RUN_DAYS, now: flo
     return result
 
 
+CLAIM_RUN_TRIES = 60
+_FILE_STAMP_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$")
+
+
+def _days_in_month(year: int, month: int) -> int:
+    if month == 2:
+        return 29 if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else 28
+    return 30 if month in (4, 6, 9, 11) else 31
+
+
+def _stamp_fields(stamp) -> tuple[int, int, int, int, int, int] | None:
+    """(year, month, day, hour, minute, second) of a `YYYYMMDD-HHmmss` time, or None when it names no time."""
+    m = _FILE_STAMP_RE.match(stamp) if isinstance(stamp, str) else None
+    if m is None:
+        return None
+    y, mo, d, h, mi, s = (int(g) for g in m.groups())
+    if not (1 <= mo <= 12 and 1 <= d <= _days_in_month(y, mo) and h <= 23 and mi <= 59 and s <= 59):
+        return None
+    return y, mo, d, h, mi, s
+
+
+def _next_stamp(fields: tuple[int, int, int, int, int, int]) -> tuple[int, int, int, int, int, int]:
+    """The calendar second after a valid stamp's."""
+    y, mo, d, h, mi, s = fields
+    s += 1
+    if s == 60:
+        s, mi = 0, mi + 1
+    if mi == 60:
+        mi, h = 0, h + 1
+    if h == 24:
+        h, d = 0, d + 1
+    if d > _days_in_month(y, mo):
+        d, mo = 1, mo + 1
+    if mo == 13:
+        mo, y = 1, y + 1
+    return y, mo, d, h, mi, s
+
+
+def claim_run(run_root: Path, prefix: str, stamp: str | None = None, now: float | None = None) -> dict:
+    """Make `<run_root>/<prefix><stamp>`, moving the stamp on a second at a time past names another run holds.
+
+    Raises OSError when the folder cannot be made, FileExistsError when
+    every one of CLAIM_RUN_TRIES names is taken.
+    """
+    fields = _stamp_fields(stamp)
+    if fields is None:
+        fields = _utc_parts(int(time.time() if now is None else now))
+    run_root.mkdir(parents=True, exist_ok=True)
+    first = None
+    for _ in range(CLAIM_RUN_TRIES):
+        name = "{:04d}{:02d}{:02d}-{:02d}{:02d}{:02d}".format(*fields)
+        first = first or name
+        folder = run_root / f"{prefix}{name}"
+        try:
+            os.mkdir(folder)
+        except FileExistsError:
+            fields = _next_stamp(fields)
+            continue
+        return {"status": "ok", "run_dir": str(folder.absolute()), "timestamp": name,
+                "requested": stamp if isinstance(stamp, str) else None}
+    raise FileExistsError(f"every run folder name from {prefix}{first} to {prefix}{name} is taken")
+
+
+def cmd_claim_run(args) -> None:
+    run_root = Path(args.run_root)
+    if run_root.name != RUN_ROOT_NAME:
+        _die(1, f"--run-root must name the {RUN_ROOT_NAME} folder, got {args.run_root!r}")
+    if not _sweep_prefix_ok(args.prefix):
+        _die(1, f"--prefix must be skf- plus a workflow name and a hyphen, such as skf-audit-skill-, "
+                f"got {args.prefix!r}")
+    try:
+        result = claim_run(run_root, args.prefix, args.stamp)
+    except OSError as error:
+        _die(2, f"cannot create a run folder in {run_root}: {error.strerror or error}")
+    print(json.dumps(result))
+
+
 def cmd_sweep_runs(args) -> None:
     run_root = Path(args.run_root)
     if run_root.name != RUN_ROOT_NAME:
@@ -2850,6 +3161,11 @@ def main() -> None:
     p_sweep.add_argument("--prefix", required=True, help="The run folders to sweep, such as skf-setup-.")
     p_sweep.add_argument("--days", type=int, default=STALE_RUN_DAYS,
                          help=f"Remove a folder nothing in which changed for this many days (default {STALE_RUN_DAYS}).")
+    p_claim = sub.add_parser("claim-run", help="Make a run folder named for its start second that no other run holds.")
+    p_claim.add_argument("--run-root", required=True, help="The run root, {project-root}/_bmad-output/.skf-run.")
+    p_claim.add_argument("--prefix", required=True, help="The run folder's prefix, such as skf-audit-skill-.")
+    p_claim.add_argument("--stamp", default=None,
+                         help="The run's start, YYYYMMDD-HHmmss, tried first (default: the clock's, in UTC).")
     for p in (p_emit, p_halt):
         p.add_argument("--workflow", required=p is p_halt, default=None,
                        help="Workflow folder name or schema stem (emit: skf-init-forge when omitted).")
@@ -2875,7 +3191,11 @@ def main() -> None:
     p_render.add_argument("--tier-rules", default=None,
                           help="The tier-rules.md to read (default: shared/references/tier-rules.md beside this script's folder).")
     for p in (p_emit, p_render):
-        p.add_argument("--project-root", default=None, help="skf-init-forge: the project root (project_root).")
+        p.add_argument("--project-root", default=None,
+                       help="The project root: skf-init-forge's project_root, and for any workflow the root its "
+                            "result files' paths are written relative to when the run folder (--run-dir) is not "
+                            "under {project-root}/_bmad-output/.skf-run, as in an interactive Export Skill run. A "
+                            "run folder there wins.")
         p.add_argument("--sidecar-path", default=None,
                        help="skf-init-forge: the sidecar folder activation bound (needs --project-root); "
                             "config_path is the forge-tier.yaml in it.")
@@ -2944,6 +3264,8 @@ def main() -> None:
         cmd_render_report(args)
     elif cmd == "sweep-runs":
         cmd_sweep_runs(args)
+    elif cmd == "claim-run":
+        cmd_claim_run(args)
 
 
 if __name__ == "__main__":

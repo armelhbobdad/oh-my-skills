@@ -14,6 +14,7 @@ detectWorkspacesHelper: '{project-root}/_bmad/skf/scripts/skf-detect-workspaces.
 writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
 validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
 extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+composeDescriptionHelper: '{project-root}/_bmad/skf/scripts/skf-compose-description.py'
 ---
 
 # Step 1a: Auto-Scope Analysis
@@ -258,7 +259,7 @@ SKF_SKILL_NAME
 
 When `names[0].existing` is not null and names a skill §0c did not present (a skill from another source that already has the name this brief gets), load, read fully, then execute {coexistenceFile} with it as the one `matches[]` entry before §7 writes anything: [M]erge and [S]kip end the run there; [A]longside, the headless choice, sets `{coexistence_suffix}` to `-wiki` and continues here. Then, if `{coexistence_suffix}` is non-empty, append it to the skill name.
 
-The brief's `description` (one to three sentences, from the shape, the language and the manifest name) is worded toward `intent_hint` when it is not empty.
+The brief's `description` (one to three sentences, from the shape, the language, the manifest name and the §2 scan-root manifest's own description, if any) contains a literal `Use when` clause followed by a gerund (`Use when parsing ...`), worded toward `intent_hint` when it is not empty.
 
 ### 7. Write Analysis Report
 
@@ -325,7 +326,7 @@ The brief writer renders, checks and writes every brief, and applies the version
   "source_type": "source",
   "source_repo": "{project_path}",
   "language": "{detected_language}",
-  "description": "{1-3 sentence description based on shape, language, and manifest name}",
+  "description": "{1-3 sentence description based on shape, language, and manifest name, with a literal Use when clause}",
   "forge_tier": "{forge_tier}",
   "created": "{current_date}",
   "created_by": "{author_name}",
@@ -338,6 +339,14 @@ The brief writer renders, checks and writes every brief, and applies the version
 ```
 
 Leave out every other optional key: the writer reads an absent key as unset.
+
+Check each description with `{composeDescriptionHelper}` (SKF's `skf-compose-description.py` helper under the module root, counting UTF-16 units as SKF Skill Check does):
+
+```bash
+uv run {composeDescriptionHelper} check --json-file "{run_dir}/brief-{skill_name}.json"
+```
+
+When `ok` is false, correct `description` in that file once as each `problems[]` message says and check again. When a problem is left, keep the description and record `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning 'description_check: {skill_name}: <the problem codes>'` (if it fails, go on). Without the helper, skip the check.
 
 Only `description` and `scope_notes` are in your words. Every other value comes from an earlier section:
 
@@ -392,6 +401,8 @@ The shared emitter writes the result files and prints the envelope; this section
 }
 ```
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 Add `"coexistence": "alongside"` when `{coexistence_suffix}` is non-empty ([A]longside was selected in §0c), `"pinned_ref": "{pinned_ref}"` when `{pinned_ref}` is non-null, and `"pinned_version": "{pinned_version}"` when `{pinned_version}` is non-null (a branch pin, or a latest release whose tag is not a version, has none): these flow downstream to BS/CS for provenance recording. Put the same pin fields in `summary`. Then run:
 
 ```bash
@@ -401,5 +412,7 @@ uv run {emitEnvelopeHelper} emit --workflow skf-analyze-source --run-dir "{run_d
 The emitter stamps the UTC time, the run id and the decisions and warnings the run recorded into the record, writes `{forge_data_folder}/analyze-source-result-{YYYYMMDD-HHmmss}.json` and its `analyze-source-result-latest.json` copy, and prints the `SKF_ANALYZE_RESULT_JSON:` line on stdout (field rules in `references/headless-contract.md`). When `{headless_mode}` is true, bind `{result_envelope_line}` ← the line and do not display it here: the shared health check displays it verbatim as the run's last line (the line the retry below prints when the first run printed none, and empty when neither run printed one). A per-run record that could not be written leaves `result_path` null, and a `-latest` copy that could not be written leaves it set; either adds a `result_file_write_failed` warning to the line, and the run still finishes. If the emitter exits non-zero, correct `result-context.json` from the message on its stderr and run it once more; if it fails again, HARD HALT (exit code 4, `halt_reason: "write-failed"`, phase `step-auto-scope:9`, path `{forge_data_folder}`): "The result contract could not be written: {its message}."
 
 If `{onCompleteCommand}` is non-empty, the line's `result_path` is not null and its `warnings` hold no `result_file_write_failed` entry naming `analyze-source-result-latest.json`, invoke it now from `{project-root}`: `{onCompleteCommand} --result-path="{forge_data_folder}/analyze-source-result-latest.json"`. Display a hook failure; it never fails the run. When `{onCompleteCommand}` is non-empty but `result_path` is null or a `result_file_write_failed` warning names `analyze-source-result-latest.json` (the copy alone failed), skip the hook and say so: "on_complete skipped: `analyze-source-result-latest.json` was not written."
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 Then delete the run folder, whose payloads the emitter has read: `rm -rf "{run_dir}"`. Load, read fully, then execute {nextStepFile} to run the shared workflow health check.

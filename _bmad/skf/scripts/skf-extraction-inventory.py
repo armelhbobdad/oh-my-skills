@@ -43,7 +43,8 @@ Subcommands:
            pair of the diff's `public` or `other_definitions` (each other
            in-scope definition of a public name, #830; its name, or the
            name `local` gives it in that file) or `extraction_gaps`, or
-           when a `public` item of its name and family has no file;
+           when a `public` item of its family has no file and its name or
+           `local` is the export's (an untraced `X as Y` keeps both);
            `public: false` otherwise. A
            `public` item with `via` namespace and a `members` list (what
            the submodule passes on, which users reach as `pkg.sub.name`)
@@ -57,12 +58,25 @@ Subcommands:
            are kept as `public_surface`, so `add` marks an export read by
            eye the same way. Any other scope type, and a family with no
            barrel, mark nothing. A public-api run with no entry-point diff,
-           an incomplete one, one with errors or one whose
-           entry_points.unresolved is not empty marks nothing either
+           an incomplete one or one with errors marks nothing either
            (`public_surface` null), with one warning that says why: every
-           export is then documented. One warning names the exports marked
-           `public: false`, each as `name (file)` (the first ten, then how
-           many more).
+           export is then documented. So does one whose
+           entry_points.unresolved holds an item that hides which names a
+           module passes on, since an export reachable through it cannot
+           be told from an internal one: a package entry point no file
+           answers, a star import, `export *` or glob whose module no file
+           here holds, a namespace whose module the trace could not read
+           (the item's `via` namespace, or its `public` item's `members`
+           null), or a Rust `pub mod` no file
+           of its own holds (a `crate::` path). An unresolved item that
+           names one name (a re-export from a compiled module, another
+           package, or a module the trace does not follow from that entry
+           point) blocks nothing: the name stays public (by the no-file
+           rule above when the diff gives it no file), every other export
+           is marked as above, and one warning names each such item, as
+           `name (entry, from module)` (the first ten, then how many more).
+           One warning names the exports marked `public: false`, each as
+           `name (file)` (the first ten, then how many more).
 
   add      --inventory <file> --field exports|t2_annotations|t3_items|warnings
            Read a JSON list on stdin (objects; strings for warnings) and
@@ -124,7 +138,12 @@ Subcommands:
            else null), provenance_version (default
            "2.0"), skill_name (default the inventory's), skill_type
            (default "single") and generated_at (default now, ISO-8601
-           UTC); any other key is refused. entries[] holds the entry of
+           UTC); any other key is refused. The header also carries
+           signature_format 2, after provenance_version: the shape of the
+           signatures the entries hold (Python's `/` and bare `*` markers
+           kept, no one-line body in a return type), which
+           skf-structural-diff.py reads to tell a map written before it
+           from one written after. entries[] holds the entry of
            every export of the inventory, in its order, but one marked
            `public: false` (off a public-api skill's public surface, which
            neither entries[] nor `unsigned` lists): export_name,
@@ -135,15 +154,20 @@ Subcommands:
            ast_node_type its recipe declares, signature_source T1); any
            other was read by eye and is T1-low (extraction_method
            source-read, ast_node_type null, signature_source T1-low).
-           params holds the map's typed strings, one per parameter the
-           runner (or a patch) recorded: `name: type`, `name?: type` for a
-           JS/TS parameter that is optional and has no default,
-           ` = default` after a default, and the type alone for a
-           parameter with no name; a string a patch or an add sent is kept
-           as it is. params and return_type are null on an export whose
-           params is null: any export but a function, or a function nobody
-           read the signature of, which `unsigned` lists (patch them and
-           run provenance again). The inventory is not changed.
+           params holds the map's typed strings, one per parameter the runner
+           (or a patch) recorded: `name: type`, `name?: type` for a JS/TS
+           parameter that is optional and has no default, ` = default` after a
+           default, the type alone for a parameter with no name, and a Python
+           def's parameter-kind markers as the def writes them, `/` after the
+           positional-only parameters and a bare `*` before the keyword-only
+           ones (the runner records each as a parameter of that name); a
+           string a patch or an add sent is kept as it is. params and
+           return_type are null on an export whose params is null: any export
+           but a function, or a function nobody read the signature of, which
+           `unsigned` lists (patch them and run provenance again). An export
+           the runner (or an add) recorded with `async` true, an async
+           function, gets `async: true` after return_type; any other entry has
+           no `async` key. The inventory is not changed.
            With --add-entries, stdin holds instead a JSON object with an
            `entries` list, a `file_entries` list or both, appended to the
            map at --target: the entries the inventory does not hold (T2 and
@@ -485,6 +509,9 @@ def _relative_source(entry: dict) -> bool:
 
 
 PUBLIC_API = "public-api"
+NOT_PUBLIC_NAMED = 10  # the names the not-public warning spells out, as update-skill's apply does
+NOT_PUBLIC_LEAD = "Off the public surface: "
+UNTRACED_LEAD = "Not traced to a file here: "
 # A record's language family, the one whose entry points declare its names: skf-extract-public-api.py's FAMILY_OF,
 # by the record's `language`, else by its file's extension (that script's EXTENSION_LANGUAGES).
 _FAMILY_OF_LANGUAGE = {"python": "python", "typescript": "javascript", "tsx": "javascript",
@@ -499,9 +526,10 @@ class _PublicSurface:
     docstring)."""
 
     def __init__(self, diff: dict, statuses: dict):
+        self.untraced: list[dict] = []  # the unresolved items naming one name each (public_surface)
         self.barrels = {family for family, status in statuses.items() if status == "barrel"}
         self.pairs: set[tuple[str, str]] = set()
-        self.unfiled: set[tuple[object, str]] = set()  # (family, name) of a public name no file defines
+        self.unfiled: set[tuple[object, str]] = set()  # (family, name or local) of a public name no file defines
         for key in ("public", "other_definitions", "extraction_gaps"):
             for item in diff.get(key) or []:
                 if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"]:
@@ -519,11 +547,12 @@ class _PublicSurface:
 
     def _add(self, family: object, name: str, local: object, path: object, listed_public: bool) -> None:
         """The pairs one public name (or gap) gives: (name, file) and (local, file), or, with no file, its
-        (family, name) when `public` lists it."""
+        (family, name) and (family, local) when `public` lists it: an untraced `from .m import X as Y` keeps the
+        definition of X public as well as any export named Y."""
         file = _norm_path(path)
         if not file:
             if listed_public:
-                self.unfiled.add((family, name))
+                self.unfiled.update((family, n) for n in (name, local) if isinstance(n, str) and n)
             return
         self.pairs.update((n, file) for n in (name, local) if isinstance(n, str) and n)
 
@@ -538,11 +567,58 @@ class _PublicSurface:
         return (name, path) in self.pairs or (family, name) in self.unfiled
 
 
+def _hides_names(item: object, unread: set[tuple[object, object]]) -> bool:
+    """Whether an entry_points.unresolved item hides which names a module passes on: a package entry point no file
+    answers (no `entry`), a star import, `export *` or glob (name `*`), a Rust `pub mod` no file of its own holds
+    (a `crate::` path), or a namespace whose module the trace could not read (the item's `via` namespace, or, from
+    a runner that does not mark it, a `public` row of the diff, at that entry and name, with null `members`; the
+    mark matters when another entry point holds the name, so no row is the namespace's). Anything else names one
+    name, which a module no file here holds passes on: a compiled module, another package, or a module the trace
+    does not follow from that entry point."""
+    if not isinstance(item, dict) or not isinstance(item.get("entry"), str):
+        return True
+    name, source = item.get("name"), item.get("from")
+    if not isinstance(name, str) or not name or name == "*" or item.get("via") == "namespace":
+        return True
+    if isinstance(source, str) and source.startswith("crate::"):
+        return True
+    return (item["entry"], name) in unread
+
+
+def unresolved_items(extraction: object) -> tuple[list[dict], list[dict]]:
+    """(the entry_points.unresolved items that hide which names a module passes on, the items that each name one
+    name) of the recipe runner's output: see init's "Public surface" in the module docstring."""
+    if not isinstance(extraction, dict):
+        return [], []
+    points, diff = extraction.get("entry_points"), extraction.get("entry_point_diff")
+    items = points.get("unresolved") if isinstance(points, dict) else None
+    if not isinstance(items, list):
+        return [], []
+    rows = diff.get("public") if isinstance(diff, dict) else None
+    unread = {(row.get("entry"), row.get("name")) for row in rows or []
+              if isinstance(row, dict) and row.get("via") == "namespace" and row.get("members") is None}
+    hidden, named = [], []
+    for item in items:
+        (hidden if _hides_names(item, unread) else named).append(item)
+    return hidden, named
+
+
+def _unresolved_label(item: object) -> str:
+    """One unresolved item as a warning names it."""
+    if not isinstance(item, dict):
+        return json.dumps(item)
+    if not isinstance(item.get("entry"), str):
+        return f"{item.get('package')} subpath {item.get('subpath')}"
+    return f"{item.get('name')} ({item.get('entry')}, from {item.get('from')})"
+
+
 def public_surface(extraction: object) -> tuple[_PublicSurface | None, str | None]:
     """(the public surface, None) of the recipe runner's output when its scope type is public-api; (None, why the
     surface cannot be read from it) for a public-api run with no entry-point diff, an incomplete one, one with
-    errors or one whose entry points name a module the trace could not follow; (None, None) for any other scope
-    type. With no surface every export is kept, as before."""
+    errors or one whose entry_points.unresolved holds an item that hides which names a module passes on
+    (unresolved_items); (None, None) for any other scope type. With no surface every export is kept, as before.
+    An unresolved item that names one name blocks nothing: the surface's `untraced` lists it, for the warning
+    untraced_warning gives."""
     if not isinstance(extraction, dict):
         return None, None
     scope, diff, points = extraction.get("scope"), extraction.get("entry_point_diff"), extraction.get("entry_points")
@@ -554,9 +630,29 @@ def public_surface(extraction: object) -> tuple[_PublicSurface | None, str | Non
         return None, "the recipe runner gave no entry-point diff (Quick tier, or a run that could not read the tree)"
     if extraction.get("status") == "incomplete" or extraction.get("errors"):
         return None, "the recipe runner's run is incomplete"
-    if points.get("unresolved"):
-        return None, "an entry point names a module the runner could not trace (entry_points.unresolved)"
-    return _PublicSurface(diff, statuses), None
+    hidden, named = unresolved_items(extraction)
+    if hidden:
+        listed = ", ".join(_unresolved_label(item) for item in hidden[:NOT_PUBLIC_NAMED])
+        more = f" and {len(hidden) - NOT_PUBLIC_NAMED} more" if len(hidden) > NOT_PUBLIC_NAMED else ""
+        return None, ("an entry point passes on names from a module the runner could not trace, so which names it "
+                      f"gives is unknown (entry_points.unresolved: {listed}{more})")
+    surface = _PublicSurface(diff, statuses)
+    surface.untraced = named
+    return surface, None
+
+
+def untraced_warning(surface: _PublicSurface | None) -> str | None:
+    """The one warning naming the public names the runner could not trace to a file here (the unresolved items
+    that each name one name), or None when there is none."""
+    named = getattr(surface, "untraced", None) or []
+    if not named:
+        return None
+    listed = ", ".join(_unresolved_label(item) for item in named[:NOT_PUBLIC_NAMED])
+    more = f" and {len(named) - NOT_PUBLIC_NAMED} more" if len(named) > NOT_PUBLIC_NAMED else ""
+    return (f"{UNTRACED_LEAD}{len(named)} public name(s) an entry point re-exports from a module no file here "
+            f"holds (a compiled module, another package, or a module the runner does not follow from that entry "
+            f"point): {listed}{more}. Each stays public (an export of its name is marked public where the runner "
+            "gives it no file), and every other export is marked by the public surface as usual")
 
 
 # The fields of an entry_point_diff item the rule reads, which the inventory's public_surface keeps for `add`, and
@@ -565,8 +661,6 @@ SURFACE_FIELDS = {"public": ("name", "language", "file", "local", "via", "member
                   "other_definitions": ("name", "language", "file", "local"),
                   "extraction_gaps": ("name", "language", "file")}
 MEMBER_FIELDS = ("name", "local", "file")
-NOT_PUBLIC_NAMED = 10  # the names the not-public warning spells out, as update-skill's apply does
-NOT_PUBLIC_LEAD = "Off the public surface: "
 
 
 def _surface_state(extraction: dict) -> dict:
@@ -668,6 +762,9 @@ def init(skill: str, mode: str, tier: str, extraction: dict | None = None, detec
                                     "no export is marked `public: false`, so every export found is documented")
         if surface is not None:
             data["public_surface"] = _surface_state(extraction)
+            untraced = untraced_warning(surface)
+            if untraced:
+                data["warnings"].append(untraced)
             _write_not_public_warning(data)
     if detected is not None:
         if not isinstance(detected, dict):
@@ -861,7 +958,9 @@ JS_LANGUAGES = frozenset({"typescript", "tsx", "javascript"})
 
 def typed_param(param, language: str | None) -> str | None:
     """One parameter as the provenance map writes it ('userId: string',
-    'options?: TokenOptions', 'retries: int = 3'); a string is kept."""
+    'options?: TokenOptions', 'retries: int = 3', and a Python marker the
+    runner records as a parameter of that name as '/' or '*'); a string is
+    kept."""
     if isinstance(param, str):
         return param
     if not isinstance(param, dict):
@@ -922,6 +1021,7 @@ def provenance_entries(data: dict) -> tuple[list[dict], list[str]]:
             "export_type": export.get("export_type"),
             "params": params,
             "return_type": export.get("return_type") if params is not None else None,
+            **({"async": True} if export.get("async") is True else {}),
             "source_file": export.get("source_file"),
             "source_line": export.get("source_line"),
             **_labels(export),
@@ -954,10 +1054,21 @@ def map_header(data: dict, given) -> dict:
     return {key: given[key] if key in given else defaults.get(key, default) for key, default in MAP_HEADER.items()}
 
 
+# The shape of the signatures a map this writes holds: Python's `/` and bare `*` markers kept, no one-line body in a
+# return type. skf-structural-diff.py reads a map without it (or with a smaller one) as older, and compares its
+# signatures in the older shape.
+SIGNATURE_FORMAT = 2
+
+
 def provenance_map(data: dict, header) -> tuple[dict, list[str]]:
     """(the provenance map of the inventory, the functions with no params)."""
     entries, unsigned = provenance_entries(data)
-    return {**map_header(data, header), "entries": entries}, unsigned
+    doc: dict = {}
+    for key, value in map_header(data, header).items():
+        doc[key] = value
+        if key == "provenance_version":
+            doc["signature_format"] = SIGNATURE_FORMAT
+    return {**doc, "entries": entries}, unsigned
 
 
 def add_map_entries(provenance: dict, payload, off: frozenset = frozenset()) -> tuple[int, int, list[dict]]:

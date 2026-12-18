@@ -85,6 +85,14 @@ assignment inside a block).
       that destructures, and a `module.exports`, `exports` or
       `exports.<name>` assignment that does not open its line (in an `if`, a
       block or a function, so which one runs the file alone cannot tell).
+      The same forms are read at the top level of a column-0 ambient
+      `declare module '<name>' { ... }` block whose name is the package's
+      own (the manifest's `name`), each statement without its indent, so a
+      `.d.ts` that declares the package's API in such a block gives its
+      names (`export = <name>` included, typed by the block's own
+      declaration of it); a block that names another module (an
+      augmentation) gives none, and with no manifest name a warning names
+      each block.
   Python  with `__all__` (literal lists and tuples, however the module
       builds it, read as full mode reads it), every public name it lists,
       typed by what binds it in the file: `def` (async def included),
@@ -192,8 +200,12 @@ not state, in this order, and names where it came from in `version_source`:
 
 A file the lookups read is read under --source-root; with --repo and
 --tree-file, one the listing holds is fetched there first, at --ref. A
-version a file gives must start with a digit and be no placeholder, and
-one a tag gives drops a leading `v`. For JavaScript and TypeScript read
+version a file gives must start with a digit and be no placeholder (a
+`workspace:` protocol, a semantic-release sentinel such as
+`0.0.0-development`, a version whose every number is 0 such as `0.0.0`,
+`0.0.0-dev` or `0.0.0.dev0`, or one such as `999.0.0` whose major is three
+or more nines and every other number 0), and one a tag gives drops a
+leading `v`. For JavaScript and TypeScript read
 with --repo at the default branch, a manifest pre-release (`-alpha`,
 `-beta`, `-rc`, `-next`, `-canary`) gives way to the newest release, with
 a warning. When nothing gives a version, a warning says so.
@@ -470,10 +482,21 @@ kind the recipe declares, and
 `export_type` its metadata.export_type (for a list, the declaration
 keyword before the name picks one). A function (export_type `function`)
 also gets `params`, each parameter read from `signature` as {name, type,
-default, optional} (Python's through its own parser; a rest or variadic
-parameter, `...rest`, `*args`, `**kwargs` or Go's `...T`, is optional, and
-a Go name shares the type written after it), and `return_type`, the type
-the declaration states, null when it states none. Both are null for any
+default, optional} (Python's through its own parser, with its
+parameter-kind markers where the def writes them, each a parameter of
+that name with no type or default and not optional: `/` after the
+positional-only parameters, and a bare `*` before the keyword-only ones
+when no `*args` comes first; a rest or variadic parameter, `...rest`,
+`*args`, `**kwargs` or Go's `...T`, is optional, and a Go name shares the
+type written after it), and `return_type`, the type the declaration
+states, null when it states none (the type alone: the body a one-line
+function writes after it, `void {}` or `u8 { 1 }`, is no part of it,
+while a TypeScript object type, a Go `struct{}` or `interface{}` is). A
+function the declaration makes async
+(a Python `async def`, a JS/TS `async function` or a const bound to an
+`async` arrow or function, unless the const's type annotation gives a
+type parameter a default, a Rust `async fn`) also gets `async: true`;
+any other export has no `async` key. Both are null for any
 other export, and for a signature the reader does not parse (one cut at
 the line cap, say), which the caller then reads by eye. An item of a local `export { ... }`
 list takes instead the type of the top-level binding it names in its file:
@@ -491,8 +514,11 @@ included, a build output mapped back to its source when the target is not
 committed, a pattern subpath's `*` matched against the tree, one entry per
 file, less the subpaths a `null` target takes out), else its
 types/module/main fields, else index.* or src/index.*; a Python package's
-top __init__.py (its __all__ when it has one, else the public names it
-defines or imports from the package, and those its star imports give); a
+top __init__.py (its __all__ when it has one and every part of it is a
+string literal, else the public names it defines or imports from the
+package, and those its star imports give; for `__all__ = _target.__all__
++ ["X"]`, X and the names read the second way, as its literal part alone
+would miss _target's); a
 crate's lib.rs (its `pub use` items, globs included, and column-0
 unrestricted `pub` items); a Go package's capitalized top-level names
 outside _test.go, package main and internal/ folders. Each entry point is
@@ -650,6 +676,7 @@ Output JSON (stdout, or -o):
     "exports": [{"export_name", "source_file", "source_line", "signature_line",
                  "signature", "params": [{"name", "type", "default",
                  "optional"}, ...] | null, "return_type": "<type>" | null,
+                 "async": true,  # only on an async function
                  "citation": "[AST:<file>:L<line>]", "ast_recipe",
                  "ast_node_type", "export_type", "language",
                  "from": "<module>" | null, "from_file": "<file>" | null,
@@ -670,7 +697,8 @@ Output JSON (stdout, or -o):
                                        "non_root_subpaths": N,
                                        "wildcard_subpaths": N}, ...],
                      "unresolved": [{"package", "subpath", "targets"}
-                                    | {"entry", "name", "from", "file"}, ...]},
+                                    | {"entry", "name", "from", "file",
+                                       "via"}, ...]},  # via: namespace only
     "entry_point_diff": {
         "public": [{"name", "language", "entry", "via", "from", "local",
                     "file", "line",
@@ -711,7 +739,9 @@ is null where no line defines the name (a module, a name from another
 package), and a member's `file` is null for a name from another package.
 An `unresolved` item names a subpath whose targets name no file, or a
 chain met tracing `entry` that stops at `file`, the module `from` naming
-no file here.
+no file here; one that re-exports that module as a whole (a JS/TS
+`export * as ns from`) has `via` namespace, since which names it passes
+on is unknown.
 Without ast-grep the JSON still has the files in scope, the entry points'
 `files`, the `exports_maps`, the unresolved subpaths and the `arms`.
 `file_issues` lists the files to read by eye: a file ast-grep skips (not
@@ -1328,13 +1358,76 @@ def _js_more_declarators(code: str, pos: int) -> list[tuple[int, str]]:
     return names
 
 
+# A column-0 ambient module declaration, `declare module 'name'`: its
+# quote opens the module's name.
+_JS_AMBIENT_MODULE_RE = re.compile(r"^declare\s+module\s+(['\"])", re.MULTILINE)
+
+
+def _ambient_module_blocks(content: str, code: str, package: str | None, source_file: str,
+                           warnings: list[str] | None) -> list[tuple[str, str]]:
+    """(text, blanked text) of each column-0 `declare module '<package>' {
+    ... }` block of a file, the module's own name: the lines at the block's
+    top level, each without its indent, and every other line empty, so the
+    column-0 readers read the block's statements at the lines they hold. A
+    block that names another module adds nothing (it augments that module);
+    with no package name, a warning names each block."""
+    blocks: list[tuple[str, str]] = []
+    for m in _JS_AMBIENT_MODULE_RE.finditer(code):
+        quote = m.end(1) - 1
+        close = code.find(code[quote], quote + 1)
+        brace = _JS_SPACE_RE.match(code, close + 1).end() if close >= 0 else -1
+        if brace < 0 or not code.startswith("{", brace):
+            continue  # `declare module 'x';`, a shorthand that declares no name
+        name = _js_string(content, code, quote)
+        if package is None:
+            _note(warnings, f"{source_file} line {_line_of(code, m.start())}: `declare module '{name}'` declares "
+                            "a module's names, and no manifest names the package, so quick mode does not read "
+                            "them: read them by eye")
+            continue
+        if name != package:
+            continue
+        end = _close(code, brace, angle=False)
+        end = len(code) if end is None else end
+        texts: list[str] = []
+        codes: list[str] = []
+        depth, start = 0, brace + 1
+        for code_line in code[start:end].split("\n"):
+            text_line = content[start:start + len(code_line)]
+            if depth == 0:
+                lead = len(code_line) - len(code_line.lstrip())
+                texts.append(text_line[lead:])
+                codes.append(code_line[lead:])
+            else:
+                texts.append("")
+                codes.append("")
+            depth += code_line.count("{") - code_line.count("}")
+            start += len(code_line) + 1
+        before = "\n" * code.count("\n", 0, brace)
+        blocks.append((before + "\n".join(texts), before + "\n".join(codes)))
+    return blocks
+
+
 def scan_exports_js(content: str, source_file: str, warnings: list[str] | None = None,
-                    unlisted: list[dict] | None = None, defaults: bool = True) -> list[dict]:
+                    unlisted: list[dict] | None = None, defaults: bool = True,
+                    package: str | None = None) -> list[dict]:
     """The names a JS/TS entry file exports (see "Quick mode" above), read
     from its text with comments, string contents and regular expressions
-    blanked. Without `defaults` (a module reached through `export *`) its
-    `export default` is left out, unread and unwarned."""
+    blanked: its column-0 statements, then those at the top level of each
+    ambient `declare module '<package>' { ... }` block that names the
+    package itself (a `.d.ts` that declares its API that way). Without
+    `defaults` (a module reached through `export *`) its `export default`
+    is left out, unread and unwarned."""
     code = _blank(content, "js")
+    found = _js_found(content, code, source_file, warnings, unlisted, defaults)
+    for block_text, block_code in _ambient_module_blocks(content, code, package, source_file, warnings):
+        found.extend(_js_found(block_text, block_code, source_file, warnings, unlisted, defaults))
+    return _exports(found, source_file)
+
+
+def _js_found(content: str, code: str, source_file: str, warnings: list[str] | None,
+              unlisted: list[dict] | None, defaults: bool) -> list[tuple[int, str, str]]:
+    """(offset, name, type) of each name the column-0 statements of `code`
+    (`content` blanked) export: scan_exports_js's reading of one text."""
     declared: dict[str, str] = {}
     found: list[tuple[int, str, str]] = []
     read_defaults: set[int] = set()  # the `export default` statements a name was read from
@@ -1412,7 +1505,7 @@ def scan_exports_js(content: str, source_file: str, warnings: list[str] | None =
         else:
             _note(warnings, f"{source_file} line {line}: `{target}` is assigned inside a block or a condition: "
                             "read the names it exports by eye")
-    return _exports(found, source_file)
+    return found
 
 
 def _py_export_type(binding: dict | None) -> str:
@@ -1436,27 +1529,117 @@ def _py_all_unread(node: ast.AST | None) -> bool:
     return True
 
 
+# The calls that give back the names of the one value they take, in another
+# order or container (`sorted` may also take `key` and `reverse`).
+_PY_ALL_KEEPING_CALLS = ("sorted", "list", "tuple", "set", "frozenset")
+
+
+def _py_all_self(node: ast.AST | None, names: list[str]) -> tuple[list[str], bool] | None:
+    """How an `__all__` value that reads the module's own `__all__` reads,
+    `__all__` holding `names` before it: (the names it holds, whether it
+    also holds a part no reader of this file can list). The module's own
+    `__all__` gives `names` alone, in `sorted()`, `list()`, `tuple()`,
+    `set()` or `frozenset()`, in a comprehension that passes each of its
+    names through (an `if` in it can only drop names, so all are kept), or
+    as a part of a `+` or a starred element, whose other parts add their
+    literal names as `__all__ += ...` would: `__all__ + ["Z"]` holds
+    `names` and Z, `__all__ + _x.__all__` holds `names` and a part no
+    reader can list. None when the value reads no `__all__` of its own in
+    one of these ways."""
+    if isinstance(node, ast.Name):
+        return (list(names), False) if node.id == "__all__" else None
+    if isinstance(node, ast.Call):
+        func = node.func.id if isinstance(node.func, ast.Name) else None
+        keywords = ("key", "reverse") if func == "sorted" else ()
+        if (func in _PY_ALL_KEEPING_CALLS and len(node.args) == 1 and not isinstance(node.args[0], ast.Starred)
+                and all(k.arg in keywords for k in node.keywords)):
+            return _py_all_self(node.args[0], names)
+        return None
+    if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp)):
+        loop = node.generators[0]
+        if (len(node.generators) == 1 and not loop.is_async and isinstance(loop.target, ast.Name)
+                and isinstance(node.elt, ast.Name) and node.elt.id == loop.target.id):
+            return _py_all_self(loop.iter, names)
+        return None
+    # each part: (its reading when it reads the module's own `__all__`, its
+    # reading otherwise, as `__all__ += <part>` reads it)
+    parts: list[tuple[tuple[list[str], bool] | None, tuple[list[str], bool]]] = []
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        parts = [(_py_all_self(side, names), (_literal_names(side) or [], _py_all_unread(side)))
+                 for side in (node.left, node.right)]
+    elif isinstance(node, (ast.List, ast.Tuple)) and any(isinstance(e, ast.Starred) for e in node.elts):
+        for elt in node.elts:
+            if isinstance(elt, ast.Starred):
+                parts.append((_py_all_self(elt.value, names), ([], True)))
+            elif isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                parts.append((None, ([elt.value], False)))
+            else:
+                parts.append((None, ([], _py_all_unread(elt))))
+    if all(own is None for own, _ in parts):
+        return None
+    found: list[str] = []
+    unread = False
+    for own, other in parts:
+        got, more = own if own is not None else other
+        found += got
+        unread = unread or more
+    return found, unread
+
+
+def _py_all_step(node: ast.stmt, names: list[str] | None, dynamic: bool,
+                 keep: bool = False) -> tuple[list[str] | None, bool, bool] | None:
+    """What a module-level statement does to the module's `__all__`, read so
+    far as `names` (None before any) and `dynamic` (whether it holds a part
+    no reader of this file can list): (names, dynamic, unread) after it,
+    with unread True when this statement adds such a part; None when it
+    gives `__all__` no value. A value that reads the module's own
+    `__all__` (_py_all_self) keeps the names it had, with those it joins to
+    them. With `keep` (quick mode), a value with no literal part that reads
+    no `__all__` of its own, such as `_names()`, also leaves the names as
+    they were, as 14.0.2 read it; without, `__all__` then holds no name
+    this file can list."""
+    if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        if node.value is None or "__all__" not in [n for t in targets for n in _target_names(t)]:
+            return None
+        value, add = node.value, isinstance(node, ast.AugAssign)
+    elif (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+          and isinstance(node.value.func, ast.Attribute)
+          and isinstance(node.value.func.value, ast.Name) and node.value.func.value.id == "__all__"
+          and node.value.func.attr in ("extend", "append") and node.value.args):
+        value, add = node.value.args[0], True
+    else:
+        return None
+    if not add and names is not None:
+        own = _py_all_self(value, names)
+        if own is not None:
+            return own[0], dynamic or own[1], own[1]
+    unread, listed = _py_all_unread(value), _literal_names(value)
+    if add:
+        return (names or []) + (listed or []), dynamic or unread, unread
+    if keep and listed is None and names is not None:
+        return names, True, unread
+    return listed, unread, unread
+
+
 def _py_all_unread_line(text: str) -> int | None:
     """The line of the first statement that builds `__all__` from a part
     that is no string literal, whose names no reader of this file alone can
-    list; None when there is none or the module does not parse."""
+    list (a value that reads only the module's own `__all__`, such as
+    `sorted(__all__)` after a list, is no such part: see _py_all_step);
+    None when there is none or the module does not parse. It reads
+    `__all__` as quick mode does (`keep`)."""
     try:
         tree = ast.parse(text)
     except SyntaxError:
         return None
+    names, dynamic = None, False
     for node in _module_statements(tree.body):
-        value = None
-        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
-            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-            if "__all__" in [n for t in targets for n in _target_names(t)]:
-                value = node.value
-        elif (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
-              and isinstance(node.value.func, ast.Attribute)
-              and isinstance(node.value.func.value, ast.Name) and node.value.func.value.id == "__all__"
-              and node.value.func.attr in ("extend", "append") and node.value.args):
-            value = node.value.args[0]
-        if value is not None and _py_all_unread(value):
-            return node.lineno
+        step = _py_all_step(node, names, dynamic, keep=True)
+        if step is not None:
+            names, dynamic, unread = step
+            if unread:
+                return node.lineno
     return None
 
 
@@ -1467,11 +1650,11 @@ def scan_exports_python(content: str, source_file: str, warnings: list[str] | No
     its public definitions and the names it imports from its own
     package."""
     try:
-        all_names, bound, stars = _py_bindings(content)
+        all_names, bound, stars = _py_bindings(content, whole=False)
     except SyntaxError as exc:
         _note(warnings, f"{source_file}: this Python cannot parse it ({exc.msg}, line {exc.lineno}); "
                         "its names are read from its text")
-        all_names, bound, stars = _py_text_bindings(content)
+        all_names, bound, stars = _py_text_bindings(content, whole=False)
     # The package an __init__.py opens, whose own modules its absolute imports
     # can name: by any trailing run of its folders, as a nested or namespace
     # package is imported (storage, cloud.storage, acme.cloud.storage).
@@ -1673,6 +1856,10 @@ def _select_manifest_parser(language: str, manifest_path: str) -> ManifestParser
 # strings; surface them at brief-creation instead.
 _PLACEHOLDER_VERSION_PREFIXES = ("workspace:",)
 _PLACEHOLDER_VERSION_EXACTS = frozenset({"0.0.0-development", "0.0.0-semantically-released"})
+# A version whose every number is 0 (0.0.0, 0.0.0-dev, 0.0.0.dev0, 0.0.0+local) or whose major is three or more
+# nines and every other number 0 (999.0.0): what a release workflow replaces, such as the workspace Cargo.toml
+# maturin reads for a `dynamic = ["version"]` pyproject.toml, or poetry-dynamic-versioning's 0.0.0.
+_PLACEHOLDER_VERSION_RE = re.compile(r"v?(?:0+|9{3,})(?:\.0+){1,3}(?:[-+][0-9a-z.+-]*|\.?[a-z][0-9a-z.+-]*)?")
 
 
 def _detect_placeholder_version(version: str | None) -> str | None:
@@ -1680,7 +1867,7 @@ def _detect_placeholder_version(version: str | None) -> str | None:
     if not version or not isinstance(version, str):
         return None
     v = version.strip().lower()
-    if v in _PLACEHOLDER_VERSION_EXACTS:
+    if v in _PLACEHOLDER_VERSION_EXACTS or _PLACEHOLDER_VERSION_RE.fullmatch(v):
         return version
     if any(v.startswith(prefix) for prefix in _PLACEHOLDER_VERSION_PREFIXES):
         return version
@@ -1709,8 +1896,8 @@ def _literal_version(version: object, warnings: list[str]) -> str | None:
     if placeholder is not None:
         warnings.append(
             f"manifest version {placeholder!r} is a release-time placeholder "
-            f"(workspace protocol or semantic-release sentinel) and is not a real version, "
-            f"so the manifest states none"
+            f"(workspace protocol, semantic-release sentinel, or a version such as 0.0.0 or 999.0.0 "
+            f"that a release replaces) and is not a real version, so the manifest states none"
         )
         return None
     return version
@@ -1748,6 +1935,7 @@ def extract(payload: dict) -> dict:
     parsed["version"] = _literal_version(parsed.get("version"), warnings)
 
     _, scanner = LANGUAGE_DISPATCH[language]
+    package = parsed.get("name") if isinstance(parsed.get("name"), str) and parsed.get("name") else None
     exports: list[dict] = []
     unlisted: list[dict] = []
     entry_paths: set[str] = set()
@@ -1760,9 +1948,11 @@ def extract(payload: dict) -> dict:
         if not content:
             continue
         try:
-            if entry.get("followed") and scanner is scan_exports_js:
-                # `export *` passes on no default export
-                exports.extend(scan_exports_js(content, path, warnings, unlisted, defaults=False))
+            if scanner is scan_exports_js:
+                # `export *` passes on no default export; a `declare module` block of the package's own name
+                # declares its names
+                exports.extend(scan_exports_js(content, path, warnings, unlisted,
+                                               defaults=not entry.get("followed"), package=package))
             else:
                 exports.extend(scanner(content, path, warnings, unlisted))
         except Exception as e:  # noqa: BLE001 (best-effort: scanner errors are warnings, not fatal)
@@ -2525,6 +2715,7 @@ def _export_record(match: dict, form: dict) -> dict:
         export_type = _keyword_type(match["text"], match["name"], export_type)
     params, return_type = (signature_parts(match["signature"], match["language"], match["name"])
                            if export_type == "function" else (None, None))
+    is_async = export_type == "function" and signature_async(match["signature"], match["language"], match["name"])
     return {
         "export_name": match["name"],
         "source_file": match["file"],
@@ -2533,6 +2724,7 @@ def _export_record(match: dict, form: dict) -> dict:
         "signature": match["signature"],
         "params": params,
         "return_type": return_type,
+        **({"async": True} if is_async else {}),
         "citation": f"[AST:{match['file']}:L{match['line']}]",
         "ast_recipe": match["rule"],
         "ast_node_type": form["rule"]["kind"],
@@ -2604,13 +2796,78 @@ def _close(text: str, start: int, angle: bool = True, quotes: str = "'\"`") -> i
     return None
 
 
+# What a TypeScript type literal's `{` follows in a return type: an operator
+# or a keyword that takes a type after it. After anything else (a name, a
+# `)`, `]`, `>` or `}` that ends a type) a `{` at depth 0 opens the body.
+_TS_TYPE_LEADS = ("=>", "|", "&", ",", ":", "?", "(", "<", "[", "=")
+_TS_TYPE_LEAD_WORDS = frozenset({"is", "extends", "keyof", "typeof", "readonly", "infer", "asserts", "new"})
+# The Go keywords whose `{` opens a type (`struct{}`, `interface{ M() }`).
+_GO_TYPE_LITERAL_WORDS = ("struct", "interface")
+_BODY_QUOTES = {"rust": '"', "go": '"`'}
+
+
+def _opens_body(before: str, language: str) -> bool:
+    """True when a `{` at depth 0 after `before`, the return type's text
+    so far, opens the function's body rather than a type literal."""
+    before = before.rstrip()
+    words = _WORD_RE.findall(before[-12:])
+    if language == "go":
+        return not (words and before.endswith(words[-1]) and words[-1] in _GO_TYPE_LITERAL_WORDS)
+    if language == "rust":
+        return True
+    if not before or before.endswith(_TS_TYPE_LEADS):
+        return False
+    return not (words and before.endswith(words[-1]) and words[-1] in _TS_TYPE_LEAD_WORDS)
+
+
+def _return_without_body(text: str, language: str) -> str | None:
+    """A declared return type (the text after `):`, `->` or a Go
+    parameter list) less the body a one-line function writes after it
+    (`void {}` -> `void`, `u8 { 1 }` -> `u8`), and less the `{` or `;`
+    that ends a declaration line. A `{` at depth 0 opens the body unless
+    it opens a type: a TypeScript object type with nothing before it or
+    after an operator (`=> { a: T }`, `A | { b: U }`), a Go `struct{}` or
+    `interface{}`; Rust writes no type literal. None when a type literal
+    the line opens does not close on it (the type goes on, cut)."""
+    quotes = _BODY_QUOTES.get(language, "'\"`")
+    angle = language != "go"
+    depth, quote, i = 0, None, 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 1
+            elif ch == quote:
+                quote = None
+        elif ch in quotes:
+            quote = ch
+        elif ch in "([" or (angle and ch == "<"):
+            depth += 1
+        elif ch in ")]" or (angle and ch == ">" and text[i - 1:i] not in ("=", "-")):
+            depth -= 1
+        elif ch == "{":
+            if depth == 0 and _opens_body(text[:i], language):
+                text = text[:i]
+                break
+            end = _close(text, i, angle=angle, quotes=quotes)
+            if end is None:
+                return None
+            i = end
+        i += 1
+    text = text.rstrip()
+    return text[:-1].rstrip() if text.endswith(";") else text
+
+
 def _param(name: str | None, type_: str | None, default: str | None, optional: bool) -> dict:
     return {"name": name or None, "type": type_ or None, "default": default or None, "optional": optional}
 
 
 def _python_parts(signature: str) -> tuple[list[dict] | None, str | None]:
     """A Python def's parameters and return annotation, through its own
-    parser, each as the source writes it."""
+    parser, each as the source writes it. The parameter-kind markers stay
+    where the def writes them, each as a parameter of that name with no
+    type or default: `/` after the positional-only parameters, and a bare
+    `*` before the keyword-only ones when no `*args` comes first."""
     head = signature.strip()
     if head.endswith(":"):
         head = head[:-1]
@@ -2631,10 +2888,14 @@ def _python_parts(signature: str) -> tuple[list[dict] | None, str | None]:
         # the source's own text (`"x"`, `0x10`), never ast.unparse's normal form (`'x'`, `16`)
         return (ast.get_source_segment(source, value) or ast.unparse(value)) if value is not None else None
 
-    for arg, default in zip(positional, defaults):
+    for place, (arg, default) in enumerate(zip(positional, defaults), start=1):
         params.append(_param(arg.arg, text(arg.annotation), text(default), default is not None))
+        if place == len(a.posonlyargs):
+            params.append(_param("/", None, None, False))
     if a.vararg is not None:
         params.append(_param("*" + a.vararg.arg, text(a.vararg.annotation), None, True))
+    elif a.kwonlyargs:
+        params.append(_param("*", None, None, False))
     for arg, default in zip(a.kwonlyargs, a.kw_defaults):
         params.append(_param(arg.arg, text(arg.annotation), text(default), default is not None))
     if a.kwarg is not None:
@@ -2700,7 +2961,7 @@ def _js_parts(signature: str, name: str) -> tuple[list[dict] | None, str | None]
             return None, None
         returns = pieces[0].strip()
     else:
-        returns = tail[:-1].rstrip() if tail.endswith(("{", ";")) else tail
+        returns = _return_without_body(tail, "typescript")
     return (params, returns) if returns else (None, None)
 
 
@@ -2733,8 +2994,8 @@ def _rust_parts(signature: str, name: str) -> tuple[list[dict] | None, str | Non
     tail = rest[end + 1:].strip()
     if not tail.startswith("->"):
         return params, None
-    returns = re.split(r"\s+where\s+", tail[2:].strip(), maxsplit=1)[0].strip()
-    returns = returns[:-1].rstrip() if returns.endswith(("{", ";")) else returns
+    returns = _return_without_body(tail[2:].strip(), "rust")
+    returns = re.split(r"\s+where\s+", returns, maxsplit=1)[0].strip() if returns else None
     return (params, returns) if returns else (None, None)
 
 
@@ -2777,9 +3038,8 @@ def _go_parts(signature: str, name: str) -> tuple[list[dict] | None, str | None]
         pending = []
     if pending:
         return None, None
-    tail = rest[end + 1:].strip()
-    tail = tail[:-1].rstrip() if tail.endswith("{") else tail
-    return params, (tail or None)
+    tail = _return_without_body(rest[end + 1:].strip(), "go")
+    return (params, tail or None) if tail is not None else (None, None)
 
 
 def signature_parts(signature: str, language: str, name: str) -> tuple[list[dict] | None, str | None]:
@@ -2797,6 +3057,28 @@ def signature_parts(signature: str, language: str, name: str) -> tuple[list[dict
     if language == "go":
         return _go_parts(signature, name)
     return None, None
+
+
+def signature_async(signature: str, language: str, name: str) -> bool:
+    """True when the one-line `signature` of the function `name` declares
+    it async: a Python `async def`, a JS/TS `async function` (a generator
+    `async function*` included) or a const bound to an `async` arrow or
+    function (a type annotation may hold `=>`, not another `=`, such as a
+    generic default's), a Rust `async fn` (`async unsafe fn` and an `extern`
+    ABI included). Go has no async function."""
+    if language == "python":
+        return re.match(r"\s*async\s+def\s", signature) is not None
+    if language in ("typescript", "tsx", "javascript"):
+        at = re.search(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])", signature)
+        if at is None:
+            return False
+        if re.search(r"(?<![\w$])async\s+function\s*\*?\s*$", signature[:at.start()]):
+            return True
+        return re.match(r"\s*(?::(?:[^=]|=>)*?)?=\s*async(?![\w$])", signature[at.end():]) is not None
+    if language == "rust":
+        return re.search(r"\basync\s+(?:unsafe\s+)?(?:extern\s*(?:\"[^\"]*\"\s*)?)?fn\s+" + re.escape(name) + r"\b",
+                         signature) is not None
+    return False
 
 
 def _preferred(at_line: list[dict], forms: dict, order: dict[str, int]) -> dict:
@@ -3551,9 +3833,10 @@ class _Surface:
             self._other_at.setdefault(name, set()).add(at)
         return self.names[name]
 
-    def unresolve(self, entry: str, name: str, source: str | None, file: str) -> None:
-        """A re-export in `file`, met tracing `entry`, that names no file here."""
-        item = {"entry": entry, "name": name, "from": source, "file": file}
+    def unresolve(self, entry: str, name: str, source: str | None, file: str, via: str | None = None) -> None:
+        """A re-export in `file`, met tracing `entry`, that names no file here; `via` namespace for a module
+        re-exported as a whole."""
+        item = {"entry": entry, "name": name, "from": source, "file": file, **({"via": via} if via else {})}
         if item not in self.unresolved:
             self.unresolved.append(item)
 
@@ -3766,7 +4049,7 @@ def _js_surface(root: Path, entries: list[dict], tree_set: set[str], forms: dict
             surface.add(name, entry, "namespace", namespace, None, source,
                         members=members(namespace) if namespace is not None else None)
             if namespace is None:
-                surface.unresolve(entry, name, fact["source"], where)
+                surface.unresolve(entry, name, fact["source"], where, "namespace")
             reach(namespace)
         elif how == "re-export":
             surface.add(name, entry, via, None, None, source, local)
@@ -3851,32 +4134,50 @@ def _literal_names(node: ast.AST | None) -> list[str] | None:
     return None
 
 
-def _py_bindings(text: str) -> tuple[list[str] | None, dict[str, dict], list[dict]]:
+class _PartialAll(list):
+    """The literal part of an `__all__` that also holds a part no reader of
+    its file can list (another module's `__all__`, a list built at run
+    time): each name it holds is exported, and other names may be."""
+
+
+def _listed_all(names: list[str] | None) -> list[str] | None:
+    """An `__all__` read whole, or None for none or a _PartialAll."""
+    return None if names is None or isinstance(names, _PartialAll) else names
+
+
+def _py_bindings(text: str, whole: bool = True) -> tuple[list[str] | None, dict[str, dict], list[dict]]:
     """A Python module's (__all__ or None, the names it binds at module
     level, its star imports). A binding: {"line", "kind": "definition" |
     "import" | "module-import"}; a definition's "form" (`def` for a def or
     async def, `class`, `variable` for an assignment); an import's
-    "module", "level" and "imported" name. Raises SyntaxError."""
+    "module", "level" and "imported" name. __all__ is None when the module
+    has none. When the last value it gives `__all__` (or a `+=`,
+    `.extend()` or `.append()` after it) holds a part that is no string
+    literal, such as `_target.__all__ + ["SignInError"]`, its literal part
+    alone is not the list: __all__ is then that part as a _PartialAll, and
+    a reader takes it with the names the module binds and those its star
+    imports give, as for a module with none. With `whole` False (quick
+    mode, which warns of such a part) it is that literal part as a plain
+    list. A value that reads the module's own `__all__`, such as
+    `sorted(__all__)` or `__all__ + _x.__all__`, keeps the names before it,
+    and in quick mode so does a value with no literal part that replaces
+    them, such as `_names()` (_py_all_step). Raises SyntaxError."""
     tree = ast.parse(text)
     all_names: list[str] | None = None
+    dynamic = False  # the current __all__ holds a part no reader of this file can list
     bound: dict[str, dict] = {}
     stars: list[dict] = []
     for node in _module_statements(tree.body):
+        step = _py_all_step(node, all_names, dynamic, keep=not whole)
+        if step is not None:
+            all_names, dynamic, _ = step
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             form = "class" if isinstance(node, ast.ClassDef) else "def"
             bound.setdefault(node.name, {"line": node.lineno, "kind": "definition", "form": form})
-        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-            names = [n for t in targets for n in _target_names(t)]
-            if "__all__" in names:
-                listed = _literal_names(node.value)
-                if isinstance(node, ast.AugAssign):
-                    all_names = (all_names or []) + (listed or [])
-                elif listed is not None:
-                    all_names = listed
-            if not isinstance(node, ast.AugAssign):
-                for name in names:
-                    bound.setdefault(name, {"line": node.lineno, "kind": "definition", "form": "variable"})
+            for name in [n for t in targets for n in _target_names(t)]:
+                bound.setdefault(name, {"line": node.lineno, "kind": "definition", "form": "variable"})
         elif isinstance(node, ast.ImportFrom):
             for alias in node.names:
                 if alias.name == "*":
@@ -3889,25 +4190,26 @@ def _py_bindings(text: str) -> tuple[list[str] | None, dict[str, dict], list[dic
             for alias in node.names:
                 bound.setdefault(alias.asname or alias.name.split(".")[0],
                                  {"line": node.lineno, "kind": "module-import"})
-        elif (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
-              and isinstance(node.value.func, ast.Attribute)
-              and isinstance(node.value.func.value, ast.Name) and node.value.func.value.id == "__all__"
-              and node.value.func.attr in ("extend", "append") and node.value.args):
-            all_names = (all_names or []) + (_literal_names(node.value.args[0]) or [])
-    return all_names, bound, stars
+    return (_PartialAll(all_names or []) if dynamic and whole else all_names), bound, stars
 
 
 _PY_ALL_RE = re.compile(r"^__all__\s*\+?=\s*[\[(]([^\])]*)[\])]", re.M)
+# another module's `__all__`, which a module that names it builds its own from
+_PY_ALL_OTHER_RE = re.compile(r"\b[A-Za-z_][\w.]*\.__all__\b")
 _PY_DEF_RE = re.compile(r"^(?:async\s+)?(def|class)\s+(\w+)", re.M)
 _PY_FROM_RE = re.compile(r"^from\s+(\.*)([\w.]*)\s+import\s+(\([^)]*\)|[^\n]+)", re.M)
 
 
-def _py_text_bindings(text: str) -> tuple[list[str] | None, dict[str, dict], list[dict]]:
+def _py_text_bindings(text: str, whole: bool = True) -> tuple[list[str] | None, dict[str, dict], list[dict]]:
     """_py_bindings read from text, for a module this Python cannot parse
-    (newer syntax): __all__, column-0 def and class, from-imports."""
+    (newer syntax): __all__, column-0 def and class, from-imports. __all__
+    is a _PartialAll when the module names another module's `__all__`,
+    unless `whole` is False, as for _py_bindings."""
     all_names = None
     for m in _PY_ALL_RE.finditer(text):
         all_names = (all_names or []) + re.findall(r"""['"]([^'"]+)['"]""", m.group(1))
+    if whole and _PY_ALL_OTHER_RE.search(text):
+        all_names = _PartialAll(all_names or [])
     bound: dict[str, dict] = {}
     stars: list[dict] = []
     for m in _PY_DEF_RE.finditer(text):
@@ -4021,10 +4323,12 @@ def _py_surface(root: Path, entries: list[dict], tree_set: set[str], surface: _S
                 continue
             visited.add(module)
             listed, bound, stars = bindings(module)
-            if listed is not None:
+            if _listed_all(listed) is not None:
                 for name in listed:
                     out.setdefault(name, module)
                 continue
+            for name in listed or []:  # the literal part of an __all__ also built from another module's
+                out.setdefault(name, module)
             for name, binding in bound.items():
                 if packaged(module, binding, top) and not name.startswith("_"):
                     out.setdefault(name, module)
@@ -4130,10 +4434,13 @@ def _py_surface(root: Path, entries: list[dict], tree_set: set[str], surface: _S
         top = posixpath.dirname(entry)
         all_names, bound, stars = bindings(entry)
         names: dict[str, str | None]  # name -> the star import that gives it, if one does
-        if all_names is not None:
+        if _listed_all(all_names) is not None:
             names = dict.fromkeys(all_names)
         else:
-            names = {name: None for name, binding in bound.items() if packaged(entry, binding, top)}
+            # the literal part of an __all__ also built from another module's, then what a module with none gives
+            names = dict.fromkeys(all_names or [])
+            names.update({name: None for name, binding in bound.items()
+                          if packaged(entry, binding, top) and name not in names})
             missing: list[tuple[str, str]] = []
             for star in stars:
                 source = "." * star["level"] + (star["module"] or "")

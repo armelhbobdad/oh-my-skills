@@ -86,6 +86,10 @@
       "default": null,
       "description": "The test report. A finished or blocked run names its published report, test-report-<skill>-<run_id>.md. A halt after the report was created names the in-progress copy, .skf-test-report-<skill>-<run_id>.md, which no consumer reads; null on a halt before it exists."
     },
+    "report_relative_path": {
+      "type": ["string", "null"],
+      "description": "report_path as a path relative to the project root, written with `/`; the absolute path when report_path is outside the project root, and null when report_path is null. The emitter adds it when the run folder sits under the project's _bmad-output/.skf-run/."
+    },
     "next_workflow": {
       "type": ["string", "null"],
       "enum": ["export-skill", "update-skill", null],
@@ -120,7 +124,7 @@
         "health-check-missing",
         "hard-gate-blocked"
       ],
-      "description": "Null for a scored run. On a halt, the failure class: input-missing (headless with no skill name), input-invalid (a --tier value that names no tier, or a report template that is missing or lacks an anchor the stages write in), runtime-missing (python3 or uv is not on PATH), helper-missing (an SKF helper is not installed), helper-failed (a helper or scoring script exited with an error), write-failed (the run folder, the report or the result contract could not be written), target-inaccessible (no version of the skill to test), not-skf-output, frontmatter-invalid, forge-tier-missing, workspace-drift, another-run-active, inventory-invalid (the documented inventory failed its schema check, spot-check or floor check twice), indeterminate-surface (zero exports, or an empty stack surface: no score can be attached), step-completeness-violation, report-anchor-missing, health-check-missing; hard-gate-blocked for a run the hard gate blocked (verdict FAIL, exit 2)."
+      "description": "Null for a scored run. On a halt, the failure class: input-missing (headless with no skill name), input-invalid (a --tier value that names no tier, a --surface value that names no surface, or a report template that is missing or lacks an anchor the stages write in), runtime-missing (python3 or uv is not on PATH), helper-missing (an SKF helper is not installed), helper-failed (a helper or scoring script exited with an error), write-failed (the run folder, the report or the result contract could not be written), target-inaccessible (no version of the skill to test), not-skf-output, frontmatter-invalid, forge-tier-missing, workspace-drift, another-run-active, inventory-invalid (the documented inventory failed its schema check, spot-check or floor check twice), indeterminate-surface (zero exports where no command was found (the static reader runs only on a local source), even on a run that asked for the command surface; zero exports where it finds commands only in a dispatch switch and the run did not ask for the command surface; zero exports on a run that asked for the export surface with --surface=export or scope.coverage_surface: export in the brief; an empty stack surface; or a docs-only skill that documents nothing: no score can be attached), step-completeness-violation, report-anchor-missing, health-check-missing; hard-gate-blocked for a run the hard gate blocked (verdict FAIL, exit 2)."
     },
     "run_id": {
       "type": ["string", "null"],
@@ -145,7 +149,7 @@
     "warnings": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
-      "description": "Optional. Non-fatal anomalies the run recorded in its sink or the emitter raised, one string each, starting with its code: customization_resolver_unavailable when the customization resolver could not run, run-lock-replaced (init.md took over a stale run lock), flat-skill-migrated (init.md moved a flat skill into a version folder), metadata-missing (the skill has no metadata.json), workspace-drift-not-checked (the drift helper could not read a source tree), test-mode-defaulted-naive (metadata.json's skill_type is neither single nor stack, so the run tested in naive mode), skill-check-unavailable (SKF Skill Check did not run, with the reason), tessl-review (a warning Tessl Review raised), and result_file_write_failed when a result file could not be written. Present only when there is at least one."
+      "description": "Optional. Non-fatal anomalies the run recorded in its sink or the emitter raised, one string each, starting with its code: customization_resolver_unavailable when the customization resolver could not run, run-lock-replaced (init.md took over a stale run lock), flat-skill-migrated (init.md moved a flat skill into a version folder), metadata-missing (the skill has no metadata.json), workspace-drift-not-checked (the drift helper could not read a source tree), test-mode-defaulted-naive (metadata.json's skill_type is neither single nor stack, so the run tested in naive mode), skill-check-unavailable (SKF Skill Check did not run, with the reason), tessl-review (a warning Tessl Review raised), claim-check (an advisory claim-check finding with its shape, file and line, one for each of the first 20 findings, then one that counts the rest, or the reason the claim checks did not run; none moves score, verdict or exit_code), and result_file_write_failed when a result file could not be written. Present only when there is at least one."
     },
     "error": {
       "type": "object",
@@ -168,6 +172,28 @@
         }
       },
       "description": "Present on a HARD HALT only: where the run stopped and why. Pipelines branch on halt_reason and read error for the diagnostic."
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO-8601 UTC time the run started, read from the clock stamp its run id starts with (YYYYMMDDTHHMMSSZ or YYYYMMDD-HHmmss). Absent when the run id holds none, as a mktemp run folder's does."
+        },
+        "wall_time_s": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Whole seconds from started_at to the emitter's clock as it built this line. Absent with started_at."
+        },
+        "effort": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The effort level the session ran at (low, medium, high, xhigh, max), from the CLAUDE_EFFORT environment variable Claude Code sets for its Bash tool. Absent when the variable is unset."
+        }
+      },
+      "description": "What the run can know of its cost without estimating, stamped by the emitter, never typed: each key only when its source exists, and no cost at all when none does. It holds no model, token or dollar figure: Claude Code reports those to the caller of claude -p --output-format json (total_cost_usd), not to the workflow."
     }
   }
 }
