@@ -1,45 +1,40 @@
 {
   "skill": "skf-test-skill",
-  "status": "success",
+  "status": "error",
   "skill_name": "oms-storybook-react-vite",
-  "verdict": "PASS",
-  "score": 100,
-  "threshold": 80,
-  "report_path": "/home/armel/Projects/OSS/oms-wt-141/forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T104624Z-7c25d958.md",
-  "report_relative_path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T104624Z-7c25d958.md",
-  "next_workflow": "export-skill",
-  "exit_code": 0,
-  "halt_reason": null,
+  "verdict": "FAIL",
+  "score": null,
+  "threshold": null,
+  "report_path": "/home/armel/Projects/OSS/oms-wt-141/forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T120524Z-d18cd0cf.md",
+  "report_relative_path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T120524Z-d18cd0cf.md",
+  "next_workflow": "update-skill",
+  "exit_code": 2,
+  "halt_reason": "hard-gate-blocked",
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T104624Z-7c25d958.md"
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T120524Z-d18cd0cf.md"
     }
   ],
   "summary": {
-    "score": 100,
-    "threshold": 80,
-    "result": "PASS",
+    "score": null,
+    "threshold": null,
+    "result": "FAIL",
     "testMode": "naive",
-    "activeCategories": [
-      "exportCoverage",
-      "signatureAccuracy",
-      "typeCoverage",
-      "externalValidation"
-    ],
+    "activeCategories": [],
     "gapCounts": {
-      "Critical": 0,
+      "Critical": 1,
       "High": 0,
-      "Medium": 52,
+      "Medium": 51,
       "Low": 4,
-      "Info": 12
+      "Info": 13
     },
-    "hardGate": "passed"
+    "hardGate": "blocked"
   },
-  "runId": "20261218T104624Z-7c25d958",
+  "runId": "20261218T120524Z-d18cd0cf",
   "healthCheckDispatched": true,
-  "timestamp": "2026-12-18T11:16:03Z",
-  "run_id": "20261218T104624Z-7c25d958",
+  "timestamp": "2026-12-18T12:24:00Z",
+  "run_id": "20261218T120524Z-d18cd0cf",
   "headless_decisions": [],
   "warnings": [
     "claim-check: unpinned-doc-provenance at SKILL.md:40: [EXT:https://storybook.js.org/docs/get-started/frameworks/react-vite/] (3 citations) cites a docs page whose URL names no version, and no doc_sources entry records it with a content hash and fetch date: the claim cannot be re-checked at v11.0.7",
