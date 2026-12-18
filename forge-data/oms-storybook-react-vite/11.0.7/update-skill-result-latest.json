@@ -8,14 +8,6 @@
     },
     {
       "type": "skill",
-      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/source-declarations.md"
-    },
-    {
-      "type": "skill",
-      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/story-types.md"
-    },
-    {
-      "type": "skill",
       "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/metadata.json"
     },
     {
@@ -29,24 +21,26 @@
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 6,
-    "files_modified": 6,
+    "exports_affected": 1,
+    "files_modified": 4,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-18T11:56:46Z",
-  "run_id": "u8Y9SSSl",
+  "timestamp": "2026-12-18T12:03:40Z",
+  "run_id": "u6JHPKoi",
   "headless_decisions": [],
   "warnings": [
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:30 (focus only on the gaps the report lists): this run repairs six lines the maintainer named, none of them a gap of test report 7c25d958",
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:59-70 (the manifest comes from skf-parse-gaps.py parse on the test report): the translate call read request-lines.json in the run folder, the six lines as items REQ-1 to REQ-6 with no severity, in place of the report's gaps. No test report or findings file was written",
-    "maintainer-request: the 68 gaps of test report 7c25d958 were read and left as they are (GAP-001 hideArgTypes, GAP-065 to GAP-068 provenance lines, the stale-documentation, metadata-drift, multi-denominator and Info gaps): this run repairs none of them",
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/merge.md:88 (a gap-driven MODIFIED_EXPORT takes its signature from the extracted record): the runner left params and return_type null for spyOn and isMockFunction, so their rows come from @vitest/spy 5.0.5 dist/index.d.ts:411-426 and :396, the declarations the maintainer named",
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-spot-check.md:193 (params and return_type the runner left null are read at the export's source_line): remediation-details.json holds those of @vitest/spy 5.0.5 dist/index.d.ts:422 and :396, because spy.ts:62 casts to typeof vitestSpyOn and spy.ts:20 re-exports the name. The spyOn entry holds one overload, the method form, as it did before",
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:113 (rule R2 takes a structure-scan finding or a split-body finding only): MockInstance, PreviewProps, the definePreview example and TagList are STRUCTURAL_FIX entries of category inaccurate-reference whose text comes from the source declarations the maintainer named",
-    "departs from .claude/skills/skf-update-skill/SKILL.md:33 (load one step file at a time): gap-driven.md, gap-spot-check.md and merge.md were each read before the step ahead of them had finished; the steps themselves ran in order",
-    "maintainer-request: departs from .claude/skills/skf-update-skill/references/write.md:130 (a gap-driven run passes --test-report-run-id to apply): this run applied no test report, so the provenance map's test_report_run_id is null, which replaces 20261218T095849Z-3c0f2e96, the report the previous repair applied",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:30 and references/gap-spot-check.md:30 (focus only on the gaps the report lists): this run repairs one phrase of one line the maintainer named, references/core-api.md:61, which test report 7c25d958 does not list as a gap",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:58-68 and :123-124 (the manifest comes from skf-parse-gaps.py parse on the test report): the translate call read request-lines.json in the run folder, the request as item REQ-1 with no severity, in place of the report's gaps. No test report or findings file was written",
+    "maintainer-request: the 68 gaps of test report 7c25d958 were read and left as they are (GAP-001 hideArgTypes, the four provenance-line gaps, the stale-documentation, metadata-drift, multi-denominator and Info gaps): this run repairs none of them",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:113 (rule R2 takes a structure-scan finding or a split-body finding only): REQ-1 is a STRUCTURAL_FIX of category inaccurate-reference whose text comes from the declaration the maintainer named, @vitest/spy 5.0.5 dist/index.d.ts:407-426",
+    "departs from .claude/skills/skf-update-skill/SKILL.md:33 (load one step file at a time): the files from load-baseline.md to report.md were each read before the step ahead of them had finished",
+    "departs from .claude/skills/skf-update-skill/references/gap-spot-check.md:87 (the whole-scope API run belongs to that step): it was started during gap-driven.md section 1, after the drift guard had reported ok for the pinned commit; its input does not depend on the gaps",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/write.md:130 (a gap-driven run passes --test-report-run-id to apply): this run applied no test report, so the provenance map's test_report_run_id stays null",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/write.md:208 (a gap-driven run writes the test-report Trigger): the evidence report names the maintainer's request as the trigger",
     "maintainer-request: departs from .claude/skills/skf-update-skill/references/verify-publish.md:133 (--no-line-moves is for the drift override only): passed so the four provenance lines the maintainer keeps at code/core/src/test/spy.ts:18 did not move",
+    "departs from .claude/skills/skf-update-skill/references/write.md:214 (the evidence report is written with placeholders before the checks, then filled in): its section was written once, after the checks and the active link check, with their results; the snippet decision was made then too",
+    "maintainer-request: departs from _bmad/skf/scripts/shared/health-check.md:99 and :183 (each finding is drafted to the improvement queue and put to the review gate): health-check findings are returned in the final message only, with no draft, queue file or GitHub call",
     "provenance: MaybeMocked code/core/src/test/spy.ts:18 does not define it; definition line 3; kept at 18 by the maintainer's instruction",
     "provenance: MaybeMockedDeep code/core/src/test/spy.ts:18 does not define it; definition line 4; kept at 18 by the maintainer's instruction",
     "provenance: MaybePartiallyMocked code/core/src/test/spy.ts:18 does not define it; definition line 5; kept at 18 by the maintainer's instruction",

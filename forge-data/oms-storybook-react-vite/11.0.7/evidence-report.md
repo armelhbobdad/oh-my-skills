@@ -571,3 +571,62 @@ Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (
 - Notes: The repair changed six lines of three reference files: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).
+
+## Update Operation: 2026-12-18 (one phrase the maintainer named, gap-driven repair of 11.0.7)
+
+**Trigger:** the maintainer's request, taken in place of the gaps of test report 20261218T104624Z-7c25d958, which passed and does not list this line
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** d8b372ae (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0, with one structural fix (REQ-1 `spyOn`). REQ-1 numbers the request's line: it is not a gap of a test report
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- The explanation of the fourth `spyOn` overload that the previous update wrote was wrong: a generic object's literal key is still rejected with that overload present. It now says what @vitest/spy 5.0.5 declares (dist/index.d.ts:407-426). The other three overloads, the return type, the citations and the provenance entry are unchanged
+- Left as they were by the maintainer's instruction: all 68 gaps of report 7c25d958, the missing export `hideArgTypes` and the four provenance lines among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes:
+  - {"gap_id": "REQ-1", "summary": "Replace the explanation of the fourth spyOn overload with what its declaration says: SpyOnMethodKey<T, K> is the key K when the value T holds under it is a function or a class, else never", "file": "references/core-api.md", "line": 61}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no line, prefix or node kind was fixed; `MaybeMocked`, `MaybeMockedDeep`, `MaybePartiallyMocked` and `MaybePartiallyMockedDeep` stay at code/core/src/test/spy.ts:18 by the maintainer's instruction, so the verifier's line moves were skipped; 230 entries name an export metadata.json does not list, the same list as before this run)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 10 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed one phrase of one reference file: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).

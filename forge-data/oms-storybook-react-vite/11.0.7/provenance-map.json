@@ -10690,7 +10690,7 @@
       "signature_source": "T1"
     }
   ],
-  "last_update": "2026-12-18T11:55:12Z",
+  "last_update": "2026-12-18T12:02:00Z",
   "update_type": "gap-driven",
   "update_history": [
     {
@@ -10720,8 +10720,8 @@
     "notes": "Second gap-driven pass (2026-04-11T22:30Z). Fixes: composeStories signature + path (.ts→.tsx, L1→L148), defineMain line (L1→L3), ThemesGlobalsInterface renamed to ThemesGlobals_def (disambiguator convention), CanvasProps detail expanded in doc-blocks.md, Key API Summary moved to core-api.md, Key Types trimmed to 3 essentials, Architecture collapsed to paragraph, scope.exclude narrowed (GAP-005) to exclude code/core/src/components|babel|csf-tools|core-server|router|node-logger|telemetry|channels|builder-manager."
   },
   "test_report_run_id": null,
-  "files_changed": 1,
-  "exports_affected": 2,
+  "files_changed": 0,
+  "exports_affected": 0,
   "confidence_tier": "Deep",
   "manual_sections_preserved": 4
 }
