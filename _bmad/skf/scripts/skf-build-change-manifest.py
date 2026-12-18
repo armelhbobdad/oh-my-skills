@@ -242,7 +242,11 @@ Rename candidates (update-skill detect-changes Category C):
                         return_type, a parameter list or a return type
                         given) and the names differ
   A deleted file's exports come from the provenance map, an added file's
-  from --extraction and --export-details. A pair is kept only when it is
+  from --extraction and --export-details. When the map has no
+  signature_format of 2 or more (one written before it), both sides'
+  signatures compare in the older shape skf-structural-diff.py gives them
+  (no bare `/` or `*` parameter, no one-line body in a return type), as
+  Category B's diff of that map does. A pair is kept only when it is
   each side's best match: the highest similarity wins, and a tie between
   two candidates pairs neither. category_c.renamed_files holds {old_path,
   new_path}; renamed_exports holds {old_name, new_name, file, old_file?},
@@ -290,7 +294,11 @@ Apply (update-skill write.md §3):
   recipe runner's exports) and --export-details. A fresh record of an
   export takes its line, export_type and ast labels from the runner, then
   the details, then step 3's record; its params and return_type from the
-  details, then step 3's record (the runner's in the map's typed form).
+  details, then step 3's record (the runner's in the map's typed form),
+  and `async: true` when any of them records the function as async. An
+  entry rewritten from a fresh record the runner holds drops an `async`
+  key that record does not give, since the runner reads it from the
+  declaration; any other rewrite keeps the entry's `async` as it is.
   Per file of the manifest:
     MODIFIED  NEW_EXPORT adds an entry, MODIFIED_EXPORT rewrites the
               export's fields (file included) from its fresh record,
@@ -322,8 +330,8 @@ Apply (update-skill write.md §3):
   {name, file}, with one warning for them all; an entry the map holds is
   updated whatever its mark, and no entry is removed for it. A public-api
   --extraction the rule cannot read (no entry_point_diff, an incomplete
-  run or one with errors, an unresolved entry point) adds every name, with
-  one warning. A docs-only
+  run or one with errors, an unresolved entry point item that hides which
+  names a module passes on) adds every name, with one warning. A docs-only
   run's records ({"mode": "docs-only", "changed_urls": [...], "exports":
   [{name, type, params, return_type, url, ...}]}) replace the entries of
   each changed URL (one changed_urls lists twice is applied once, the
@@ -351,7 +359,9 @@ Apply (update-skill write.md §3):
   records"), pinned_definition_lines, reachability, and the located
   export's export_type, params, return_type, extraction_method and
   ast_node_type (from §4a's record at its line, see "Gap records"; null
-  when none holds it). It finds an export's entry by its name, else by the
+  when none holds it), with declaration_line when that record is an item
+  of a local `export { ... }` list, whether taken at its declaration
+  line or at the list (null otherwise). It finds an export's entry by its name, else by the
   entry's reexported_as (a renamed re-export the map holds under its
   declared name, which the gap names by its public one):
     verified (map_entry)    unchanged, but a NEW_EXPORT's or
@@ -445,10 +455,20 @@ Apply (update-skill write.md §3):
   record has an extraction_method), every part from it, a params or
   return_type it gives as null removed from the entry; with none, an
   entry the map holds keeps its signature, and an entry this run adds
-  takes --merge-records'. An entry the map holds keeps its confidence and
+  takes --merge-records'. A record with a declaration_line (an item of a
+  local `export { ... }` list, which the runner reads no params or
+  return_type for) gives its export_type, and a params or return_type it
+  gives as null is never removed: an entry the map holds keeps its own,
+  and an entry this run adds takes --merge-records' (#1372). For a
+  MODIFIED_EXPORT the map holds, whose own params or return_type may be
+  stale, a warning names the parts it keeps (none when it holds neither,
+  as for an interface) and --export-details, where a by-eye read gives
+  them. An entry the
+  map holds keeps its confidence and
   extraction_method; when its own extraction_method is ast-grep or
   ast_bridge, it takes the signature_source of its record's labels (T1
-  for an ast-grep record, T1-low for a source-read one) and, when the
+  for an ast-grep record, T1-low for a source-read one; its own when it
+  keeps a params or return_type the record did not read) and, when the
   record's export_type is another, the record's ast_node_type, while a
   source-read entry keeps T1-low and no node kind. Each signature_source
   it changes is listed in `relabeled`, {name, file, from, to}, each with a
@@ -485,10 +505,14 @@ Apply (update-skill write.md §3):
   --metadata-in exports[] less each name whose entry this run removed (a
   DELETED_EXPORT, a DELETED file's or a MOVED file's old path's, a
   rescoped one, a changed URL's) or renamed, unless an entry of the new
-  map still holds it, then each name it added an entry for (the entry's
-  reexported_as when it has one, the public name) or renamed an entry to,
-  each once; a renamed name takes its old name's place. A name
-  left out as off the public surface (the summary's not_public) has no
+  map still holds it, then each name it added an entry for and, in
+  gap-driven mode, each NEW_EXPORT a verification record gives verified,
+  moved or re-extracted and not internal-unreachable, whether apply added
+  its entry, updated one the map held or left that one as it was (#1373),
+  each under its public name (the entry's reexported_as when it has one),
+  then each name it renamed an entry to, each once and only when an entry
+  of the new map holds it; a renamed name takes its old name's place. A
+  name left out as off the public surface (the summary's not_public) has no
   entry, so it is not added. A full update, which rebuilds the map, also
   drops each name the new map does not hold, and a reference app
   (scope_type reference-app) gets []. scripts and assets: one row per
@@ -574,6 +598,10 @@ it scans):
   ast-grep, ast_node_type and ast_recipe, return_type and params, each
   parameter in the provenance map's typed form (skf-extraction-
   inventory.py typed_param: `name: type`, `name?: type`, ` = default`).
+  An item of a local `export { ... }` list whose binding its file
+  declares also keeps the runner's declaration_line and
+  declaration_signature_line, while its location and signature stay at
+  the list (gap-records takes it at that declaration, see "Gap records").
   Where the runner left params or return_type null, --export-details
   fills them. An export only --export-details holds (one read by eye,
   with an export_type) is seeded from it as T1-low, source-read, with a
@@ -620,8 +648,13 @@ it scans):
   does not hold, and apply adds none; gap-records drops the mark, and a
   full (degraded) apply adds every record. Any other scope type, a family
   with no barrel, and a run with no entry_point_diff, an incomplete one,
-  one with errors or one whose entry_points.unresolved is not empty mark
-  nothing.
+  one with errors or one whose entry_points.unresolved holds an item that
+  hides which names a module passes on (a package entry point no file
+  answers, a star or glob, a namespace or Rust `pub mod` whose module the
+  trace could not read) mark nothing. An unresolved item that names one
+  name (a re-export from a compiled module, another package, or a module
+  the trace does not follow) blocks nothing: the rest is marked, and the
+  summary's warnings name each such item.
 
 Gap records (update-skill gap-spot-check.md §3b, §4 and §4a):
 
@@ -793,12 +826,19 @@ Gap records (update-skill gap-spot-check.md §3b, §4 and §4a):
      rejected_paths, files_scanned, exports_found_in_scan}]}.
      Each located export takes the one record of its name (or of its map
      entry's own export_name) in the block of its file at its line, else
-     the one with no line: the record copied into `files` as above, under
+     the one whose declaration_line is its line (an item of a local
+     `export { ... }` list, whose record sits at the list while Test
+     Skill cites the declaration, #1372), else the one with no line: the
+     record copied into `files` as above, under
      the gap's name, less its `public` mark and `aliases`, with no
-     docstring asked
+     docstring asked, and one taken at its declaration line with its
+     location at that line and its declaration_signature_line as its
+     signature
      (one copy per name and location, or per record with no location),
      and its type, params, return_type, extraction_method and
-     ast_node_type on the verification record. One with no such record
+     ast_node_type on the verification record, with the declaration_line
+     of one that is a list item, wherever it was taken (see "Apply" for
+     the params and return_type such a record does not read). One with no such record
      keeps them null, with a `provenance: {name}: located at
      {file}:{line}, but no record of it there; signature not repaired`
      warning (§4a's by-eye pass may add it to --export-details). Files to
@@ -815,8 +855,9 @@ Gap records (update-skill gap-spot-check.md §3b, §4 and §4a):
      `local`, a namespace item's `members` in its place) or a `public`
      item of its name and family has no file, by skf-extraction-
      inventory.py's pair rule with no barrel or scope-type gate; else no
-     answer when entry_points.unresolved is not empty, the pair is an
-     extraction_gaps row, or the file is not in files_in_scope_list or is
+     answer when entry_points.unresolved holds an item that hides which
+     names a module passes on (as that rule reads it; one that names one
+     name does not count), the pair is an extraction_gaps row, or the file is not in files_in_scope_list or is
      in files_without_recipes_list; else `internal-unreachable` when the
      diff's `internal` holds the pair; else no answer. A pre-answer wins
      over a --judgments one; the rest are asked, as without --extraction.
@@ -845,7 +886,10 @@ Gap records (update-skill gap-spot-check.md §3b, §4 and §4a):
   pinned_definition_lines, resolution_source, reachability, and
   export_type, params, return_type, extraction_method and ast_node_type
   (a located export's record's, step 4; else null, and apply takes the
-  signature of an entry it adds from merge.md's merge-records.json)],
+  signature of an entry it adds from merge.md's merge-records.json), and
+  declaration_line (the declaration line of a record step 4 took that is
+  an item of a local `export { ... }` list, at its declaration or at the
+  list, else null)],
   "files": [...]}, and prints {"status": "written",
   "output", "gap_count", "files_extracted", "exports_extracted",
   "confidence_breakdown", "counts" (per verification outcome, and
@@ -1408,13 +1452,35 @@ def _params(value) -> tuple | None:
     return tuple(out)
 
 
-def _signature(record: dict) -> tuple:
-    """(export_type, params, return_type) of an export record, the parts a signature compares."""
+def _signature(record: dict, legacy: bool = False) -> tuple:
+    """(export_type, params, return_type) of an export record, the parts a signature compares. With legacy (a map
+    older than skf-structural-diff.py's SIGNATURE_FORMAT), both in the older shape its legacy_shape gives, so an
+    export the map holds compares with today's runner record of it."""
     kind = record.get("export_type", record.get("type"))
-    params = record.get("params", record.get("parameters"))
+    params = _params(record.get("params", record.get("parameters")))
     ret = record.get("return_type")
-    return (kind if isinstance(kind, str) else None, _params(params),
+    if legacy:
+        params, ret = _structural_diff().legacy_shape(params, ret, record.get("language"), _file_of(record))
+    return (kind if isinstance(kind, str) else None, params,
             "".join(ret.split()) if isinstance(ret, str) else None)
+
+
+_DIFF = None
+
+
+def _structural_diff():
+    """skf-structural-diff.py, loaded once from this folder: its rule for a map written before its signature
+    format, so Category B's diff and Category C's pairing read an older map alike."""
+    global _DIFF
+    if _DIFF is None:
+        path = Path(__file__).resolve().parent / "skf-structural-diff.py"
+        spec = importlib.util.spec_from_file_location("skf_structural_diff", path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {path}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _DIFF = module
+    return _DIFF
 
 
 def _name_of(record: dict) -> str | None:
@@ -1522,6 +1588,8 @@ def rename_candidates(category_a_doc: dict, diff: dict | None, provenance: dict,
     if tier not in TIERS:
         raise ValueError(f"--tier must be one of {', '.join(TIERS)}, got {tier!r}")
     forge = tier != "Quick"
+    legacy = forge and _structural_diff().legacy_signatures(
+        provenance.get("signature_format") if isinstance(provenance, dict) else None)
     moves = [m for m in _get_list(category_a_doc, "moved_files") if isinstance(m, dict)]
     moved_old = {_norm_path(m.get("old_path")) for m in moves}
     moved_new = {_norm_path(m.get("new_path")) for m in moves}
@@ -1553,7 +1621,8 @@ def rename_candidates(category_a_doc: dict, diff: dict | None, provenance: dict,
                 continue
             if forge:
                 matched = sum(1 for name, e in old_exports.items()
-                              if name in new_exports and _signature(e) == _signature(new_exports[name]))
+                              if name in new_exports
+                              and _signature(e, legacy) == _signature(new_exports[name], legacy))
                 score = matched / max(len(old_exports), len(new_exports))
                 if score > RENAME_SIMILARITY:
                     file_candidates.append((round(score, 4), old, new, "signatures"))
@@ -1600,11 +1669,11 @@ def rename_candidates(category_a_doc: dict, diff: dict | None, provenance: dict,
 
     export_candidates = []
     for old in removed:
-        old_sig = _signature(old)
+        old_sig = _signature(old, legacy)
         for new in candidates_new:
             if old["_key"][0] == new["_key"][0]:
                 continue
-            new_sig = _signature(new)
+            new_sig = _signature(new, legacy)
             if forge:
                 if old_sig[1] is None and old_sig[2] is None:
                     continue
@@ -1778,10 +1847,16 @@ class _Fresh:
             "export_type": first("export_type", "type"),
             "params": params,
             "return_type": first("return_type"),
+            "async": True if any(record.get("async") is True for record in sources) else None,
             "source_file": path,
             "source_line": line,
             **_labels(method, node),
         }
+
+    def async_drop(self, name: str, path: str) -> tuple:
+        """("async",) when the runner holds the export, which reads `async` from its declaration, so a rewrite
+        drops an `async` key the fresh record does not give; else () and the entry keeps the one it has."""
+        return ("async",) if self.runner.get((name, path)) is not None else ()
 
 
 def _without_none(fields: dict, keep: tuple = ()) -> dict:
@@ -1789,8 +1864,8 @@ def _without_none(fields: dict, keep: tuple = ()) -> dict:
 
 
 # a provenance entry's keys, in create-skill's order
-_ENTRY_KEYS = ("export_name", "reexported_as", "export_type", "source_library", "params", "return_type", "source_file",
-               "source_line", "confidence", "extraction_method", "ast_node_type", "signature_source")
+_ENTRY_KEYS = ("export_name", "reexported_as", "export_type", "source_library", "params", "return_type", "async",
+               "source_file", "source_line", "confidence", "extraction_method", "ast_node_type", "signature_source")
 # the keys of a docs-only record that apply reads or sets: every other key the record gives goes onto its entry
 _DOCS_RECORD_KEYS = frozenset(("name", "export_name", "type", "export_type", "params", "parameters", "return_type",
                                "url", "source_file", "source_library", "confidence", "signature_source"))
@@ -1827,7 +1902,8 @@ class _Map:
 
     def __init__(self, provenance: dict | None, skill_name: str):
         self.doc = json.loads(json.dumps(provenance)) if provenance is not None else {
-            "provenance_version": "2.0", "skill_name": skill_name, "skill_type": "single", "entries": []}
+            "provenance_version": "2.0", "signature_format": 2, "skill_name": skill_name, "skill_type": "single",
+            "entries": []}
         if not isinstance(self.doc.get("entries"), list):
             raise ValueError("provenance `entries` must be an array")
         # the map's libraries in entry order, and each file's, as the map stood before the run (#808)
@@ -1851,6 +1927,9 @@ class _Map:
         self.updated: list[str] = []
         self.removed: list[str] = []
         self.renamed: list[tuple[str, str]] = []  # (old name, new name)
+        # gap-driven: the public name of each NEW_EXPORT the repair located public, whether its entry was added,
+        # updated or left as the map held it (#1373)
+        self.documented: list[str] = []
         self.touched_files: set[str] = set()
 
     def library_for(self, path: str | None, name: str | None = None, *, old: str | None = None) -> str:
@@ -1979,7 +2058,7 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
             if add and not off_surface(name, path):
                 pmap.add(_new_entry(record, pmap.library_for(path, name, old=old)))
             return
-        pmap.update(index, _without_none(record, keep=("ast_node_type",)))
+        pmap.update(index, _without_none(record, keep=("ast_node_type",)), drop=fresh.async_drop(name, path))
 
     for item in per_file:
         status, path = item.get("status"), _norm_path(item.get("file_path"))
@@ -1998,7 +2077,8 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
                 carried = old_entries.get(name)
                 if carried is None and off_surface(name, key_path):
                     continue
-                entry = _rewrite(carried, _without_none(record, keep=("ast_node_type",))) if carried \
+                entry = _rewrite(carried, _without_none(record, keep=("ast_node_type",)),
+                                 fresh.async_drop(name, key_path)) if carried \
                     else _new_entry(record, pmap.library_for(key_path, name, old=old))
                 pmap.add(entry)
             continue
@@ -2131,33 +2211,54 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
     def in_map(r: dict) -> bool:
         return bool(r.get("in_map")) or bool(r.get("map_entry"))
 
-    def signature(r: dict) -> tuple[dict, tuple]:
+    def signature(r: dict, held: bool = False) -> tuple[dict, tuple]:
         """(the signature parts to set, the parts to remove) of an export: with the record §4a's extraction gave at
         its line (its verification record has an extraction_method), every part from it, a null params or
-        return_type removed; with none, merge's."""
+        return_type removed; with none, merge's. A record taken at its declaration line (its verification record's
+        declaration_line, an item of a local `export { ... }` list) reads no params or return_type there: a null one
+        is never removed, and is merge's for an entry this run adds (`held` False), unset for one the map holds."""
         if r.get("extraction_method") is not None:
-            return _without_none({part: r.get(part) for part in SIGNATURE_PARTS}), \
-                tuple(part for part in ("params", "return_type") if r.get(part) is None)
+            unread = () if r.get("declaration_line") is None \
+                else tuple(part for part in ("params", "return_type") if r.get(part) is None)
+            extra = {} if held or not unread else merged.get(_name_of(r), {})
+            return _without_none({part: extra.get(part) if part in unread else r.get(part)
+                                  for part in SIGNATURE_PARTS}), \
+                tuple(part for part in ("params", "return_type") if r.get(part) is None and part not in unread)
         extra = merged.get(_name_of(r), {})
         return _without_none({part: extra.get(part) for part in SIGNATURE_PARTS}), ()
 
     def resign(r: dict, index: int, fields: dict) -> None:
         """Write an entry the map holds with `fields` and, when §4a found the export's record, its signature; an
-        ast-grep entry takes the record's signature_source, and its node kind when the record's export_type is
-        another (a source-read entry keeps T1-low and no kind); confidence and extraction_method stay."""
+        ast-grep entry takes the record's signature_source (unless it keeps a params or return_type the record did
+        not read, see signature()), and its node kind when the record's export_type is another (a source-read entry
+        keeps T1-low and no kind); confidence and extraction_method stay."""
         entry = pmap.doc["entries"][index]
         drop: tuple = ()
         method = r.get("extraction_method")
         if r.get("gap_category") in ("NEW_EXPORT", "MODIFIED_EXPORT") and method is not None \
                 and r.get("reachability") != "internal-unreachable":
-            parts, gone = signature(r)
+            parts, gone = signature(r, held=True)
             fields = {**fields, **parts}
             drop = tuple(part for part in gone if entry.get(part) is not None)
+            # the signature the entry keeps is partly its own: so is its signature_source
+            own = any(part not in parts and part not in gone and entry.get(part) is not None
+                      for part in ("params", "return_type"))
+            # the parts the entry keeps because the record did not read them: none when it holds neither (an
+            # interface or a type alias), so there is nothing that may be stale
+            unread = [part for part in ("params", "return_type")
+                      if part not in parts and part not in gone and entry.get(part) is not None]
+            if unread and r.get("gap_category") == "MODIFIED_EXPORT":
+                what = " and ".join("return type" if part == "return_type" else part for part in unread)
+                warnings.append(f"provenance: {_name_of(entry)} in {_file_of(entry)}: its record is an item of a local "
+                                f"`export {{ ... }}` list, whose {what} the recipe runner does not read, so this "
+                                f"MODIFIED_EXPORT keeps the map entry's {what}, which may be stale; give the {what} "
+                                f"read by eye in --export-details and run the repair again to update them")
             if entry.get("extraction_method") in ("ast-grep", "ast_bridge"):
-                fields["signature_source"] = _labels(method, None)["signature_source"]
+                old = entry.get("signature_source")
+                new = old if own else _labels(method, None)["signature_source"]
+                fields["signature_source"] = new
                 if parts.get("export_type") not in (None, entry.get("export_type")):
                     fields["ast_node_type"] = r.get("ast_node_type")
-                old, new = entry.get("signature_source"), fields["signature_source"]
                 if old is not None and old != new:
                     path = _file_of(entry)
                     relabeled.append({"name": _name_of(entry), "file": path, "from": old, "to": new})
@@ -2330,6 +2431,10 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
                 warnings.append(f"provenance: {name}: {outcome} ({why(r) + '; ' if why(r) else ''}{note}{r5})")
             else:
                 warnings.append(f"provenance: {name}: {outcome}{f' ({why(r)})' if why(r) else ''}{r5}")
+    # what exports[] gains: one whose entry the map already held was updated or left as it was, never added (#1373)
+    pmap.documented = [_name_of(r) for r in verification if r.get("gap_category") == "NEW_EXPORT"
+                       and r.get("verification") in ("verified", "moved", "re-extracted")
+                       and r.get("reachability") != "internal-unreachable"]
     return len(pmap.touched_files), len(verification)
 
 
@@ -2403,7 +2508,7 @@ def _export_name(item: object) -> str | None:
 
 
 def exports_after(metadata: object, pmap: _Map, update_type: str) -> list:
-    """metadata.json's exports[] after the update (see "Exports" in the module docstring)."""
+    """metadata.json's exports[] after the update (see "Lists" in the module docstring)."""
     if not isinstance(metadata, dict):
         raise ValueError("--metadata-in file must hold a JSON object (the skill's metadata.json)")
     if metadata.get("scope_type") == REFERENCE_APP:
@@ -2432,7 +2537,7 @@ def exports_after(metadata: object, pmap: _Map, update_type: str) -> list:
             put(new, new if new in held else None)
         else:
             put(item, name)
-    for name in [public.get(n, n) for n in pmap.added] + [new for _old, new in pmap.renamed]:
+    for name in [public.get(n, n) for n in pmap.added + pmap.documented] + [new for _old, new in pmap.renamed]:
         put(name, name if name in held or name in public.values() else None)
     return out
 
@@ -2854,6 +2959,10 @@ def _seed(record: dict, path: str, read_by_eye: bool) -> dict:
     labels = _labels("source-read" if read_by_eye else record.get("extraction_method"), record.get("ast_node_type"))
     out.update({key: labels[key] for key in ("confidence", "extraction_method", "ast_node_type")})
     out["ast_recipe"] = None if read_by_eye else record.get("ast_recipe")
+    declared = None if read_by_eye else _line_of(record.get("declaration_line"))
+    if declared is not None:  # an item of a local `export { ... }` list: its location stays at the list (#1372)
+        out["declaration_line"] = declared
+        out["declaration_signature_line"] = record.get("declaration_signature_line")
     return out
 
 
@@ -2938,6 +3047,9 @@ def build_records(extraction: dict | None, details: dict | None, files: list | N
         mark = surface.public(key[0], key[1], languages.get(key))
         if mark is not None:
             seeded[key]["public"] = mark
+    untraced = _inventory().untraced_warning(surface)
+    if untraced:
+        warnings.append(f"re-extract: {untraced[0].lower()}{untraced[1:]}")
     paths = list(dict.fromkeys([p for p in (_norm_path(f) for f in files or []) if p]
                                + sorted({key[1] for key in seeded})))
     blocks = [{"file_path": path, "exports": [seeded[key] for key in sorted(seeded) if key[1] == path]}
@@ -3249,6 +3361,7 @@ class _GapEntry:
         self.reextract = False
         self.record: dict | None = None  # the §4a record it matched, or took its signature from
         self.record_path: str | None = None
+        self.at_declaration = False  # it took a local `export { ... }` list item's record at its declaration line
         self.signature_at: tuple[str, int] | None = None  # where a check located it: its signature's record
         self.waits = False  # on a declaring_line answer
         self.failure: str | None = None  # why its spot-check failed
@@ -3293,13 +3406,16 @@ class _GapEntry:
 
     def take_signature(self, blocks: dict[str, list[dict]]) -> None:
         """Take the one record of the entry's name in the block of the file it was located in that is at its line,
-        else the one with no line; none otherwise."""
+        else the one whose declaration_line is its line (an item of a local `export { ... }` list, whose record sits
+        at the list while Test Skill cites its declaration, #1372), else the one with no line; none otherwise."""
         path, line = self.signature_at
         named = [r for r in blocks.get(path, []) if _name_of(r) in (self.name, self.declared)]
-        at = [r for r in named if _line_of(r.get("location")) == line] \
-            or [r for r in named if _line_of(r.get("location")) is None]
+        at = [r for r in named if _line_of(r.get("location")) == line]
+        declared = [] if at else [r for r in named if _line_of(r.get("declaration_line")) == line]
+        at = at or declared or [r for r in named if _line_of(r.get("location")) is None]
         if len(at) == 1:
             self.record, self.record_path = at[0], path
+            self.at_declaration = at is declared
 
     def route(self, root: Path | None, drift: bool) -> None:
         """Spot-check the entry, or send it to targeted re-extraction (see "Gap records" in the module docstring)."""
@@ -3451,6 +3567,9 @@ class _GapEntry:
             "return_type": signed.get("return_type"),
             "extraction_method": signed.get("extraction_method"),
             "ast_node_type": signed.get("ast_node_type"),
+            # an item of a local `export { ... }` list, taken at its declaration or at the list: the runner reads no
+            # params or return_type for it, so apply keeps a null one unset
+            "declaration_line": _line_of(signed.get("declaration_line")) if signed else None,
         }
 
     def label(self, provenance: list[dict]) -> str:
@@ -3494,7 +3613,8 @@ class _Reachability:
         self.surface = inventory._PublicSurface({k: diff.get(k) for k in ("public", "other_definitions")}, {})
         self.families = inventory._FAMILY_OF_EXTENSION
         self.gaps = inventory._PublicSurface({"extraction_gaps": diff.get("extraction_gaps")}, {}).pairs
-        self.unresolved = bool(points.get("unresolved"))
+        # an unresolved item that names one name answers nothing about any other pair (public_surface's rule)
+        self.unresolved = bool(inventory.unresolved_items(extraction)[0])
         self.internal = {(item.get("name"), _norm_path(item.get("source_file")))
                          for item in diff.get("internal") or [] if isinstance(item, dict)}
         self.in_scope = {_norm_path(f) for f in extraction.get("files_in_scope_list") or []}
@@ -3617,6 +3737,10 @@ def gap_records(manifest: dict, provenance: dict | None, *, source_root: Path | 
                       **{k: v for k, v in record.items() if k not in ("name", "export_name", "local")}}
         if g.outcome == "re-extracted" and g.answers.get("docstring") is not None:
             record["docstring"] = g.answers["docstring"]  # a located export's signature record asks none
+        if g.at_declaration:  # merge documents the declaration it was located at, not the `export { ... }` list
+            record["location"] = _where(g.record_path, record.get("declaration_line"))
+            if isinstance(record.get("declaration_signature_line"), str) and record["declaration_signature_line"]:
+                record["signature"] = record["declaration_signature_line"]
         block = kept.setdefault(g.record_path, [])
         location = record.get("location")
         same = next((r for r in block if (_name_of(r) == _name_of(record) and r.get("location") == location

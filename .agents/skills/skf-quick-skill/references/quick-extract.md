@@ -27,7 +27,7 @@ To read the resolved GitHub repository source and extract the public API surface
 uv run {githubFetch} --repo {owner}/{repo} --ref {source_ref or HEAD} --tree-file "{run_dir}/tree.json" --dest "{run_dir}/src" [--limit <n>] [--exclude <glob>]... <path or glob>...
 ```
 
-It reads each file from `raw.githubusercontent.com` at the ref, which needs no gh, and through `gh api` when that fails (a private repository). A path or glob the listing does not hold is reported in `unmatched` and costs no request, so name every candidate a step lists and use the ones it `fetched`. When the listing is `truncated` (GitHub cut a very large tree short), a path with no `*` or `?` that the listing lacks is read anyway, one request, and stays in `unmatched` when it cannot be read. On `status` `partial` or `unavailable` (exit 3), `failed` names each file it could not read: go on without them and say so in §5.
+`--limit <n>` fetches at most `<n>` files for each pattern, and each `--exclude <glob>` leaves out the listed files `<glob>` matches. It reads each file from `raw.githubusercontent.com` at the ref, which needs no gh, and through `gh api` when that fails (a private repository). A path or glob the listing does not hold is reported in `unmatched` and costs no request, so name every candidate a step lists and use the ones it `fetched`. When the listing is `truncated` (GitHub cut a very large tree short), a path with no `*` or `?` that the listing lacks is read anyway, one request, and stays in `unmatched` when it cannot be read. On `status` `partial` or `unavailable` (exit 3), `failed` names each file it could not read: go on without them and say so in §5.
 
 ### 1. Read the Listing and README
 
@@ -216,8 +216,11 @@ Select: [R] Retry with new hints · [P] Proceed anyway (low-confidence skill) ·
 - **Source files read:** {count} (the files §1 and §2 fetched and the extraction's `followed`; name each one that could not be read)
 {If the fetch output's `truncated` was true, add:} - **Listing:** truncated by GitHub (a very large tree), so a file a glob names may have been missed
 {If `{run_dir}/entries.json` lists `unresolved` entries, add:} - **Entry points not found:** {each one's `package` and `subpath`, with the `targets` tried}
+{If an extraction file holds `warnings[]` entries, add:} - **Extractor warnings:** {each entry of `{run_dir}/extract.json`'s `warnings[]`, then of each `{run_dir}/extract-module-<n>.json`'s, in order, leaving out the warning of each record §4 lists in `external_stars`, the one that starts with the record's `file`, then `line`, its `line` and a colon, then its `statement` in backticks (it advises passing the module as an entry, but a star from another package adds no name)}
 
 **Proceeding to compilation...**"
+
+Step 4 records these warnings in the result envelope once the extraction is final, on its [C]: step 4's [S] and §4.5's [R] run this step again under another scope, whose warnings replace these.
 
 ### 6. Auto-Proceed to Compilation
 

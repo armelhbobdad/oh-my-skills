@@ -91,7 +91,7 @@ It prints `discover_subpages`, true when the page is a documentation root with l
 
    When your fetch tool reports the user agent it sends, add `--user-agent "{agent}"` to this call and to every `filter-urls` call below. The ladder lists in `llms[]` the `llms-full.txt` and `llms.txt` files to try, in `{url}`'s folder first, and in `sitemaps[]` the sitemaps to read, each one robots.txt allows (`uv run {detectDocsHelper} docs-ladder --help` gives the order and the rules). The ladder and `filter-urls` print each URL with a backslash in its http(s) path read as `/`, as browsers and fetch tools read it, and any whitespace, control character, quote, backtick, `$` or other backslash percent-encoded (`$` as `%24`, a space as `%20`), so no URL a crafted robots.txt, llms file or sitemap names can run a command through the quoted lines below, and a page such as `/docs/svelte/$state` is still fetched. A missing robots.txt leaves nothing out, and its rules judge only URLs on `{origin}`. When the ladder exits non-zero, try no llms file and read `{url}/sitemap.xml` in item 3.
 
-2. **Try the llms files:** fetch each URL of `llms[]` in order (`{i}` counts them from 1) until one is used; a failed fetch (a missing file, or one over 5 MiB) is not used, nor is a file `filter-urls` exits non-zero on:
+2. **Try the llms files:** fetch each URL of `llms[]`, `{llms-url}`, in order (`{i}` counts them from 1) until one is used; a failed fetch (a missing file, or one over 5 MiB) is not used, nor is a file `filter-urls` exits non-zero on:
 
    ```bash
    curl -fsSL --max-time 30 --max-filesize 5M "{llms-url}" -o "{run_dir}/llms-{n}-{i}.txt" && uv run {detectDocsHelper} filter-urls --root "{url}" --robots "{run_dir}/robots-{host}.txt" --from "{llms-url}" "{run_dir}/llms-{n}-{i}.txt"
@@ -105,7 +105,7 @@ It prints `discover_subpages`, true when the page is a documentation root with l
    - Crawl: if a crawl tool is available, use it with depth=1 on the root URL
    - If no discovery tool is available, keep the root page content as-is and continue
 
-   Keep the subpages of the root's own site: pass what discovery found to the helper on stdin: pipe each sitemap in as below, or feed the map or crawl result (its JSON, or one URL per line) to the same command through a heredoc:
+   Keep the subpages of the root's own site: pass what discovery found to the helper on stdin: pipe each sitemap, `{sitemap-url}`, in as below, or feed the map or crawl result (its JSON, or one URL per line) to the same command through a heredoc:
 
    ```bash
    curl -fsSL --max-time 30 --max-filesize 50M "{sitemap-url}" | uv run {detectDocsHelper} filter-urls --root "{url}" --robots "{run_dir}/robots-{host}.txt" -
@@ -188,6 +188,22 @@ SKF_T3
 **If tier is Deep and at least one URL was fetched successfully:**
 
 1. The fetched pages are already in `{docs_staging}` (section 3), which this section indexes.
+
+   **Whose collection it is.** QMD's index is shared by every project and every checkout on the machine, and each one names a skill's collections alike, so first check whose folder `{skill-name}-docs` indexes, from `{project-root}`:
+
+   ```bash
+   uv run {qmdPortfolioSimilarityHelper} owner {skill-name}-docs --project-root "{project-root}" --own-folder "{skills_output_folder}" --own-folder "{forge_data_folder}"
+   ```
+
+   When it prints `"state": "other"`, the collection indexes a folder in another checkout: one that exists in a git checkout outside this project's folders (`{project-root}`, `{skills_output_folder}` and `{forge_data_folder}`), or one in a git worktree nested in them. Replacing it would point that checkout's collection at this one. Leave it as it is: skip steps 2 to 4 (no `remove`, `add`, embed or registration). Drop this project's registry entry of that name, so no later step reads the other checkout's files as this skill's, then record the warning, and keep it for the evidence report's Remaining Warnings (step 6 adds it there):
+
+   ```bash
+   uv run {forgeTierRwHelper} remove-qmd-collection --target "{forgeTierConfig}" --name {skill-name}-docs
+   uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "QMD collection {skill-name}-docs indexes another checkout's folder, so this run left it as it is and indexed nothing for this skill. qmd collection show {skill-name}-docs names that folder: remove the collection once that checkout no longer needs it, then re-run Create Skill."
+   ```
+
+   Any other answer (`absent`, `ours`, or `unknown`, a non-zero exit, no JSON or no helper path, none of which shows another checkout's folder) indexes the collection as below.
+
 2. Index into QMD with atomic replace + rollback: if a `{skill-name}-docs` collection already exists, run `qmd collection remove {skill-name}-docs` first, then `qmd collection add "{project-root}/_bmad-output/{skill-name}-docs/" --name {skill-name}-docs --mask "*.md"`. `{forgeTierRwHelper}` is SKF's `skf-forge-tier-rw.py` helper under the module root: every registry change of this section goes through it, and it holds `{sidecar_path}/forge-tier.yaml.lock` for its one read-modify-write, so no step takes a lock of its own. **If `qmd collection add` fails after a successful `remove`:** remove the registry entry too, so the registry matches QMD's actual state, warn in evidence-report, and skip steps 3 and 4, since docs enrichment degrades gracefully:
 
    ```bash

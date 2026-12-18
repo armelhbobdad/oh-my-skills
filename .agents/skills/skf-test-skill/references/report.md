@@ -9,6 +9,8 @@ publishedReportFile: '{forge_version}/test-report-{skill_name}-{run_id}.md'
 # discovery outcome, and §4c renders the Gap Report from it.
 ledgerFile: '{forge_version}/test-findings-{run_id}.json'
 gapLedgerScript: 'scripts/gap-ledger.py'
+# §4c runs the advisory claim checks with it, after the Gap Report.
+claimCheckScript: 'scripts/check-claims.py'
 # §4c builds the shared emitter's payload from the run's records with it.
 resultContextScript: 'scripts/build-result-context.py'
 scoringRulesFile: 'references/scoring-rules.md'
@@ -32,7 +34,7 @@ resolveCustomizationHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-custom
 
 ## STEP GOAL:
 
-Publish the run. Every run that reaches this step, a blocked one included, ends through one sequence, and a check that fails stops it before anything is published: §4b records the discovery outcome in the gap ledger (a run the hard gate blocked comes here straight from step 4c and skips it), §4c renders the Gap Report from the ledger, checks that every stage ran and wrote its section and that the health check is installed, then builds the result payload, publishes the report, writes the result contract and runs the on_complete hook, §6 presents the result, §6b keeps the headless envelope for the run's last line, and §7 releases the run lock and hands over to the health check. Do not recalculate scores (step 5 ran them) or classify the stages' gaps again (each stage recorded its own).
+Publish the run. Every run that reaches this step, a blocked one included, ends through one sequence, and a check that fails stops it before anything is published: §4b records the discovery outcome in the gap ledger (a run the hard gate blocked comes here straight from step 4c and skips it), §4c renders the Gap Report from the ledger, runs the advisory claim checks, checks that every stage ran and wrote its section and that the health check is installed, then builds the result payload, publishes the report, writes the result contract and runs the on_complete hook, §6 presents the result, §6b keeps the headless envelope for the run's last line, and §7 releases the run lock and hands over to the health check. Do not recalculate scores (step 5 ran them) or classify the stages' gaps again (each stage recorded its own).
 
 **Halt envelope.** Every HALT in this step names its `halt_reason` and phase and carries exit code 1. It releases the run lock first, whatever the release prints: from `{project-root}`, run `uv run {runLockHelper} release --lock "{forge_version}/.test-skill.lock" --owner "{run_owner}"` (SKILL.md Workflow Rules). In headless mode it then writes `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "skill_name": "{skill_name}", "report_path": "{report_file}"}`, adding `"path"` when the halt names one, to `{run_dir}/halt.json` and runs:
 
@@ -147,6 +149,20 @@ uv run {gapLedgerScript} summary --ledger "{ledgerFile}"
 
 Bind `{gap_counts}` ← `counts`, `{total_gaps}` ← `total` and `{blocking_gaps}` ← `blocking`: §6 presents them. Exit 1: HALT with its `error` (`halt_reason: "helper-failed"`, phase `report:gap-report`).
 
+**Run the claim checks (advisory).** Every run that reaches this point runs them, a blocked one included. They read the package alone, with no model and no fetch, for three shapes of wrong claim: a count the package states that its own metadata.json, annotations or lists contradict (package disagrees with itself), a cited documentation URL that cannot be re-read at the pinned version (doc provenance not pinned), and an older changelog fact stated as current behavior that the package's own later note says changed (history stated as present). The last two do not run on a stack skill, whose composed skills pin their own versions. They are advice: nothing they find is a gap, so they come after the Gap Report and the gap counts, and they change no score, verdict, hard gate, frontmatter field or exit code. Run the script on the `skillDir` in the `{outputFile}` frontmatter (`{claimCheckScript}` resolves relative to the skill root), from `{project-root}` with a bounded timeout (default 60s):
+
+```bash
+uv run {claimCheckScript} --skill-dir "{skillDir}" --report "{outputFile}" --warnings-file "{run_dir}/claim-check-warnings.json" --output "{run_dir}/claim-checks.json"
+```
+
+Exit 0: it wrote the `## Claim Checks (advisory)` section at the end of `{outputFile}` (in place of one an earlier pass wrote), the full result to `{run_dir}/claim-checks.json`, and a `claim-check` warning for each of the first 20 findings, then one that counts the rest, to `{run_dir}/claim-check-warnings.json`; its stdout holds only a summary (`counts`, `pin`, `notRun`). Record them in the run sink, so the envelope and the result files carry them (an empty list records nothing):
+
+```bash
+uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warnings-file "{run_dir}/claim-check-warnings.json"
+```
+
+Bind `{claim_check_counts}` ← its `counts` (one count per shape and `total`): §6 presents them. Any other exit, a timeout, or no JSON never halts the run: write `## Claim Checks (advisory)` and the line `Not run: {its error, or its first stderr line}.` at the end of `{outputFile}`, write `claim-check: not run: {the same reason}` to `{run_dir}/warning.txt` with a file write, record it with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, and bind `{claim_check_counts}` to none. A `record` that exits non-zero is shown and the run goes on.
+
 **Enforce step completeness.** Read `stepsCompleted` from the `{outputFile}` frontmatter. Each stage appended its own token when it finished, and `'report'` is appended only once the result files are written, so it is not in the expected set:
 
 ```
@@ -209,6 +225,8 @@ mv "{report_file}" "{publishedReportFile}"
 
 and bind `{report_file}` ← `{publishedReportFile}`. If the move fails, HALT (`halt_reason: "write-failed"`, phase `report:publish`, `"path": "{publishedReportFile}"`): no result file has been written, so the previous run's verdict still stands.
 
+**On-complete disclosure.** When `{onCompleteCommand}` is not bound, bind it first as this step's hook does. When it is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 **Write the result contract.** The shared emitter writes it, per `{outputContractSchema}`. In every mode, run:
 
 ```bash
@@ -231,7 +249,7 @@ If `{onCompleteCommand}` is non-empty and `{result_path}` is not null, invoke it
 {onCompleteCommand} --result-path="{result_path}"
 ```
 
-Run it from `{project-root}` with a bounded timeout (default 60s). On success: log Info note "on_complete: invoked {command}" and continue. On non-zero exit, timeout, or any failure: keep the reason (for example `on_complete failed (exit {N}): {stderr_first_line}`) for a line of its own in §6, and continue. **The hook must never fail the workflow**: its purpose is integration glue (notify a CI router, post to a queue, archive the result) and any failure there is orthogonal to the test verdict, which the result files already hold. If `{onCompleteCommand}` is empty, this hook is a no-op (no log entry needed).
+Run it from `{project-root}` with a bounded timeout (default 60s). On success: log Info note "on_complete: invoked {command}" and continue. On non-zero exit, timeout, or any failure: keep the reason (for example `on_complete failed (exit {N}): {stderr_first_line}`) for a line of its own in §6, and continue. Either way, once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives. **The hook must never fail the workflow**: its purpose is integration glue (notify a CI router, post to a queue, archive the result) and any failure there is orthogonal to the test verdict, which the result files already hold. If `{onCompleteCommand}` is empty, this hook is a no-op (no log entry needed).
 
 ### 6. Present Final Report
 
@@ -247,6 +265,10 @@ Run it from `{project-root}` with a bounded timeout (default 60s). On success: l
 {If `{run_dir}/score.json` holds a non-null `capReason`:}
 **Cap:** {capReason}
 
+{For a scored run, the Completeness Score section's two lines, unchanged:}
+**Checked:** {its Checked line}
+**Not checked:** {its Not checked line}
+
 {If `thresholdFallback` is present in output frontmatter:}
 **Threshold fallback:** scored {score}% against {originalThreshold} target: accepted at 80% floor (the Completeness Score section's Threshold Fallback subsection has the details)
 
@@ -257,6 +279,8 @@ Run it from `{project-root}` with a bounded timeout (default 60s). On success: l
 - Low: {gap_counts.Low}
 - Info: {gap_counts.Info}
 
+**Claim checks (advisory):** {claim_check_counts.total} finding(s): package disagrees with itself {claim_check_counts.self-disagreement}, doc provenance not pinned {claim_check_counts.unpinned-doc-provenance}, history stated as present {claim_check_counts.history-as-present}. They are listed in the report's Claim Checks (advisory) section and change nothing above. {When `{claim_check_counts}` is none, in place of the line above: **Claim checks (advisory):** not run.}
+
 **Report saved to:** `{outputFile}`
 {If the on_complete hook failed:}
 **on_complete hook failed:** {its reason}. The verdict and the result files stand.
@@ -266,7 +290,7 @@ Run it from `{project-root}` with a bounded timeout (default 60s). On success: l
 **Recommended next step:**
 
 {IF PASS:}
-**export-skill**: This skill is ready for export. Run the export-skill workflow to package it for distribution.
+**export-skill**: This skill passed the checks its Checked line names, so it is ready for export. Run the export-skill workflow to package it for distribution.
 
 {IF PASS_WITH_DRIFT:}
 **update-skill**: The skill scored above threshold, but `--allow-workspace-drift` was in effect: the test ran against workspace HEAD, not `metadata.source_commit`. A conditional PASS is not trustworthy enough to export. Re-sync the source tree to the pinned commit (or re-extract against current HEAD) and re-run test-skill without the drift override before exporting. For a skill built from a folder of your project, prefer re-extracting: checking out the pinned commit moves the whole repository the folder is in.
@@ -275,7 +299,7 @@ Run it from `{project-root}` with a bounded timeout (default 60s). On success: l
 **Restore the tooling, then test again**: {capReason}. No skill edit lifts a cap, so update-skill alone cannot turn this FAIL into a PASS, though the result file still names `update-skill`. Cap 1 (`tooling degraded`): make the tool `toolingStatus` names work again; for `frontmatter-validator-timeout`, the frontmatter validator must finish within 30 seconds. Cap 2 (`docs-only without external validators`): make SKF Skill Check score the skill (the Gap Report's Info gap says how, when it did not run), or opt in to Tessl Review. Then re-run test-skill. When its `result` is `FAIL` too, the skill also scored below its threshold: show the next branch after this one.
 
 {IF FAIL after scoring:}
-**update-skill `--from-test-report`**: This skill needs remediation. Review the Gap Report above, then run `@Ferris US {skill_name} --from-test-report`: Update Skill repairs the gaps it routes, at the skill's pinned commit, and lists each other gap as not repaired, with the reason. A `stale-documentation` or `metadata-drift` gap needs what its remediation names: a person, Create Skill or the skill brief. Test it again afterwards.
+**update-skill `--from-test-report`**: This skill needs remediation. Review the Gap Report above, then run `@Ferris US {skill_name} --from-test-report`: Update Skill repairs the gaps it routes, at the skill's pinned commit, and lists each other gap as not repaired, with the reason. A `stale-documentation`, `metadata-drift` or `missing-command` gap needs what its remediation names: a person, Create Skill or the skill brief. Test it again afterwards.
 
 {IF the hard gate blocked the run:}
 **update-skill `--from-test-report`**: The hard gate stopped this run before scoring on {blocking_gaps} Critical or High gap(s), listed first in the Gap Report. Run `@Ferris US {skill_name} --from-test-report` to repair them, then test again.

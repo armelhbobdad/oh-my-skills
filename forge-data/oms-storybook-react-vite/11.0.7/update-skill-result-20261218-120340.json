@@ -1,0 +1,50 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/core-api.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 1,
+    "files_modified": 4,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-18T12:03:40Z",
+  "run_id": "u6JHPKoi",
+  "headless_decisions": [],
+  "warnings": [
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:30 and references/gap-spot-check.md:30 (focus only on the gaps the report lists): this run repairs one phrase of one line the maintainer named, references/core-api.md:61, which test report 7c25d958 does not list as a gap",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:58-68 and :123-124 (the manifest comes from skf-parse-gaps.py parse on the test report): the translate call read request-lines.json in the run folder, the request as item REQ-1 with no severity, in place of the report's gaps. No test report or findings file was written",
+    "maintainer-request: the 68 gaps of test report 7c25d958 were read and left as they are (GAP-001 hideArgTypes, the four provenance-line gaps, the stale-documentation, metadata-drift, multi-denominator and Info gaps): this run repairs none of them",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/gap-driven.md:113 (rule R2 takes a structure-scan finding or a split-body finding only): REQ-1 is a STRUCTURAL_FIX of category inaccurate-reference whose text comes from the declaration the maintainer named, @vitest/spy 5.0.5 dist/index.d.ts:407-426",
+    "departs from .claude/skills/skf-update-skill/SKILL.md:33 (load one step file at a time): the files from load-baseline.md to report.md were each read before the step ahead of them had finished",
+    "departs from .claude/skills/skf-update-skill/references/gap-spot-check.md:87 (the whole-scope API run belongs to that step): it was started during gap-driven.md section 1, after the drift guard had reported ok for the pinned commit; its input does not depend on the gaps",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/write.md:130 (a gap-driven run passes --test-report-run-id to apply): this run applied no test report, so the provenance map's test_report_run_id stays null",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/write.md:208 (a gap-driven run writes the test-report Trigger): the evidence report names the maintainer's request as the trigger",
+    "maintainer-request: departs from .claude/skills/skf-update-skill/references/verify-publish.md:133 (--no-line-moves is for the drift override only): passed so the four provenance lines the maintainer keeps at code/core/src/test/spy.ts:18 did not move",
+    "departs from .claude/skills/skf-update-skill/references/write.md:214 (the evidence report is written with placeholders before the checks, then filled in): its section was written once, after the checks and the active link check, with their results; the snippet decision was made then too",
+    "maintainer-request: departs from _bmad/skf/scripts/shared/health-check.md:99 and :183 (each finding is drafted to the improvement queue and put to the review gate): health-check findings are returned in the final message only, with no draft, queue file or GitHub call",
+    "provenance: MaybeMocked code/core/src/test/spy.ts:18 does not define it; definition line 3; kept at 18 by the maintainer's instruction",
+    "provenance: MaybeMockedDeep code/core/src/test/spy.ts:18 does not define it; definition line 4; kept at 18 by the maintainer's instruction",
+    "provenance: MaybePartiallyMocked code/core/src/test/spy.ts:18 does not define it; definition line 5; kept at 18 by the maintainer's instruction",
+    "provenance: MaybePartiallyMockedDeep code/core/src/test/spy.ts:18 does not define it; definition line 6; kept at 18 by the maintainer's instruction",
+    "provenance: 230 provenance entries name an export metadata.json does not list; the list is the same as before this run"
+  ]
+}

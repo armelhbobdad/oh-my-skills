@@ -2,7 +2,7 @@
 
 [bmod]
 code = "skf"
-version = "14.0.2"
+version = "14.1.0"
 update_source = "github:armelhbobdad/bmad-module-skill-forge/skills"
 skills = [
   "skf-analyze-source",
@@ -75,6 +75,7 @@ scripts = [
   "scripts/shared/references/feasibility-report-schema.md",
   "scripts/shared/references/headless-gate-convention.md",
   "scripts/shared/references/managed-section-format.md",
+  "scripts/shared/references/on-complete-disclosure.md",
   "scripts/shared/references/output-contract-schema.md",
   "scripts/shared/references/pipeline-contracts.md",
   "scripts/shared/references/relabel-rule.md",
@@ -99,6 +100,7 @@ scripts = [
   "scripts/skf-clear-staged.py",
   "scripts/skf-comention-pairs.py",
   "scripts/skf-compare-file-hashes.py",
+  "scripts/skf-compose-description.py",
   "scripts/skf-count-imports.py",
   "scripts/skf-count-tokens.py",
   "scripts/skf-derive-assembly-shape.py",
@@ -164,9 +166,11 @@ scripts = [
   "scripts/skf-source-tree.py",
   "scripts/skf-structural-diff.py",
   "scripts/skf-summarize-validation.py",
+  "scripts/skf-sync-tier-counts.py",
   "scripts/skf-tessl-review.py",
   "scripts/skf-update-active-symlink.py",
   "scripts/skf-update-run-state.py",
+  "scripts/skf-upstream-license.py",
   "scripts/skf-validate-brief-inputs.py",
   "scripts/skf-validate-brief-schema.py",
   "scripts/skf-validate-feasibility-report.py",

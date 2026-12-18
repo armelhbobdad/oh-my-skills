@@ -1,0 +1,33 @@
+{
+  "skill": "skf-audit-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "forge-data/oms-cognee/1.6.14/drift-report-20261218-090720.md"
+    }
+  ],
+  "summary": {
+    "drift_count": 3,
+    "severity": "SIGNIFICANT",
+    "next_workflow": "update-skill",
+    "audit_ref": "v1.6.16",
+    "upstream_moved": true,
+    "upstream_ref": "v1.6.16"
+  },
+  "timestamp": "2026-12-18T09:14:26Z",
+  "run_id": "20261218-090720",
+  "headless_decisions": [
+    {
+      "gate": "init.upstream-drift",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: upstream moved (v1.6.14 -> v1.6.16); auditing v1.6.16 per upstream_drift_choice=C.",
+      "evidence": {
+        "baseline_ref": "v1.6.14",
+        "upstream_ref": "v1.6.16"
+      }
+    }
+  ],
+  "warnings": []
+}

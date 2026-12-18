@@ -1,0 +1,43 @@
+{
+  "skill": "skf-test-skill",
+  "status": "error",
+  "skill_name": "oms-storybook-react-vite",
+  "verdict": "FAIL",
+  "score": null,
+  "threshold": null,
+  "report_path": "/home/armel/Projects/OSS/oms-wt-141/forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T095849Z-3c0f2e96.md",
+  "report_relative_path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T095849Z-3c0f2e96.md",
+  "next_workflow": "update-skill",
+  "exit_code": 2,
+  "halt_reason": "hard-gate-blocked",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261218T095849Z-3c0f2e96.md"
+    }
+  ],
+  "summary": {
+    "score": null,
+    "threshold": null,
+    "result": "FAIL",
+    "testMode": "naive",
+    "activeCategories": [],
+    "gapCounts": {
+      "Critical": 3,
+      "High": 1,
+      "Medium": 64,
+      "Low": 4,
+      "Info": 151
+    },
+    "hardGate": "blocked"
+  },
+  "runId": "20261218T095849Z-3c0f2e96",
+  "healthCheckDispatched": true,
+  "timestamp": "2026-12-18T10:24:58Z",
+  "run_id": "20261218T095849Z-3c0f2e96",
+  "headless_decisions": [],
+  "warnings": [
+    "claim-check: unpinned-doc-provenance at SKILL.md:40: [EXT:https://storybook.js.org/docs/get-started/frameworks/react-vite/] (3 citations) cites a docs page whose URL names no version, and no doc_sources entry records it with a content hash and fetch date: the claim cannot be re-checked at v11.0.7",
+    "claim-check: unpinned-doc-provenance at references/framework-config.md:248: [EXT:https://storybook.js.org/docs/api] cites a docs page whose URL names no version, and no doc_sources entry records it with a content hash and fetch date: the claim cannot be re-checked at v11.0.7"
+  ]
+}
