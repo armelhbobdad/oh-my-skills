@@ -24,8 +24,8 @@
       "oms-storybook-react-vite": 5442
     }
   },
-  "timestamp": "2026-12-18T11:27:01Z",
-  "run_id": "vPOo2pOQ",
+  "timestamp": "2026-12-18T13:09:50Z",
+  "run_id": "sDnhUzvs",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",
@@ -38,7 +38,7 @@
             "skill": "oms-storybook-react-vite",
             "verdict": "pass",
             "score": 100,
-            "report": "test-report-oms-storybook-react-vite-20261218T104624Z-7c25d958.md"
+            "report": "test-report-oms-storybook-react-vite-20261218T123809Z-862021cf.md"
           }
         ]
       }
@@ -51,6 +51,6 @@
     }
   ],
   "warnings": [
-    "gotchas_left_off: oms-storybook-react-vite: **Gotchas left off the line:** (1) ``globalTypes.<name>.defaultValue` is gone: set the start value in `initialGlobals`` (SKILL.md section `## v11 Breaking Changes a Story Author Meets`); (2) ``parameters.options.storySort` in `preview.ts` is no longer read: use the `storySorts` array in `main.ts`, such as `storySorts: [{ order: [`Introduction`, `Components`] }]`` (same section); (3) ``typescript.reactDocgen` has no effect while `features.docgenServer` is on, the React default when a usable `typescript` is installed, and the option is deprecated for removal in Storybook 12` (same section); (4) `the `provider: `playwright`` string of a Vitest browser config no longer works: pass `playwright({})` from `@vitest/browser-playwright`` (same section); (5) ``parameters.componentSubtitle`, the `.story` annotation, and the context`s `kind` and `story` are gone: use `parameters.docs.subtitle`, the fields on the story itself, and `title` and `name`` (same section); (6) `v10 consolidates @storybook/* sub-packages into one `storybook` package — imports changed (storybook/test, storybook/preview-api, storybook/theming), training data still shows old @storybook/test imports` (SKILL.md section `## Gotchas`); (7) `CSF2 default-export stories are not v11 style: use CSF3 named exports with `satisfies Meta<typeof X>`` (SKILL.md section `## Gotchas`); (8) `import composeStories/setProjectAnnotations from `@storybook/react-vite` — storybook/preview-api`s composeStories is core`s renderer-agnostic form and requires a globalConfig argument` (SKILL.md section `## Gotchas`). The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-141/skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/context-snippet.md` a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it. A left-off prior pitfall is different: this export takes it off the line, and no later export brings it back on its own. To keep one, write it back onto the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-141/skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/context-snippet.md` in place of another pitfall before the next export (a prior pitfall the current SKILL.md still states keeps its slot), or state it as a bullet under a gotchas heading in `/home/armel/Projects/OSS/oms-wt-141/skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/SKILL.md`, from which it comes back as a new gotcha when a slot is free: on a full line, also remove from the `|gotchas:` line a prior pitfall that SKILL.md states only in other prose."
+    "gotchas_left_off: oms-storybook-react-vite: Gotchas left off the line: from SKILL.md section \"v11 Breaking Changes a Story Author Meets\": `globalTypes.<name>.defaultValue` is gone: set the start value in `initialGlobals`; `parameters.options.storySort` in `preview.ts` is no longer read: use the `storySorts` array in `main.ts`; `typescript.reactDocgen` has no effect while `features.docgenServer` is on (the React default when a usable `typescript` is installed), and is deprecated for removal in Storybook 12; the `provider: `playwright`` string of a Vitest browser config no longer works: pass `playwright({})` from `@vitest/browser-playwright`; `parameters.componentSubtitle`, the `.story` annotation and the context`s `kind` and `story` are gone: use `parameters.docs.subtitle`, the fields on the story itself, and `title` and `name`. From SKILL.md section \"Gotchas\": v10 consolidates the `@storybook/*` sub-packages into one `storybook` package: import from `storybook/test`, `storybook/preview-api` and `storybook/theming`, never the old `@storybook/test`; CSF2 default-export stories are not v11 style: use CSF3 named exports with `satisfies Meta<typeof X>`; import `composeStories` and `setProjectAnnotations` from `@storybook/react-vite`: the `composeStories` of `storybook/preview-api` is core`s renderer-agnostic form and requires a `globalConfig` argument. The 3 slots of the line went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most."
   ]
 }
