@@ -451,3 +451,61 @@ Active symlink: active_symlink_update: ok (10.3.5). Workspace clone: not advance
 - Notes: The version moved to 11.0.7, and two v11 breaking changes took the slots of the pitfall that had already been carried once; the api names and anchors are unchanged.
 
 Active symlink: active_symlink_update: flipped (10.3.5 -> 11.0.7). Workspace clone: not advanced (the user keeps it at e486d382).
+
+## Update Operation: 2026-12-18 (gap-driven repair of 11.0.7)
+
+**Trigger:** test report 20261218T095849Z-3c0f2e96
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** d8b372ae (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 3 (GAP-001 `PureArgsTable`, GAP-002 `SectionRow`, GAP-003 `storyBlockIdFromId`), with one structural fix (GAP-223 `storybookTest`)
+
+### Merge Results
+- Exports updated: 3 (documentation only; provenance map: 0 entries updated)
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- `PureArgsTable` (GAP-001): its spot-check ended `unknown` (cited-elsewhere), for which the merge keeps the documentation as it stands; it was repaired all the same, on the user's explicit instruction and from the pinned source (ArgsTable.tsx:20 and :226, ArgsTable/types.ts:61)
+- Held back by the user's instruction: GAP-219 to GAP-222 (provenance lines of the four types `code/core/src/test/spy.ts:18` passes on)
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: {"resolved_count": 0, "files_scanned": 0, "signature_files_scanned": 2, "exports_matched": 0, "tier": "Deep"}
+
+### Repairs Applied
+- Structural fixes: {"gap_id": "GAP-223", "summary": "say next to the storybookTest signature that the call goes into plugins as it is and the caller does not await it, since Vite resolves a promise in plugins itself; the example stays without await", "file": "references/addons.md", "line": 252}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no line, prefix or node kind was fixed; `MaybeMocked`, `MaybeMockedDeep`, `MaybePartiallyMocked` and `MaybePartiallyMockedDeep` stay at code/core/src/test/spy.ts:18 by the user's instruction, so the verifier's line moves were skipped; 230 entries name an export metadata.json does not list)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 10 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed three reference files only: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).

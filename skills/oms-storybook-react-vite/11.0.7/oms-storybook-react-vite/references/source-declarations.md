@@ -141,7 +141,7 @@ An entry does export something under these names, so an import from that entry i
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
 | `SectionRowProps` | interface | `SectionRowProps { children?: React.ReactNode; label: string; level: Level; initialExpanded?: boolean; colSpan: number; }` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/SectionRow.tsx:L11]` |
-| `SectionRow` | function | `const SectionRow: FC<SectionRowProps> = ({ level = 'section', label, children, initialExpanded = true, colSpan = 3, }) =>` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/SectionRow.tsx:L112]` |
+| `SectionRow` | function | `const SectionRow: FC<{ children?: React.ReactNode; label: string; level: Level; initialExpanded?: boolean; colSpan: number }>`, the props `SectionRowProps` declares: `level` and `colSpan` are required, although the component itself falls back to the section level, an expanded row and a span of three columns | `[AST:code/addons/docs/src/blocks/components/ArgsTable/SectionRow.tsx:L112]` |
 
 ## `code/addons/docs/src/blocks/components/ArgsTable/Skeleton.tsx`
 
@@ -222,7 +222,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `storyBlockIdFromId` | function | `const storyBlockIdFromId = ({ story, primary }: StoryProps) =>` | `[AST:code/addons/docs/src/blocks/components/Story.tsx:L35]` |
+| `storyBlockIdFromId` | function | `const storyBlockIdFromId = ({ story, primary }: InlineStoryProps \| IFrameStoryProps) =>` | `[AST:code/addons/docs/src/blocks/components/Story.tsx:L35]` |
 | `StorySkeleton` | function | `const StorySkeleton = () =>` | `[AST:code/addons/docs/src/blocks/components/Story.tsx:L155]` |
 
 ## `code/addons/docs/src/blocks/components/TableOfContents.tsx`
