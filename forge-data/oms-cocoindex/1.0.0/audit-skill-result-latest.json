@@ -1,0 +1,33 @@
+{
+  "skill": "skf-audit-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "report",
+      "path": "forge-data/oms-cocoindex/1.0.0/drift-report-20261218-225346.md"
+    }
+  ],
+  "summary": {
+    "drift_count": 288,
+    "severity": "CRITICAL",
+    "next_workflow": "update-skill",
+    "audit_ref": "v1.4.0",
+    "upstream_moved": true,
+    "upstream_ref": "v1.4.0"
+  },
+  "timestamp": "2026-12-18T23:06:48Z",
+  "run_id": "20261218-225346",
+  "headless_decisions": [
+    {
+      "gate": "init.upstream-drift",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: upstream moved (v1.0.0 -> v1.4.0); auditing v1.4.0 per upstream_drift_choice=C.",
+      "evidence": {
+        "baseline_ref": "v1.0.0",
+        "upstream_ref": "v1.4.0"
+      }
+    }
+  ],
+  "warnings": []
+}
