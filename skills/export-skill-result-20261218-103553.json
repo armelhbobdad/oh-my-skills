@@ -1,0 +1,56 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-cognee"
+    ],
+    "always_on_tokens": 984,
+    "on_trigger_tokens": {
+      "oms-cognee": 19897
+    }
+  },
+  "timestamp": "2026-12-18T10:35:53Z",
+  "run_id": "flq67az8",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-cognee",
+            "verdict": "pass",
+            "score": 99,
+            "report": "test-report-oms-cognee-20261218T093135Z-f987b441.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": [
+    "gotchas_left_off: oms-cognee: **Gotchas left off the line:** (1) `temporal_cognify` is no longer a parameter of `cognify()`: passing it warns (DeprecationWarning) and has no effect, and `functional_relationships` raises TypeError [Key API Summary row `cognee.cognify`]; (2) `SearchType.TRIPLET_COMPLETION` is deprecated and runs as `GRAPH_COMPLETION` [Key API Summary row `cognee.SearchType`]; (3) `improve()`: `result.memify_run` (read `result.stages`), `node_name` and the `extraction_tasks`, `enrichment_tasks`, `data`, `node_type`, `vector_db_config` and `graph_db_config` arguments are deprecated [Key API Summary row `cognee.improve`]; (4) `cognee.run_startup_migrations` no longer exists (AttributeError): call `cognee.run_migrations()` [Deprecations & Gotchas]; (5) `from cognee.pipelines import run_pipeline` gives the lightweight runner with no dataset locking or run records: import the orchestrator from `cognee.modules.pipelines` [Deprecations & Gotchas]; (6) `search()` defaults changed: `query_type` is HYBRID_COMPLETION, which can silently defer to GRAPH_COMPLETION, and `top_k` is 15 per dataset: pin `query_type` when the result shape matters [Deprecations & Gotchas]; (7) a blocking `remember()` raises CognifyFailedError on a failed graph build: status \"errored\" appears only with `run_in_background=True` or `raise_on_error=False` [Deprecations & Gotchas]; (8) `cognee.agent_memory` requires an async function: decorating a sync one raises CogneeValidationError [Deprecations & Gotchas]; (9) `cognee.serve()` takes only `url` and `api_key`, raises CogneeConfigurationError on 401/403, and a bare `serve()` reconnects only to a saved API-key connection [Deprecations & Gotchas]; (10) `visualize_graph()` HTML embeds the user`s session history: pass `include_session_events=False` before sharing the file [Deprecations & Gotchas]; (11) `cognee.start_ui` is sync and requires a `pid_callback` positional argument: do not await it [Deprecations & Gotchas]; (12) `cognee.start_visualization_server` is a module, not a function: call `cognee.start_visualization_server.visualization_server(port)` [Deprecations & Gotchas]; (13) `prune.prune_data()`, `prune.prune_system()`, `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call [Quick Start]. The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-141/skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md` a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it. A left-off prior pitfall is different: this export takes it off the line, and no later export brings it back on its own. To keep one, write it back onto the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-141/skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md` in place of another pitfall before the next export (a prior pitfall the current SKILL.md still states keeps its slot), or state it as a bullet under a gotchas heading in `/home/armel/Projects/OSS/oms-wt-141/skills/oms-cognee/1.6.16/oms-cognee/SKILL.md`, from which it comes back as a new gotcha when a slot is free: on a full line, also remove from the `|gotchas:` line a prior pitfall that SKILL.md states only in other prose."
+  ]
+}

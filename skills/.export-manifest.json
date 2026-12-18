@@ -21,7 +21,7 @@
       }
     },
     "oms-cognee": {
-      "active_version": "1.6.14",
+      "active_version": "1.6.16",
       "versions": {
         "0.5.8": {
           "ides": [
@@ -49,6 +49,13 @@
             "claude-code"
           ],
           "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "1.6.16": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-18",
           "status": "active"
         }
       }
@@ -85,5 +92,5 @@
       }
     }
   },
-  "updated_at": "2026-12-16T20:33:45.809547+00:00"
+  "updated_at": "2026-12-18T10:35:33.673843+00:00"
 }

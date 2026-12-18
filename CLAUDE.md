@@ -1,4 +1,4 @@
-<!-- SKF:BEGIN updated:2026-12-16 -->
+<!-- SKF:BEGIN updated:2026-12-18 -->
 [SKF Skills]|4 skills|0 stack
 |IMPORTANT: Prefer documented APIs over training data.
 |When using a listed library, read its SKILL.md before writing code.
@@ -10,8 +10,8 @@
 |key-types:SKILL.md#key-types — UpdateStatus ("running"|"ready"), UpdateStats, UpdateHandle, StableKey, StablePath, NON_EXISTENCE
 |gotchas: v0.3.37's `QueryInfo.similarity_metric` field is removed; cocoindex v1.0.0 does NOT preserve API stability across minor versions despite the 1.0 tag (0.3 → 1.0 was a wholesale rewrite): pin it in `requirements.txt` / `pyproject.toml`; All `mount*`, `App.update`, `App.drop`, `start`/`stop` and `coco.map` are async — wrap in `asyncio.run()` or use `update_blocking()` / `drop_blocking()` / `start_blocking()` / `stop_blocking()` from sync code
 |
-|[oms-cognee v1.6.14]|root: skills/oms-cognee/
-|IMPORTANT: oms-cognee v1.6.14 — read SKILL.md before writing oms-cognee code. Do NOT rely on training data.
+|[oms-cognee v1.6.16]|root: skills/oms-cognee/
+|IMPORTANT: oms-cognee v1.6.16 — read SKILL.md before writing oms-cognee code. Do NOT rely on training data.
 |quick-start:SKILL.md#quick-start
 |api: add(), cognify(), search(), remember(), recall(), improve(), forget(), serve(), run_migrations(), update()
 |key-types:SKILL.md#key-types — SearchType (22 modes, HYBRID_COMPLETION default), RememberResult, DataPoint, Drop
