@@ -17,12 +17,12 @@
 |key-types:SKILL.md#key-types — SearchType (22 modes, HYBRID_COMPLETION default), RememberResult, DataPoint, Drop
 |gotchas: low_level is not a top-level name but `from cognee.low_level import DataPoint, setup` still works; cognee.delete is DEPRECATED since v0.3.9 (use cognee.forget or cognee.datasets.delete_data); `cognee.memify()` is deprecated and removed in the next release: it emits a FutureWarning and, given no tasks, runs nothing and returns {} — use `cognee.improve()` or `cognee.run_custom_pipeline()`
 |
-|[oms-storybook-react-vite v10.3.5]|root: skills/oms-storybook-react-vite/
-|IMPORTANT: oms-storybook-react-vite v10.3.5 — read SKILL.md before writing oms-storybook-react-vite code. Do NOT rely on training data.
+|[oms-storybook-react-vite v11.0.7]|root: skills/oms-storybook-react-vite/
+|IMPORTANT: oms-storybook-react-vite v11.0.7 — read SKILL.md before writing oms-storybook-react-vite code. Do NOT rely on training data.
 |quick-start:SKILL.md#quick-start
 |api: Meta, StoryObj, Decorator, Preview, fn(), expect(), within(), userEvent, useArgs(), composeStories()
 |key-types:SKILL.md#key-types-quick-start-essentials — Meta<T> (with `satisfies Meta<typeof X>`), `type Story = StoryObj<typeof meta>` for CSF3 stories, Preview = ProjectAnnotations<ReactRenderer>
-|gotchas: `userEvent` methods and `expect()` are async inside `play`: await each call; [CARRIED] v10 consolidates @storybook/* sub-packages into one `storybook` package — imports changed (storybook/test, storybook/preview-api, storybook/theming), training data still shows old @storybook/test imports, CSF2 default-export stories are invalid v10 style — use CSF3 named exports with `satisfies Meta<typeof X>`, import composeStories/setProjectAnnotations from '@storybook/react-vite' — storybook/preview-api's composeStories is core's renderer-agnostic form and requires a globalConfig argument.
+|gotchas: `userEvent` methods and `expect()` are async inside `play`: await each call; a `setProjectAnnotations` call in an addon-vitest setup file throws `ProjectAnnotationsAlreadyAppliedError`: delete it, only plain Vitest and Jest projects still need it; reading `argTypes` from the story context throws `ArgTypesRemovedFromStoryContextError` in `render`, `play`, decorators and loaders
 |
 |[oms-uitripled v0.1.1]|root: skills/oms-uitripled/
 |IMPORTANT: oms-uitripled v0.1.1 — read SKILL.md before writing oms-uitripled code. Do NOT rely on training data.

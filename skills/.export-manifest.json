@@ -61,13 +61,20 @@
       }
     },
     "oms-storybook-react-vite": {
-      "active_version": "10.3.5",
+      "active_version": "11.0.7",
       "versions": {
         "10.3.5": {
           "ides": [
             "claude-code"
           ],
           "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "11.0.7": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-18",
           "status": "active"
         }
       }
@@ -92,5 +99,5 @@
       }
     }
   },
-  "updated_at": "2026-12-18T10:35:33.673843+00:00"
+  "updated_at": "2026-12-18T11:26:48.973250+00:00"
 }
