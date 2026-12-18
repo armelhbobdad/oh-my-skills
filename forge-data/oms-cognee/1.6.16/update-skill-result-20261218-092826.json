@@ -1,0 +1,50 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/references/full-api-reference.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cognee/1.6.16/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cognee/1.6.16/evidence-report.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/active"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 16,
+    "files_modified": 7,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-18T09:28:26Z",
+  "run_id": "nTiYDILv",
+  "headless_decisions": [],
+  "warnings": [
+    "provenance: 19 new export(s) off the public surface of this public-api skill not added (the summary's not_public lists each with its file): status_pipeline_name, ForgetTarget, delete_data_memory, reset_memory_status, download_frontend_assets, find_frontend_path, get_frontend_cache_dir, get_frontend_download_info, install_frontend_dependencies, is_development_frontend and 9 more",
+    "gotchas_left_off: `cognee.run_startup_migrations` no longer exists: use `cognee.run_migrations()`; `cognee.pipelines` is `cognee/modules/pipelines/`, not the `cognee/pipelines/` package; `search()` defaults to `SearchType.HYBRID_COMPLETION`: pin `query_type` when the result shape matters; a blocking `remember()` raises on failure by default; `cognee.agent_memory` requires an async function; `cognee.serve()` takes only `url` and `api_key`, and a bare call reconnects only to a saved API-key connection; `visualize_graph` HTML embeds session history unless `include_session_events=False`; `cognee.start_ui` is sync and requires `pid_callback`; `cognee.start_visualization_server` is a module, not a function; `SearchType.TRIPLET_COMPLETION` is deprecated: it runs as `GRAPH_COMPLETION`; `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call. The snippet's 3 slots went to the prior pitfalls SKILL.md still states.",
+    "Spec compliance: WARN (body.max_tokens: no Tier 2 section without a [MANUAL] block left to move); body token estimate 7446 exceeds max 5000",
+    "workspace-clone-not-updated: skipped at the user's request; /home/armel/.skf/workspace/repos/github.com/topoteretes/cognee holds ba3631f2ed363a6ea50d649c34c56885af6b36fe, so test-skill stops with workspace-drift until it holds 29f88df74bc13b1bae891480db965d6ee9cbdb5e"
+  ]
+}
