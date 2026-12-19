@@ -4,15 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md"
-    },
-    {
-      "type": "skill",
       "path": "skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
-    },
-    {
-      "type": "skill",
-      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/LICENSE-upstream"
     },
     {
       "type": "skill",
@@ -25,36 +17,26 @@
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 1,
-    "files_modified": 5,
+    "exports_affected": 0,
+    "files_modified": 3,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-19T22:47:08Z",
-  "run_id": "BIMXCRAW",
+  "timestamp": "2026-12-19T22:55:42Z",
+  "run_id": "RZ52EVcy",
   "headless_decisions": [],
   "warnings": [
-    "test-report: not routed: GAP-005 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
-    "test-report: not routed: GAP-006 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
-    "test-report: not routed: GAP-007 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
-    "test-report: not routed: GAP-008 (brief-scope-stale): a person edits the brief's scope globs by hand so each matches the files it meant, since update-skill does not rewrite them, and adds a `scope.include` glob for each restored file whose exports the skill documents (a `scope.exclude` one for each it leaves out), because a restored export stays only while an include glob matches no file",
-    "test-report: not routed: GAP-009 (metadata-drift): update-skill recounts `stats.exports_public_api`, `stats.exports_documented` and `stats.effective_denominator` each time it writes metadata.json, so a metadata patch to them does not hold (under `--allow-workspace-drift` it keeps the recorded public API counts and `stats.effective_denominator` instead, and for a docs-only skill the recorded `stats.effective_denominator`); Create Skill rebuilds diverging barrel counts from the source and recounts a `stats.effective_denominator` the brief's `scope.tier_a_include` set disagrees with (denominator drift), a person fixes denominator deflation on a brief with no tier A list by adding `scope.tier_a_include` to it, and documented-surface counts that differ by the `Type::method` entries the named-export count leaves out need no fix",
-    "test-report: not routed: GAP-001 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-002 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-003 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-004 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
-    "test-report: not routed: GAP-010 (multi-denominator): no fix is needed, since the barrel and the documented surface measure different sets by design and the report records both counts",
-    "test-report: not routed: GAP-012 (discovery): a person improves the skill's description so realistic prompts route to it, or runs the discovery test Test Skill skipped",
-    "rule-departed: _bmad/skf/scripts/shared/references/compile-assembly-rules.md:92 asks Section 7b to carry the note 'Load scripts from `scripts/` and assets from `assets/` when directed by the instructions above.'; left out at the user's instruction and replaced by a note to install entries with the published commands instead of running the copies: nothing in SKILL.md directs a reader to load them, their relative imports are not in the skill, and the skill has no assets/",
-    "metadata: stats.components_registered kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.components_documented kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.props_interfaces_extracted kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.components_unique kept from an earlier run; check it still describes this run's counts",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:30 and gap-spot-check.md:30 limit a repair to the gaps the report lists; at the user's instruction the run's only input is the user's request (the component counts in metadata.json stats), which report 768db353 does not list, and none of the report's 12 gaps is repaired",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:120 builds the change manifest through skf-parse-gaps.py translate, never by hand; translate takes only a report's gaps and would have routed GAP-011, so it was not run and change-manifest.json was written by hand with one `metadata update` entry whose gap_id, category and severity are null. The report's not-routed gaps are therefore not listed in these warnings",
     "metadata: stats.demo_files_excluded kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.design_variants kept from an earlier run; check it still describes this run's counts",
+    "component-stats-definition: stats.components_registered, components_documented, components_unique and design_variants.react-shadcn were set to 173, the react-shadcn entries of packages/registry/registry.json, the meaning the 171 recorded at 0.1.0 has. skf-detect-registry.py:237-245 counts them otherwise: run on 05d18376 with the skill brief and its registry_path it gives components_registered 282 (every variant's entries), components_documented 18 (entries a Props contract links to), components_unique 282 and design_variants.react-shadcn 28 (entries it joined to a component by name)",
+    "props-interfaces-recount: stats.props_interfaces_extracted was set to 28, what skf-detect-registry.py:243 counts (the Props contracts in the brief's scope, one per name and file); the same count gives 27 at 0.1.0's commit a5ffb45b, so the 21 recorded there was counted another way. The provenance map holds 25 of the 28: second files declare NativeHoverCardProps, NativeLiquidButtonProps and NativeStartNowProps",
+    "rule-departed: .claude/skills/skf-update-skill/references/write.md:209 gives a gap-driven run the Trigger line of the test report it applied; this run applied no gap of the report, so the evidence report's Trigger names the user's request. write.md section 3 still took --test-report-run-id 20261216T152720Z-768db353, which keeps the value the provenance map already held",
     "provenance: 17 orphaned entries, in the provenance map and not in metadata.json exports[]: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection",
-    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:33 says to load one step file at a time and never preload future steps; several step files (load-baseline.md, gap-driven.md, merge-write.md, write-metadata.md, health-check.md and shared/health-check-findings.md among them) were read alongside or just before the end of the step that comes before them. Each step was still run in order",
-    "rule-departed: .claude/skills/skf-update-skill/references/merge.md:29 and gap-spot-check.md:31 say to write nothing outside the run folder; a before-copy of the skill and its forge data, a normalized provenance map and the npm tarball of uitripled@1.1.0 (read to check what the published command ships) were written to the session's scratch folder. Nothing in the project was touched by them",
+    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:33 says to load one step file at a time and never preload future steps; gap-driven.md, gap-spot-check.md, merge-write.md, write.md, write-metadata.md, verify-publish.md, health-check.md and the shared health check files were read alongside or just before the end of the step that comes before them. Each step was still run in order",
+    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:16 says no stage reads another skill's folder; skf-create-skill's component-extraction.md and assembly-component-library.md were read, to tell what each component stats field counts",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:30-31, gap-spot-check.md:30-31 and merge.md:29 say to read no source beyond what the gaps name and to write nothing outside the run folder; the registry and the component sources were read to make the counts, and a copy of registry.json, exports of the trees at a5ffb45b and 05d18376 and the counting helpers' output were written to the session's scratch folder. The shared source clone was only read and nothing in the project was touched by them",
+    "rule-departed: .claude/skills/skf-update-skill/references/report.md:267 gives exports_affected as the gap count in gap-driven mode; gap-records counted the user's request as one gap, but no gap was applied and no export changed, so the result records 0",
     "rule-departed: _bmad/skf/scripts/shared/health-check-findings.md:31, :39, :129-141 and :276-284 have each health-check finding drafted on disk, put to the submit question and queued or filed; at the user's instruction the findings are only returned in the final message, with no draft, no queue file and no gh call"
   ]
 }

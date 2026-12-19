@@ -9,7 +9,7 @@
   "source_ref": "HEAD",
   "confidence_tier": "Deep",
   "spec_version": "1.3",
-  "generation_date": "2026-12-19T22:44:26Z",
+  "generation_date": "2026-12-19T22:53:25Z",
   "last_update_type": "incremental-gap-driven",
   "description": "Installs React 19 and Next.js 16 UI components, blocks, and pages from the uitripled shadcn-compatible registry (the react-shadcn variant). Use when composing landing pages, dashboards, or UI from 173 animated Framer Motion components via \"npx shadcn@latest add @uitripled/COMPONENT_ID\". Covers the registry catalog, CLI install paths, ThemeProvider and UILibraryProvider setup, shadcn/ui primitives, and the @uitripled/utils helpers. Do NOT use this skill for the deferred react-baseui or react-carbon variants (they will ship as separate skills), and do NOT generate barrel imports from the react-shadcn package — its src/index.ts file is empty by design.",
   "language": "typescript",
@@ -348,13 +348,13 @@
     "scripts_count": 2,
     "assets_count": 0,
     "effective_denominator": 333,
-    "components_registered": 171,
-    "components_documented": 171,
-    "props_interfaces_extracted": 21,
-    "components_unique": 171,
+    "components_registered": 173,
+    "components_documented": 173,
+    "props_interfaces_extracted": 28,
+    "components_unique": 173,
     "demo_files_excluded": 0,
     "design_variants": {
-      "react-shadcn": 171
+      "react-shadcn": 173
     }
   },
   "generated_by": "create-skill",

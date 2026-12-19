@@ -379,3 +379,66 @@ All 6 findings trace to extraction bugs during the original `skf-create-skill` r
 ### Active Link
 - active_symlink_update: ok (0.1.1)
 - Workspace clone: not moved (gap-driven repair at the pinned commit)
+
+## Update Operation: 2026-12-19T22:53:25Z
+
+**Trigger:** user request (the run was started with --from-test-report, which found test report 20261216T152720Z-768db353; none of its gaps was applied)
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 05d18376 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes: none
+- Metadata patches: {"gap_id": null, "summary": "User request, not a report gap: restate the component counts of stats for the pinned commit 05d18376 (173 react-shadcn registry entries; 28 Props contracts)", "set": {"stats.components_registered": 173, "stats.components_documented": 173, "stats.components_unique": 173, "stats.design_variants.react-shadcn": 173, "stats.props_interfaces_extracted": 28}}
+- Metadata patch outcomes:
+  - {"gap_id": null, "field": "stats.components_registered", "outcome": "applied", "why": null}
+  - {"gap_id": null, "field": "stats.components_documented", "outcome": "applied", "why": null}
+  - {"gap_id": null, "field": "stats.components_unique", "outcome": "applied", "why": null}
+  - {"gap_id": null, "field": "stats.design_variants.react-shadcn", "outcome": "applied", "why": null}
+  - {"gap_id": null, "field": "stats.props_interfaces_extracted", "outcome": "applied", "why": null}
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100, 0 errors, 0 warnings; `--fix` changed nothing)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (fix applied nothing and relabeled no node kind; re-run: 0 missing, 0 stale, 0 citation and 0 node-kind findings, 328 citations and 66 node kinds checked against the tree at 05d18376. WARN: 17 orphaned entries, in the map and not in `exports[]`: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 15 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: Gap-driven repair of metadata.json stats only: the prior api names all remain exported, the version is unchanged, gotchas resolve returned the prior line with nothing dropped, and the quick-start and key-types anchors still resolve in SKILL.md.
+
+### Active Link
+- active_symlink_update: ok (0.1.1)
+- Workspace clone: not moved (gap-driven repair at the pinned commit)
