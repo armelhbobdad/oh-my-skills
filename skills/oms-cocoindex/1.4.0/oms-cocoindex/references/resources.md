@@ -104,7 +104,8 @@ class FilePath(Generic[ResolvedPathT]):
     # with_name, with_stem, with_suffix, with_segments, is_absolute, is_relative_to,
     # relative_to, match, as_posix, joinpath
 ```
-[AST:python/cocoindex/resources/file.py:L319] · `base_dir` [SRC:python/cocoindex/resources/file.py:L354] · `path` [SRC:python/cocoindex/resources/file.py:L367] · `resolve` [SRC:python/cocoindex/resources/file.py:L359]
+[AST:python/cocoindex/resources/file.py:L319]
+`base_dir` [SRC:python/cocoindex/resources/file.py:L354] · `path` [SRC:python/cocoindex/resources/file.py:L367] · `resolve` [SRC:python/cocoindex/resources/file.py:L359]
 
 `file.file_path.path` is a `PurePath` whichever backend the file came from. Call `resolve()` when you need the backend's path.
 

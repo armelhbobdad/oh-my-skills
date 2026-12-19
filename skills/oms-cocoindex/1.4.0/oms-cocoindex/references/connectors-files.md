@@ -46,6 +46,7 @@ class FilePath(file.FilePath[pathlib.Path]):
     def __init__(self, path: str | pathlib.PurePath = ".", *, base_dir: ContextKey[pathlib.Path] | None = None) -> None
     def resolve(self) -> pathlib.Path
 ```
+[AST:python/cocoindex/connectors/localfs/_common.py:L12]
 
 The base class is `cocoindex.resources.file.FilePath`. It adds `path`, `base_dir`, `name`, `stem`, `suffix`, `parts`, `parent`, the `/` operator, `with_name()`, `with_suffix()` and `as_posix()` [SRC:python/cocoindex/resources/file.py:L330].
 

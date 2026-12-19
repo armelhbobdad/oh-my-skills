@@ -374,3 +374,59 @@ The full v0.3.37 evidence report is preserved at `forge-data/oms-cocoindex/0.3.3
 - Regenerated: true
 - Triggers fired: version, gotchas
 - Notes: The version went from 1.0.0 to 1.4.0 and two of the three prior gotchas no longer hold, so two new ones took their slots; the api and key-types lines still hold.
+
+## Update Operation: 2026-12-19
+
+**Trigger:** test report 20261219T002622Z-d12740c2
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** e64f3d6b (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 3 (`timeout`, `fn`, `logic_tracked`), each verified at its provenance line
+
+### Merge Results
+- Exports updated: 2 (`timeout`, `fn`)
+- Exports added: 1 (`logic_tracked`, an entry of its own in `references/memoization.md`; the provenance map already held it)
+- Exports removed: 0
+- [MANUAL] sections preserved: 3
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- At the user's instruction: the class citations of the two `FilePath.resolve` blocks moved to the first line after each block, in `references/connectors-files.md` and `references/resources.md` (GAP-003 and GAP-004, which update-skill does not route; their remediations were not applied, since each form is its own class's declaration)
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: resolved_count 0, files_scanned 0, signature_files_scanned 3, exports_matched 0, tier Deep
+
+### Repairs Applied
+- Structural fixes: none (GAP-174 and GAP-175 are settled by the rewrite of `timeout` and `fn`)
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (SKF Skill Check quality score 95/100, 0 errors, 1 warning, nothing fixed: `links.local_markdown_resolves` reads the code span `ContextKey[T](key, *, detect_change=False)` at SKILL.md:150 as a Markdown link, which is GAP-176, left as it is)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no source line, citation prefix or node kind needed a fix. Missing: none. Unverified: `CodeAst` at `python/cocoindex/ops/code.py:329`. Left as WARN: 29 orphaned entries outside `exports[]`: `AnyCallable`, `App.drop`, `App.drop_blocking`, `App.update`, `App.update_blocking`, `AsyncCallable`, `ComponentMountHandle.ready`, `EnvironmentBuilder.provide`, `EnvironmentBuilder.provide_async_with`, `EnvironmentBuilder.provide_with`, `EnvironmentBuilder.set_exception_handler`, `LiveComponentOperator.delete`, `LiveComponentOperator.mark_ready`, `LiveComponentOperator.update`, `LiveComponentOperator.update_full`, `Settings.from_env`, `TargetActionSink.from_async_fn`, `TargetActionSink.from_fn`, `TargetHandler.reconcile`, `TargetStateProvider.attachment`, `TargetStateProvider.target_state`, `_FunctionDecorator.__call__`, `_FunctionDecorator.as_async`, `_load_app`, `cocoindex (package)`, `create_core_component_processor`, `fn_ret_deserializer`, `is_live_component_class`, `ops.text.RecursiveSplitter.split`. 677 of 1779 skill citations match a map entry)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 17 files)
+- Active link: active_symlink_update: ok (1.4.0)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: true
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The version, the api names, the gotchas line and the section anchors are unchanged, so the snippet still holds.

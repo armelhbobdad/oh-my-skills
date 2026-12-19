@@ -234,14 +234,21 @@ async with coco.runtime():
 ```
 
 ```python
-def __call__(self, fn=None, /, *, memo: bool = False, memo_key: MemoKeySpec = None,
-             version: int | None = None, logic_tracking: LogicTracking = "full", deps: Any = None) -> Any: ...
+@overload
+def __call__(self, *, memo: bool = False, memo_key: MemoKeySpec = None, version: int | None = None,
+             logic_tracking: LogicTracking = "full", deps: Any = None) -> _AutoFunctionBuilder: ...
+@overload
+def __call__(self, fn: AsyncCallable[P, R_co], /) -> AsyncFunction[P, R_co]: ...
+@overload
+def __call__(self, fn: Callable[P, R_co], /) -> SyncFunction[P, R_co]: ...
 
 def as_async(self, fn=None, /, *, memo: bool = False, memo_key: MemoKeySpec = None,
              batching: bool = False, max_batch_size: int | None = None, max_in_flight: int | None = None,
              rate_limiter: RateLimiterSpec = None, runner: Runner | None = None,
              version: int | None = None, logic_tracking: LogicTracking = "full", deps: Any = None) -> Any: ...
 ```
+
+`__call__` has three overloads. The keyword form returns a decorator, an instance of the private class `_AutoFunctionBuilder` [SRC:python/cocoindex/_internal/function.py:L2194]: it turns an async function into an `AsyncFunction` and a sync one into a `SyncFunction` [SRC:python/cocoindex/_internal/function.py:L2153]. The two direct forms, which the bare `@coco.fn` uses, take `fn` alone: an async function gives an `AsyncFunction` [SRC:python/cocoindex/_internal/function.py:L2205], a sync one a `SyncFunction` [SRC:python/cocoindex/_internal/function.py:L2209].
 
 `MemoKeySpec` is the internal alias `Mapping[str, Callable[[Any], Any] | None] | None` [SRC:python/cocoindex/_internal/function.py:L99]. `RateLimiterSpec` is the internal alias `RateLimiter | Callable[[Any], RateLimiter | None] | None` [SRC:python/cocoindex/_internal/function.py:L95].
 

@@ -140,7 +140,7 @@ vector = await embed_batch("one text")     # callers pass one item
 | `Environment(settings, *, name, context_provider, event_loop, exception_handler)` | The runtime. `get_context(key)`, `close()`. Rarely built by hand. | [AST:python/cocoindex/_internal/environment.py:L210] |
 | `EnvironmentBuilder` | Argument of the lifespan: `settings`, `provide`, `provide_with`, `provide_async_with`, `set_exception_handler`. | [AST:python/cocoindex/_internal/environment.py:L114] |
 | `lifespan` | Decorator that registers the lifespan. | [SRC:python/cocoindex/_internal/environment.py:L504] |
-| `fn` | `@coco.fn(memo, memo_key, version, logic_tracking, deps)` keeps sync or async. `@coco.fn.as_async(...)` adds `batching, max_batch_size, max_in_flight, rate_limiter, runner` and always gives an async function. | [SRC:python/cocoindex/_internal/function.py:L2445] |
+| `fn` | `@coco.fn` takes `memo`, `memo_key`, `version`, `logic_tracking` and `deps`, all by keyword, and keeps sync or async. `@coco.fn.as_async(...)` adds `batching, max_batch_size, max_in_flight, rate_limiter, runner` and always gives an async function. | [SRC:python/cocoindex/_internal/function.py:L2445] |
 | `mount`, `mount_each`, `use_mount`, `mount_target`, `map` | Start components, targets and concurrent calls. All async. | [AST:python/cocoindex/_internal/api.py:L359] [AST:python/cocoindex/_internal/api.py:L696] |
 | `component_subpath(*key_parts)` | Names a component; first argument of a mount, or a `with` block that prefixes mounts. | [AST:python/cocoindex/_internal/component_ctx.py:L348] |
 | `start`, `stop`, `start_blocking`, `stop_blocking`, `runtime()`, `default_env()` | Lifecycle of the default environment. | [AST:python/cocoindex/_internal/api.py:L734] [AST:python/cocoindex/_internal/api.py:L786] |
@@ -155,7 +155,7 @@ vector = await embed_batch("one text")     # callers pass one item
 | `exception_handler`, `ExceptionContext`, `ExceptionHandler` | Handlers for failures of background components. | [AST:python/cocoindex/_internal/component_ctx.py:L524] [AST:python/cocoindex/_internal/component_ctx.py:L62] |
 | `use_state(key, initial_value=None, *, type_hint=None)`, `StateHandle` | A value per component that lasts between runs. | [AST:python/cocoindex/_internal/api.py:L842] |
 | `stats_group(title, *, report_to_stdout=False)`, `StatsGroupHandle` | Separate progress for part of an update. | [AST:python/cocoindex/_internal/component_ctx.py:L481] |
-| `timeout(timedelta)`, `check_cancellation()`, `DeadlineExceededError` | Cooperative deadlines. | [AST:python/cocoindex/_internal/deadline.py:L36] |
+| `timeout(duration: timedelta)`, `check_cancellation()`, `DeadlineExceededError` | Cooperative deadlines. | [AST:python/cocoindex/_internal/deadline.py:L36] |
 | `LogicDep`, `use_logic_dep`, `logic_propagated_to_callers` | Logic dependencies per call, and through callbacks. | [AST:python/cocoindex/_internal/logic_dep.py:L29] [AST:python/cocoindex/_internal/logic_propagated_to_callers.py:L144] |
 | `DataDep`, `use_data_dep` | Record data a memoized function reads itself. Experimental. | [AST:python/cocoindex/_internal/data_dep.py:L66] |
 | `register_memo_type`, `register_memo_key_function`, `memo_fingerprint`, `prev_type_id`, `NotMemoKeyable` | How values enter memo keys. | [AST:python/cocoindex/_internal/memo_fingerprint.py:L356] |

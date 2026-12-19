@@ -89,6 +89,18 @@ async def summarize(doc: Doc) -> str:
 - Adopting either one later does not invalidate entries stored before. Ship the change with a `version` bump on the memoized callers [SRC:python/cocoindex/_internal/logic_dep.py:L124].
 - `coco.logic_tracked` is the deprecated former name of `logic_propagated_to_callers`: same signature, same behavior, plus a `DeprecationWarning` [AST:python/cocoindex/_internal/logic_propagated_to_callers.py:L211].
 
+### logic_tracked (deprecated)
+
+```python
+@overload
+def logic_tracked(fn: Callable[P, Awaitable[R]]) -> Callable[P, Coroutine[Any, Any, R]]: ...
+@overload
+def logic_tracked(fn: Callable[P, R]) -> Callable[P, R]: ...
+```
+[AST:python/cocoindex/_internal/logic_propagated_to_callers.py:L211]
+
+The deprecated former name of `logic_propagated_to_callers`. It behaves the same and also emits a `DeprecationWarning` [SRC:python/cocoindex/_internal/logic_propagated_to_callers.py:L217]. It will be removed: call `coco.logic_propagated_to_callers` instead [SRC:python/cocoindex/_internal/logic_propagated_to_callers.py:L220].
+
 ## Data dependencies (experimental)
 
 The docstrings mark this API as experimental: it may change in a later release [SRC:python/cocoindex/_internal/data_dep.py:L69].
