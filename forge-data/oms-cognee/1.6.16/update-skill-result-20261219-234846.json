@@ -1,0 +1,45 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cognee/1.6.16/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cognee/1.6.16/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 0,
+    "files_modified": 4,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-19T23:48:46Z",
+  "run_id": "am4F3V1e",
+  "headless_decisions": [],
+  "warnings": [
+    "rule-departure: gap-driven.md:30, :56, :122 and :147 (repair only the report's gaps, the manifest built by skf-parse-gaps.py translate and never by hand, and an empty manifest goes to report.md as no-changes): at the user's request the change manifest holds the user's two corrections (metadata.json dependencies, SKILL.md:233) in place of report 0221a2de's gaps, and was written by this run; translate ran first and routed 0 of that report's 48 gaps, so none was repaired, GAP-038 (run_migrations) and GAP-048 (body.max_tokens) included",
+    "rule-departure: gap-driven.md:139 (record each warning translate returns): its 48 lines \"test-report: not routed\" (46 observation, 1 stale-documentation, 1 external-validator) are not repeated here, since the report's gaps are not this run's input",
+    "rule-departure: gap-driven.md:113 and :117 (rules R2 and R4, a structural fix or a metadata patch comes from a gap of a test report): the two entries are the user's corrections, with no gap_id, category or severity, since no gap was invented for them",
+    "rule-departure: gap-driven.md:30 and gap-spot-check.md:30 (read only the source lines the gaps name): pyproject.toml and cognee/modules/search/methods/get_retriever_output.py were read at the pinned commit, though no gap names them, to check the two corrections",
+    "rule-departure: SKILL.md:33 (load one step file at a time): gap-driven.md was read before load-baseline.md section 4 finished, and gap-spot-check.md, merge.md, merge-write.md and the first part of write.md were read before gap-driven.md section 3 was done",
+    "rule-departure: write.md:131 (--test-report-run-id goes with a gap-driven run, the report it applied): not passed, since this run applied no gap of report 0221a2de, so provenance-map.json records no applied report (test_report_run_id null, as before)",
+    "rule-departure: write.md:209 (a gap-driven run writes the test-report Trigger with the report it applied): the evidence report's Trigger names the maintainer's request, and report 0221a2de as one no gap of which was applied",
+    "spec-compliance: body.max_tokens: no Tier 2 section without a [MANUAL] block left to move (body token estimate 7450 exceeds max 5000; it was 7446 before this run; GAP-048 stays by the user's instruction)",
+    "rule-departure: SKILL.md:33 (load one step file at a time), later steps: write-metadata.md was read during the spot-check step, write.md section 5 during the merge, verify-publish.md before write.md was done, and report.md, health-check.md and shared/health-check.md before the report step ran",
+    "rule-departure: report.md:267 (exports_affected is the gap count in gap-driven mode): set to 0, since no export changed and translate counted 0 gaps; gap-records counted the two hand-written manifest entries as 2",
+    "rule-departure: shared/health-check.md:61 (with a finding, load health-check-findings.md and draft, queue or submit it): by the user's instruction nothing is filed on GitHub and no draft or queue file is written; the findings are only in the run's final message"
+  ]
+}

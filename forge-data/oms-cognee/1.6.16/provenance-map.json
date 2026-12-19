@@ -6,7 +6,7 @@
   "source_commit": "29f88df74bc13b1bae891480db965d6ee9cbdb5e",
   "source_ref": "v1.6.16",
   "generated_at": "2026-04-12T19:15:00Z",
-  "last_update": "2026-12-18T09:26:33Z",
+  "last_update": "2026-12-19T23:46:22Z",
   "entries": [
     {
       "export_name": "add",
@@ -1910,10 +1910,10 @@
       "extraction_method": "promoted-authoritative"
     }
   ],
-  "update_type": "incremental",
+  "update_type": "gap-driven",
   "test_report_run_id": null,
-  "files_changed": 5,
-  "exports_affected": 16,
+  "files_changed": 0,
+  "exports_affected": 0,
   "confidence_tier": "Deep",
   "manual_sections_preserved": 2
 }
