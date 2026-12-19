@@ -1,0 +1,105 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/context-snippet.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/component-api.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-files.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-graph.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-sql.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-streams.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-vector.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/internals.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/live-components.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/memoization.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/ops.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/resources.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/settings-cli.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/target-state.md"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 235,
+    "files_modified": 19,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-18T23:53:10Z",
+  "run_id": "vTbaIpdj",
+  "headless_decisions": [],
+  "warnings": [
+    "provenance: citation [AST:python/cocoindex/_internal/environment.py:L114] at SKILL.md:141 not moved (shared-line): EnvironmentBuilder, EnvironmentBuilder.set_exception_handler",
+    "provenance: citation [AST:python/cocoindex/_internal/environment.py:L114] at references/component-api.md:161 not moved (shared-line): EnvironmentBuilder, EnvironmentBuilder.set_exception_handler",
+    "provenance: citation [AST:python/cocoindex/_internal/typing.py:L47] at references/internals.md:135 not moved (shared-line): NonExistenceType, is_not_set",
+    "provenance: 157 new entries took source_library cocoindex, the map's first, as the map names several libraries (cocoindex, cocoindex.connectors, cocoindex.ops.text, cocoindex.ops.sentence_transformers, cocoindex.ops.litellm, cocoindex.ops, cocoindex.resources.chunk, cocoindex.resources.file, cocoindex.resources.id, cocoindex.resources.schema, cocoindex.resources.embedder) and each entry's file or folder does not settle which: AzureBlobFile in python/cocoindex/connectors/azure_blob/_source.py, AzureBlobFilePath in python/cocoindex/connectors/azure_blob/_source.py, AzureBlobWalker in python/cocoindex/connectors/azure_blob/_source.py, get_blob in python/cocoindex/connectors/azure_blob/_source.py, list_blobs in python/cocoindex/connectors/azure_blob/_source.py, read in python/cocoindex/connectors/azure_blob/_source.py, BigQueryType in python/cocoindex/connectors/bigquery/_target.py, ColumnDef in python/cocoindex/connectors/bigquery/_target.py, ConnectionConfig in python/cocoindex/connectors/bigquery/_target.py, QueryParam in python/cocoindex/connectors/bigquery/_target.py, and 147 more; check each entry's source_library",
+    "metadata: stats.exports_documented_in_array kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.documented_surface_components kept from an earlier run; check it still describes this run's counts",
+    "gotchas_left_off: Gotchas left off the line (the 3 slots went to the prior async pitfall, then to new gotchas in source order): A live component runs `process_live` in one-shot updates too: call `mark_ready()` after the first full pass, or the update never finishes (SKILL.md ## Gotchas); Inside `process_live` use the operator: `coco.mount`, `mount_each` and `use_mount` raise `RuntimeError` there (SKILL.md ## Gotchas); `deps=` is read once, when the function is decorated: pass per-call values as arguments (SKILL.md ## Gotchas); A repeated `ContextKey` name or `mount_each` key raises `AlreadyDeclaredError`, a `ValueError` (SKILL.md ## Gotchas); `logic_tracking` decides what a code change invalidates, and editing a plain helper without `@coco.fn` re-runs nothing (SKILL.md ## Gotchas); `use_mount` returns what the child returns: `ResolvesTo[T]` only tells the type checker that a pending target comes back resolved (SKILL.md ## Gotchas); The GPU runner works in this process by default: `COCOINDEX_RUN_GPU_IN_SUBPROCESS=1` moves GPU work to worker processes (SKILL.md ## Gotchas); `TableSchema`, `ColumnDef` and `mount_table_target` exist in many connectors and are not interchangeable: write `postgres.TableSchema` (SKILL.md ## Gotchas); `@coco.fn.as_async` batches take one item per call: the body gets a list, the caller does not pass one (SKILL.md ## Gotchas); `cocoindex.connectorkits` and `cocoindex.inspect` are left out of this skill on purpose, apart from `connectorkits.target.ManagedBy` (SKILL.md ## Gotchas). To give one a slot, remove from the |gotchas: line of context-snippet.md a prior pitfall SKILL.md states only in other prose, then re-run export.",
+    "gotchas_dropped_stale: Stale gotchas dropped: v0.3.37's `QueryInfo.similarity_metric` field is removed (no-slot); cocoindex v1.0.0 does NOT preserve API stability across minor versions despite the 1.0 tag (0.3 → 1.0 was a wholesale rewrite): pin it in `requirements.txt` / `pyproject.toml` (no-slot). SKILL.md no longer states the first, and now states the second for version 1.4.0.",
+    "provenance: CodeAst line 329 of python/cocoindex/ops/code.py does not define it and no definition line was found (unverified): the file serves the deprecated alias of CodeSource from a module-level __getattr__",
+    "provenance: 29 orphaned entries (member, helper and package entries outside metadata exports[]): AnyCallable, App.drop, App.drop_blocking, App.update, App.update_blocking, AsyncCallable, ComponentMountHandle.ready, EnvironmentBuilder.provide, EnvironmentBuilder.provide_async_with, EnvironmentBuilder.provide_with, EnvironmentBuilder.set_exception_handler, LiveComponentOperator.delete, LiveComponentOperator.mark_ready, LiveComponentOperator.update, LiveComponentOperator.update_full, Settings.from_env, TargetActionSink.from_async_fn, TargetActionSink.from_fn, TargetHandler.reconcile, TargetStateProvider.attachment, TargetStateProvider.target_state, _FunctionDecorator.__call__, _FunctionDecorator.as_async, _load_app, cocoindex (package), create_core_component_processor, fn_ret_deserializer, is_live_component_class, ops.text.RecursiveSplitter.split",
+    "workspace-clone-not-updated: user-declined (the run's arguments say to leave the shared clones at the commit they are on); /home/armel/.skf/workspace/repos/github.com/cocoindex-io/cocoindex holds 5fe4f37a526e51516655832ec9814e7ca24ade9a, so test-skill stops with workspace-drift until it holds e64f3d6b362e0acc7facefb256f2ef19af9e3372"
+  ]
+}

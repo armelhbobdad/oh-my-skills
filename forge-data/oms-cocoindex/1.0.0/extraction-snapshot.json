@@ -1,0 +1,3320 @@
+{
+  "extraction_date": "20261218-225346",
+  "confidence_tier": "Deep",
+  "source_root": "/home/armel/.skf/workspace/repos/github.com/cocoindex-io/cocoindex",
+  "bounded_scan": true,
+  "bounded_scan_source": "provenance-map",
+  "runner_status": "ok",
+  "runner_errors": [],
+  "files_scanned": 42,
+  "complete": true,
+  "files": [
+    {
+      "file": "CLAUDE.md",
+      "status": "hash-tracked",
+      "issue": "no-recipes",
+      "fallback": false,
+      "exports": 0
+    },
+    {
+      "file": "python/cocoindex/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 0
+    },
+    {
+      "file": "python/cocoindex/_internal/api.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 15
+    },
+    {
+      "file": "python/cocoindex/_internal/app.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 9
+    },
+    {
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 14
+    },
+    {
+      "file": "python/cocoindex/_internal/context_keys.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 3
+    },
+    {
+      "file": "python/cocoindex/_internal/environment.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 20
+    },
+    {
+      "file": "python/cocoindex/_internal/function.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 16
+    },
+    {
+      "file": "python/cocoindex/_internal/live_component.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 15
+    },
+    {
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 10
+    },
+    {
+      "file": "python/cocoindex/_internal/pending_marker.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 4
+    },
+    {
+      "file": "python/cocoindex/_internal/runner.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 10
+    },
+    {
+      "file": "python/cocoindex/_internal/serde.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 13
+    },
+    {
+      "file": "python/cocoindex/_internal/setting.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 4
+    },
+    {
+      "file": "python/cocoindex/_internal/stable_path.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 4
+    },
+    {
+      "file": "python/cocoindex/_internal/target_state.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 23
+    },
+    {
+      "file": "python/cocoindex/_internal/typing.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 8
+    },
+    {
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 8
+    },
+    {
+      "file": "python/cocoindex/cli.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 15
+    },
+    {
+      "file": "python/cocoindex/connectors/amazon_s3/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/doris/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/google_drive/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/kafka/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/kafka/_source.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 4
+    },
+    {
+      "file": "python/cocoindex/connectors/lancedb/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/localfs/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/postgres/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/qdrant/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 9
+    },
+    {
+      "file": "python/cocoindex/connectors/sqlite/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/connectors/surrealdb/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 8
+    },
+    {
+      "file": "python/cocoindex/ops/litellm.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 2
+    },
+    {
+      "file": "python/cocoindex/ops/sentence_transformers.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/ops/text.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 5
+    },
+    {
+      "file": "python/cocoindex/query_handler.py",
+      "status": "missing",
+      "issue": null,
+      "fallback": false,
+      "exports": 0
+    },
+    {
+      "file": "python/cocoindex/resources/chunk.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 2
+    },
+    {
+      "file": "python/cocoindex/resources/embedder.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 1
+    },
+    {
+      "file": "python/cocoindex/resources/file.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 6
+    },
+    {
+      "file": "python/cocoindex/resources/id.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 4
+    },
+    {
+      "file": "python/cocoindex/resources/schema.py",
+      "status": "extracted",
+      "issue": null,
+      "fallback": false,
+      "exports": 6
+    },
+    {
+      "file": "python/cocoindex/setting.py",
+      "status": "missing",
+      "issue": null,
+      "fallback": false,
+      "exports": 0
+    }
+  ],
+  "files_by_status": {
+    "extracted": 39,
+    "read-by-eye": 0,
+    "hash-tracked": 1,
+    "missing": 2,
+    "parse-failed": 0,
+    "unread": 0
+  },
+  "ast_fallback_files": [],
+  "extraction_gaps": [
+    {
+      "name": "AlreadyDeclaredError",
+      "file": null,
+      "line": null,
+      "entry": "python/cocoindex/__init__.py"
+    },
+    {
+      "name": "GPUPool",
+      "file": null,
+      "line": null,
+      "entry": "python/cocoindex/__init__.py"
+    },
+    {
+      "name": "LanceAsyncConnection",
+      "file": null,
+      "line": null,
+      "entry": "python/cocoindex/connectors/lancedb/__init__.py"
+    }
+  ],
+  "unchecked": [],
+  "truncated": false,
+  "cap_hits": [],
+  "outside_scope": [
+    {
+      "path": "python/cocoindex/_internal/batching.py",
+      "names": [
+        "RetryWithSmallerBatch"
+      ],
+      "entries": [
+        "python/cocoindex/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/_internal/data_dep.py",
+      "names": [
+        "DataDep",
+        "use_data_dep"
+      ],
+      "entries": [
+        "python/cocoindex/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/_internal/deadline.py",
+      "names": [
+        "DeadlineExceededError",
+        "check_cancellation",
+        "timeout"
+      ],
+      "entries": [
+        "python/cocoindex/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/_internal/logic_dep.py",
+      "names": [
+        "LogicDep",
+        "use_logic_dep"
+      ],
+      "entries": [
+        "python/cocoindex/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/_internal/logic_propagated_to_callers.py",
+      "names": [
+        "logic_propagated_to_callers",
+        "logic_tracked"
+      ],
+      "entries": [
+        "python/cocoindex/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/amazon_s3/_source.py",
+      "names": [
+        "S3File",
+        "S3FilePath",
+        "S3Walker",
+        "get_object",
+        "list_objects",
+        "read"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/amazon_s3/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/doris/_target.py",
+      "names": [
+        "ColumnDef",
+        "DorisConnectionConfig",
+        "DorisTableTarget",
+        "DorisType",
+        "InvertedIndexDef",
+        "ManagedConnection",
+        "RetryConfig",
+        "TableSchema",
+        "ValueEncoder",
+        "VectorIndexDef",
+        "build_vector_search_query",
+        "connect",
+        "connect_async",
+        "declare_table_target",
+        "mount_table_target",
+        "table_target"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/doris/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/google_drive/_oauth.py",
+      "names": [
+        "SignInError",
+        "SignInRequiredError",
+        "UserAccount"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/google_drive/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/google_drive/_source.py",
+      "names": [
+        "DriveFile",
+        "DriveFileInfo",
+        "GoogleDriveSource",
+        "GoogleDriveSourceSpec",
+        "list_files"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/google_drive/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/kafka/_target.py",
+      "names": [
+        "DeletionValueFn",
+        "KafkaTopicTarget",
+        "declare_kafka_topic_target",
+        "kafka_topic_target",
+        "mount_kafka_topic_target"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/kafka/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/lancedb/_target.py",
+      "names": [
+        "LanceType",
+        "TableTarget"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/lancedb/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/localfs/_common.py",
+      "names": [
+        "FilePath"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/localfs/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/localfs/_source.py",
+      "names": [
+        "DirWalker",
+        "File",
+        "walk_dir"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/localfs/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/localfs/_target.py",
+      "names": [
+        "DirTarget",
+        "declare_dir_target",
+        "declare_file",
+        "dir_target",
+        "mount_dir_target"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/localfs/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/postgres/_source.py",
+      "names": [
+        "PgSourceSpec",
+        "PgTableSource",
+        "RowFetcher"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/postgres/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/postgres/_target.py",
+      "names": [
+        "PgType",
+        "create_pool"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/postgres/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/sqlite/_target.py",
+      "names": [
+        "SqliteType",
+        "Vec0TableDef",
+        "managed_connection"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/sqlite/__init__.py"
+      ]
+    },
+    {
+      "path": "python/cocoindex/connectors/surrealdb/_target.py",
+      "names": [
+        "ConnectionFactory",
+        "RelationTarget",
+        "SurrealType",
+        "declare_relation_target",
+        "mount_relation_target",
+        "relation_target"
+      ],
+      "entries": [
+        "python/cocoindex/connectors/surrealdb/__init__.py"
+      ]
+    }
+  ],
+  "counts": {
+    "exports": 249,
+    "by_type": {
+      "TypeVar": 1,
+      "class": 97,
+      "classmethod": 1,
+      "constant": 3,
+      "decorator_namespace": 1,
+      "function": 97,
+      "method": 19,
+      "package": 11,
+      "staticmethod": 2,
+      "type_alias": 17
+    },
+    "t1": 193,
+    "t1_low": 56
+  },
+  "exports": [
+    {
+      "name": "ComponentMountHandle",
+      "type": "class",
+      "signature": "class ComponentMountHandle:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 158,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ComponentMountHandle.ready",
+      "type": "method",
+      "signature": "async def ready(self) -> None:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 172,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "use_mount",
+      "type": "function",
+      "signature": "async def use_mount(subpath: ComponentSubpath, processor_fn: AsyncCallable[P, ResolvesTo[ReturnT]], *args: P.args, **kwargs: P.kwargs) -> ReturnT: ...",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 190,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "mount",
+      "type": "function",
+      "signature": "async def mount(subpath: ComponentSubpath, processor_fn: AnyCallable[P, Any], *args: P.args, **kwargs: P.kwargs) -> ComponentMountHandle: ...",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 359,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "mount_each",
+      "type": "function",
+      "signature": "async def mount_each(subpath: ComponentSubpath, fn: AnyCallable[Concatenate[T, P], Any], items: _ItemsType[T], *args: P.args, **kwargs: P.kwargs) -> ComponentMountHandle: ...",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 454,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "map",
+      "type": "function",
+      "signature": "async def map(fn: Callable[Concatenate[T, P], Coroutine[Any, Any, ReturnT]], items: Iterable[T] | AsyncIterable[T], *args: P.args, **kwargs: P.kwargs) -> list[ReturnT]:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 611,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "mount_target",
+      "type": "function",
+      "signature": "async def mount_target(target_state: TargetState[TargetHandler[_ValueT, Any, _ChildHandlerT]]) -> TargetStateProvider[_ValueT, _ChildHandlerT]:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 696,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "start",
+      "type": "function",
+      "signature": "async def start() -> None:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 734,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "stop",
+      "type": "function",
+      "signature": "async def stop() -> None:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 739,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "start_blocking",
+      "type": "function",
+      "signature": "def start_blocking() -> None:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 744,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "stop_blocking",
+      "type": "function",
+      "signature": "def stop_blocking() -> None:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 749,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "default_env",
+      "type": "function",
+      "signature": "async def default_env() -> environment.Environment:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 754,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "runtime",
+      "type": "function",
+      "signature": "def runtime() -> _DualModeRuntime:",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 786,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StateHandle",
+      "type": "class",
+      "signature": "class StateHandle(Generic[_StateT]):",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 806,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "use_state",
+      "type": "function",
+      "signature": "def use_state(key: StableKey, initial_value: Any = None) -> StateHandle[Any]: ...",
+      "file": "python/cocoindex/_internal/api.py",
+      "line": 842,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "UpdateHandle",
+      "type": "class",
+      "signature": "class UpdateHandle(Generic[R]):",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 55,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "DropHandle",
+      "type": "class",
+      "signature": "class DropHandle(_StatsView[core.DropHandle]):",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 159,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "show_progress",
+      "type": "function",
+      "signature": "async def show_progress(handle: UpdateHandle[R], *, refresh_interval: timedelta | None = None) -> R:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 173,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AppConfig",
+      "type": "class",
+      "signature": "class AppConfig:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 212,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "App",
+      "type": "class",
+      "signature": "class App(Generic[P, R]):",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 218,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "App.update",
+      "type": "method",
+      "signature": "def update(self, *, full_reprocess: bool = False, live: bool = False, preview: bool = False, component_selector: Iterable[StablePath] | None = None) -> UpdateHandle[R]:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 312,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "App.update_blocking",
+      "type": "method",
+      "signature": "def update_blocking(self, *, report_to_stdout: bool | timedelta = False, full_reprocess: bool = False, live: bool = False, preview: bool = False, component_selector: Iterable[StablePath] | None = None) -> R | list[Any]:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 371,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "App.drop",
+      "type": "method",
+      "signature": "async def drop(self) -> None:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 432,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "App.drop_blocking",
+      "type": "method",
+      "signature": "def drop_blocking(self, *, report_to_stdout: bool | timedelta = False) -> None:",
+      "file": "python/cocoindex/_internal/app.py",
+      "line": 446,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ExceptionHandler",
+      "type": "type_alias",
+      "signature": "ExceptionHandler: TypeAlias = Callable[[BaseException, \"ExceptionContext\"], None | Awaitable[None]]",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 42,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ExceptionHandlerChain",
+      "type": "class",
+      "signature": "class ExceptionHandlerChain(NamedTuple):",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 48,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "MountKind",
+      "type": "type_alias",
+      "signature": "MountKind: TypeAlias = Literal[\"mount\", \"mount_each\", \"delete_background\", \"process_live\"]",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 56,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ExceptionContext",
+      "type": "class",
+      "signature": "class ExceptionContext:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 62,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ComponentContext",
+      "type": "class",
+      "signature": "class ComponentContext:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 74,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ComponentSubpath",
+      "type": "class",
+      "signature": "class ComponentSubpath:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 292,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "component_subpath",
+      "type": "function",
+      "signature": "def component_subpath(*key_parts: StableKey) -> ComponentSubpath:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 348,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_context_from_ctx",
+      "type": "function",
+      "signature": "def get_context_from_ctx() -> ComponentContext:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 402,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "build_child_path",
+      "type": "function",
+      "signature": "def build_child_path(parent_ctx: ComponentContext, subpath: ComponentSubpath) -> core.StablePath:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 413,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "use_context",
+      "type": "function",
+      "signature": "def use_context(key: ContextKey[T]) -> T:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 423,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_component_context",
+      "type": "function",
+      "signature": "def get_component_context() -> ComponentContext:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 455,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "stats_group",
+      "type": "function",
+      "signature": "def stats_group(title: str, *, report_to_stdout: bool | timedelta = False) -> Generator[StatsGroupHandle, None, None]:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 481,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "exception_handler",
+      "type": "function",
+      "signature": "async def exception_handler(handler: ExceptionHandler) -> AsyncIterator[None]:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 524,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "next_id",
+      "type": "function",
+      "signature": "async def next_id(key: StableKey = None) -> int:",
+      "file": "python/cocoindex/_internal/component_ctx.py",
+      "line": 537,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "resolve_awaitables_sync",
+      "type": "function",
+      "signature": "def resolve_awaitables_sync(items: list[Any], running_loop_error_msg: str) -> list[Any]:",
+      "file": "python/cocoindex/_internal/context_keys.py",
+      "line": 28,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ContextKey",
+      "type": "class",
+      "signature": "class ContextKey(Generic[T_co]):",
+      "file": "python/cocoindex/_internal/context_keys.py",
+      "line": 99,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ContextProvider",
+      "type": "class",
+      "signature": "class ContextProvider:",
+      "file": "python/cocoindex/_internal/context_keys.py",
+      "line": 124,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentBuilder",
+      "type": "class",
+      "signature": "class EnvironmentBuilder:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 114,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentBuilder.provide",
+      "type": "method",
+      "signature": "def provide(self, key: ContextKey[Any], value: Any) -> Any:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 130,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentBuilder.provide_with",
+      "type": "method",
+      "signature": "def provide_with(self, key: ContextKey[Any], cm: ContextManager[Any]) -> Any:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 133,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentBuilder.provide_async_with",
+      "type": "method",
+      "signature": "async def provide_async_with(self, key: ContextKey[Any], cm: AsyncContextManager[Any]) -> Any:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 136,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentBuilder.set_exception_handler",
+      "type": "method",
+      "signature": "def set_exception_handler(self, handler: ExceptionHandler) -> None:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 141,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LifespanFn",
+      "type": "type_alias",
+      "signature": "LifespanFn = (Callable[[EnvironmentBuilder], Iterator[None]] | Callable[[EnvironmentBuilder], AsyncIterator[None]])",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 145,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EnvironmentInfo",
+      "type": "class",
+      "signature": "class EnvironmentInfo:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 159,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_registered_environment_infos",
+      "type": "function",
+      "signature": "def get_registered_environment_infos() -> list[EnvironmentInfo]:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 203,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Environment",
+      "type": "class",
+      "signature": "class Environment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 210,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LazyEnvironment",
+      "type": "class",
+      "signature": "class LazyEnvironment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 325,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "lifespan",
+      "type": "function",
+      "signature": "def lifespan(fn: LifespanFn) -> LifespanFn: ...",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 501,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "start",
+      "type": "function",
+      "signature": "async def start() -> Environment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 520,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "stop",
+      "type": "function",
+      "signature": "async def stop() -> None:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 527,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "default_env_loop",
+      "type": "function",
+      "signature": "def default_env_loop() -> asyncio.AbstractEventLoop:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 538,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "start_sync",
+      "type": "function",
+      "signature": "def start_sync() -> Environment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 643,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "stop_sync",
+      "type": "function",
+      "signature": "def stop_sync() -> None:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 649,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "default_env_lazy",
+      "type": "function",
+      "signature": "def default_env_lazy() -> LazyEnvironment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 658,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "default_env_sync",
+      "type": "function",
+      "signature": "def default_env_sync() -> Environment:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 663,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "reset_default_env_for_tests",
+      "type": "function",
+      "signature": "def reset_default_env_for_tests() -> None:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 667,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_event_loop_or_default",
+      "type": "function",
+      "signature": "def get_event_loop_or_default() -> asyncio.AbstractEventLoop:",
+      "file": "python/cocoindex/_internal/environment.py",
+      "line": 676,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AsyncCallable",
+      "type": "type_alias",
+      "signature": "AsyncCallable: TypeAlias = Callable[P, Coroutine[Any, Any, R_co]]",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 88,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AnyCallable",
+      "type": "type_alias",
+      "signature": "AnyCallable: TypeAlias = AsyncCallable[P, R_co] | Callable[P, R_co]",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 89,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LogicTracking",
+      "type": "type_alias",
+      "signature": "LogicTracking: TypeAlias = Literal[\"full\", \"self\"] | None",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 91,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "RateLimiterSpec",
+      "type": "type_alias",
+      "signature": "RateLimiterSpec: TypeAlias = (core.RateLimiter | Callable[[Any], core.RateLimiter | None] | None)",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 95,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "MemoKeyTransform",
+      "type": "type_alias",
+      "signature": "MemoKeyTransform: TypeAlias = Callable[[Any], Any]",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 98,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "MemoKeySpec",
+      "type": "type_alias",
+      "signature": "MemoKeySpec: TypeAlias = Mapping[str, MemoKeyTransform | None] | None",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 99,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "PreparedMemoKeySpec",
+      "type": "class",
+      "signature": "class PreparedMemoKeySpec(NamedTuple):",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 113,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Function",
+      "type": "class",
+      "signature": "class Function(Protocol[P, R_co]):",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 166,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StateMethodsResult",
+      "type": "class",
+      "signature": "class StateMethodsResult(NamedTuple):",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 176,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "SyncFunction",
+      "type": "class",
+      "signature": "class SyncFunction(Function[P, R_co]):",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 886,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AsyncFunction",
+      "type": "class",
+      "signature": "class AsyncFunction(Function[P, R_co]):",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 1391,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "_FunctionDecorator.__call__",
+      "type": "method",
+      "signature": "def __call__(self, fn: Callable[P, R_co] | None = None, /, *, memo: bool = False, memo_key: MemoKeySpec = None, batching: bool = False, max_batch_size: int | None = None, max_in_flight: int | None = None, rate_limiter: RateLimiterSpec = None, runner: Runner | None = None, version: int | None = None, logic_tracking: LogicTracking = \"full\", deps: Any = None) -> Any:",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 2210,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "_FunctionDecorator.as_async",
+      "type": "method",
+      "signature": "def as_async(self, fn: Any = None, /, *, memo: bool = False, memo_key: MemoKeySpec = None, batching: bool = False, max_batch_size: int | None = None, max_in_flight: int | None = None, rate_limiter: RateLimiterSpec = None, runner: Runner | None = None, version: int | None = None, logic_tracking: LogicTracking = \"full\", deps: Any = None) -> Any:",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 2361,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "fn",
+      "type": "decorator_namespace",
+      "signature": "fn = _FunctionDecorator()",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 2445,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "create_core_component_processor",
+      "type": "function",
+      "signature": "def create_core_component_processor(fn: AnyCallable[P, R_co], env: Environment, path: core.StablePath, args: tuple[Any, ...], kwargs: dict[str, Any], /, deadline_context: DeadlineContext | None = None) -> core.ComponentProcessor[R_co]:",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 2448,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "fn_ret_deserializer",
+      "type": "function",
+      "signature": "def fn_ret_deserializer(fn: typing.Any) -> DeserializeFn:",
+      "file": "python/cocoindex/_internal/function.py",
+      "line": 2498,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "check_not_in_process_live",
+      "type": "function",
+      "signature": "def check_not_in_process_live(api_name: str) -> None:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 84,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ReadyAwaitable",
+      "type": "class",
+      "signature": "class ReadyAwaitable(Protocol):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 138,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveStream",
+      "type": "class",
+      "signature": "class LiveStream(Protocol[_M_co]):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 164,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveStreamSubscriber",
+      "type": "class",
+      "signature": "class LiveStreamSubscriber(Protocol[_M_contra]):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 180,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponent",
+      "type": "class",
+      "signature": "class LiveComponent(Protocol):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 203,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "is_live_component_class",
+      "type": "function",
+      "signature": "def is_live_component_class(cls: Any) -> bool:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 210,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponentOperator",
+      "type": "class",
+      "signature": "class LiveComponentOperator:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 221,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponentOperator.update_full",
+      "type": "method",
+      "signature": "async def update_full(self) -> None:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 292,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponentOperator.update",
+      "type": "method",
+      "signature": "async def update(self, subpath: ComponentSubpath, processor_fn: AnyCallable[_P, Any], *args: _P.args, **kwargs: _P.kwargs) -> Any:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 333,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponentOperator.delete",
+      "type": "method",
+      "signature": "async def delete(self, subpath: ComponentSubpath) -> Any:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 388,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveComponentOperator.mark_ready",
+      "type": "method",
+      "signature": "async def mark_ready(self) -> None:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 416,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveMapFeed",
+      "type": "class",
+      "signature": "class LiveMapFeed(Protocol[_K, _V]):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 486,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveMapView",
+      "type": "class",
+      "signature": "class LiveMapView(LiveMapFeed[_K, _V], Protocol[_K, _V]):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 502,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LiveMapSubscriber",
+      "type": "class",
+      "signature": "class LiveMapSubscriber(Generic[_K, _V]):",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 513,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "auto_refresh",
+      "type": "function",
+      "signature": "def auto_refresh(process_fn: AnyCallable[_P, None], *, interval: datetime.timedelta) -> type[LiveComponent]:",
+      "file": "python/cocoindex/_internal/live_component.py",
+      "line": 635,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StateFnEntry",
+      "type": "class",
+      "signature": "class StateFnEntry(typing.NamedTuple):",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 44,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "canonical_module_name",
+      "type": "function",
+      "signature": "def canonical_module_name(obj: typing.Any) -> str:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 95,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "prev_type_id",
+      "type": "function",
+      "signature": "def prev_type_id(module: str, qualname: str) -> str:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 144,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "NotMemoKeyable",
+      "type": "class",
+      "signature": "class NotMemoKeyable:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 336,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "register_memo_type",
+      "type": "function",
+      "signature": "def register_memo_type(typ: type, key_fn: _KeyFn, *, state_fn: _StateFn | None = None, stable_type_id: str | None = None) -> None: ...",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 356,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "register_memo_key_function",
+      "type": "function",
+      "signature": "def register_memo_key_function(typ: type, key_fn: _KeyFn, *, state_fn: _StateFn | None = None) -> None:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 433,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "register_not_memo_keyable",
+      "type": "function",
+      "signature": "def register_not_memo_keyable(typ: type) -> None:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 443,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "unregister_memo_type",
+      "type": "function",
+      "signature": "def unregister_memo_type(typ: type) -> None:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 465,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "memo_fingerprint",
+      "type": "function",
+      "signature": "def memo_fingerprint(obj: object) -> core.Fingerprint:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 654,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "fingerprint_call",
+      "type": "function",
+      "signature": "def fingerprint_call(func: typing.Callable[..., object], args: tuple[object, ...], kwargs: dict[str, object], state_methods: list[StateFnEntry], *, version: str | int | None = None, prefix_args: tuple[object, ...] = ()) -> core.Fingerprint:",
+      "file": "python/cocoindex/_internal/memo_fingerprint.py",
+      "line": 667,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "PendingS",
+      "type": "class",
+      "signature": "class PendingS:",
+      "file": "python/cocoindex/_internal/pending_marker.py",
+      "line": 74,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ResolvedS",
+      "type": "class",
+      "signature": "class ResolvedS:",
+      "file": "python/cocoindex/_internal/pending_marker.py",
+      "line": 89,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "MaybePendingS",
+      "type": "TypeVar",
+      "signature": "MaybePendingS = TypeVar(\"MaybePendingS\", PendingS, ResolvedS, default=ResolvedS)",
+      "file": "python/cocoindex/_internal/pending_marker.py",
+      "line": 115,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ResolvesTo",
+      "type": "class",
+      "signature": "class ResolvesTo(Generic[ResolvedT]):",
+      "file": "python/cocoindex/_internal/pending_marker.py",
+      "line": 118,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Runner",
+      "type": "class",
+      "signature": "class Runner(ABC):",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 36,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "execute_in_subprocess",
+      "type": "function",
+      "signature": "async def execute_in_subprocess(gpu_ids: list[int], fraction: float, release: Callable[[], None], fn: Callable[..., R], /, *args: Any, **kwargs: Any) -> R:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 249,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "in_subprocess",
+      "type": "function",
+      "signature": "def in_subprocess() -> bool:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 304,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "current_gpu",
+      "type": "function",
+      "signature": "def current_gpu() -> int | None:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 324,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "current_gpus",
+      "type": "function",
+      "signature": "def current_gpus() -> list[int]:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 330,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "current_gpu_fraction",
+      "type": "function",
+      "signature": "def current_gpu_fraction() -> float | None:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 335,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "configure_gpu_pool",
+      "type": "function",
+      "signature": "def configure_gpu_pool(num_gpus: int) -> None:",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 373,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "EmptyContextThreadPoolExecutor",
+      "type": "class",
+      "signature": "class EmptyContextThreadPoolExecutor(ThreadPoolExecutor):",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 385,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "GPURunner",
+      "type": "class",
+      "signature": "class GPURunner(Runner):",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 405,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "GPU",
+      "type": "constant",
+      "signature": "GPU = GPURunner(fraction=1.0)",
+      "file": "python/cocoindex/_internal/runner.py",
+      "line": 527,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "unpickle_safe",
+      "type": "function",
+      "signature": "def unpickle_safe(cls: type) -> type:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 164,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "serialize_by_pickle",
+      "type": "function",
+      "signature": "def serialize_by_pickle(cls: type) -> type:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 187,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "enable_strict_serialize",
+      "type": "function",
+      "signature": "def enable_strict_serialize() -> None:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 225,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "DeserializationError",
+      "type": "class",
+      "signature": "class DeserializationError(Exception):",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 382,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "DeserializeFn",
+      "type": "type_alias",
+      "signature": "DeserializeFn: TypeAlias = Callable[[bytes | memoryview], Any]",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 386,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "qualified_name",
+      "type": "function",
+      "signature": "def qualified_name(fn: Any) -> str:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 390,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "make_deserialize_fn",
+      "type": "function",
+      "signature": "def make_deserialize_fn(type_hint: Any, source_label: str | None = None) -> DeserializeFn:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 403,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "serialize",
+      "type": "function",
+      "signature": "def serialize(value: Any) -> bytes:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 507,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_deserialize_fn",
+      "type": "function",
+      "signature": "def get_deserialize_fn(type_hint: Any, source_label: str | None = None) -> DeserializeFn:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 527,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "deserialize",
+      "type": "function",
+      "signature": "def deserialize(data: bytes, type_hint: Any = Any) -> Any:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 533,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_param_annotation",
+      "type": "function",
+      "signature": "def get_param_annotation(func: Any, position: int) -> Any:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 543,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "strip_non_existence_type",
+      "type": "function",
+      "signature": "def strip_non_existence_type(hint: Any) -> Any:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 559,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "unwrap_element_type",
+      "type": "function",
+      "signature": "def unwrap_element_type(hint: Any) -> Any:",
+      "file": "python/cocoindex/_internal/serde.py",
+      "line": 578,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "get_default_db_path",
+      "type": "function",
+      "signature": "def get_default_db_path() -> pathlib.Path | None:",
+      "file": "python/cocoindex/_internal/setting.py",
+      "line": 12,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LmdbSettings",
+      "type": "class",
+      "signature": "class LmdbSettings:",
+      "file": "python/cocoindex/_internal/setting.py",
+      "line": 24,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Settings",
+      "type": "class",
+      "signature": "class Settings:",
+      "file": "python/cocoindex/_internal/setting.py",
+      "line": 59,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Settings.from_env",
+      "type": "classmethod",
+      "signature": "def from_env(cls, db_path: os.PathLike[str] | None = None) -> Self:",
+      "file": "python/cocoindex/_internal/setting.py",
+      "line": 122,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Symbol",
+      "type": "type_alias",
+      "signature": "Symbol = core.Symbol",
+      "file": "python/cocoindex/_internal/stable_path.py",
+      "line": 7,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StableKey",
+      "type": "type_alias",
+      "signature": "StableKey = (None | bool | int | str | bytes | uuid.UUID | Symbol | tuple[\"StableKey\", ...])",
+      "file": "python/cocoindex/_internal/stable_path.py",
+      "line": 9,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StablePath",
+      "type": "class",
+      "signature": "class StablePath:",
+      "file": "python/cocoindex/_internal/stable_path.py",
+      "line": 16,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ROOT_PATH",
+      "type": "constant",
+      "signature": "ROOT_PATH = StablePath()",
+      "file": "python/cocoindex/_internal/stable_path.py",
+      "line": 59,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ChildSlot",
+      "type": "class",
+      "signature": "class ChildSlot(Generic[HandlerT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 118,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ChildTargetDef",
+      "type": "class",
+      "signature": "class ChildTargetDef(Generic[HandlerT_co], NamedTuple):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 141,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetActionSinkFn",
+      "type": "class",
+      "signature": "class TargetActionSinkFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 156,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AsyncTargetActionSinkFn",
+      "type": "class",
+      "signature": "class AsyncTargetActionSinkFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 164,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LegacyTargetActionSinkFn",
+      "type": "class",
+      "signature": "class LegacyTargetActionSinkFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 172,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "LegacyAsyncTargetActionSinkFn",
+      "type": "class",
+      "signature": "class LegacyAsyncTargetActionSinkFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 185,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetActionSinkWithChildrenFn",
+      "type": "class",
+      "signature": "class TargetActionSinkWithChildrenFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 193,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AsyncTargetActionSinkWithChildrenFn",
+      "type": "class",
+      "signature": "class AsyncTargetActionSinkWithChildrenFn(Protocol[ActionT_contra]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 203,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ChildHandlerFn",
+      "type": "class",
+      "signature": "class ChildHandlerFn(Protocol[ActionT_contra, HandlerT_co]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 213,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetActionSink",
+      "type": "class",
+      "signature": "class TargetActionSink(Generic[ActionT_contra, _DeprecatedChildHandlerT_co]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 228,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetActionSink.from_fn",
+      "type": "staticmethod",
+      "signature": "def from_fn(fn: TargetActionSinkFn[Any] | LegacyTargetActionSinkFn[Any], *, child_handler: ChildHandlerFn[Any, TargetHandler[Any, Any, Any]] | None = None) -> \"TargetActionSink[Any, Any]\":",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 288,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetActionSink.from_async_fn",
+      "type": "staticmethod",
+      "signature": "def from_async_fn(fn: AsyncTargetActionSinkFn[Any] | LegacyAsyncTargetActionSinkFn[Any], *, child_handler: ChildHandlerFn[Any, TargetHandler[Any, Any, Any]] | None = None) -> \"TargetActionSink[Any, Any]\":",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 326,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetReconcileOutput",
+      "type": "class",
+      "signature": "class TargetReconcileOutput(Generic[ActionT, TrackingRecordT_co, OptChildHandlerT_co], NamedTuple):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 508,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetHandler",
+      "type": "class",
+      "signature": "class TargetHandler(Protocol[ValueT_contra, TrackingRecordT, OptChildHandlerT_co]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 526,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetHandler.reconcile",
+      "type": "method",
+      "signature": "def reconcile(self, key: StableKey, desired_target_state: ValueT_contra | NonExistenceType, prev_possible_records: Collection[TrackingRecordT], prev_may_be_missing: bool, /) -> TargetReconcileOutput[Any, TrackingRecordT, OptChildHandlerT_co] | None:",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 547,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetStateProvider",
+      "type": "class",
+      "signature": "class TargetStateProvider(Generic[ValueT, OptChildHandlerT, MaybePendingS], ResolvesTo[\"TargetStateProvider[ValueT, OptChildHandlerT]\"]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 557,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetStateProvider.target_state",
+      "type": "method",
+      "signature": "def target_state(self: TargetStateProvider[ValueT, OptChildHandlerT], key: StableKey, value: ValueT) -> \"TargetState[OptChildHandlerT]\":",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 571,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetStateProvider.attachment",
+      "type": "method",
+      "signature": "def attachment(self: TargetStateProvider[ValueT, OptChildHandlerT], att_type: str) -> \"TargetStateProvider\":",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 578,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "PendingTargetStateProvider",
+      "type": "type_alias",
+      "signature": "PendingTargetStateProvider: TypeAlias = TargetStateProvider[ValueT, OptChildHandlerT, PendingS]",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 592,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TargetState",
+      "type": "class",
+      "signature": "class TargetState(Generic[OptChildHandlerT]):",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 597,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "declare_target_state",
+      "type": "function",
+      "signature": "def declare_target_state(target_state: TargetState[None]) -> None:",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 614,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "declare_target_state_with_child",
+      "type": "function",
+      "signature": "def declare_target_state_with_child(target_state: TargetState[TargetHandler[ValueT, Any, OptChildHandlerT]]) -> PendingTargetStateProvider[ValueT, OptChildHandlerT]:",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 631,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "register_root_target_states_provider",
+      "type": "function",
+      "signature": "def register_root_target_states_provider(name: str, handler: TargetHandler[ValueT, Any, OptChildHandlerT]) -> TargetStateProvider[ValueT, OptChildHandlerT]:",
+      "file": "python/cocoindex/_internal/target_state.py",
+      "line": 659,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StableKey",
+      "type": "type_alias",
+      "signature": "StableKey = Union[None, bool, int, str, bytes, uuid.UUID, \"Symbol\", tuple[\"StableKey\", ...]]",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 11,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "Fingerprintable",
+      "type": "type_alias",
+      "signature": "Fingerprintable = Union[None, bool, int, float, str, bytes, uuid.UUID, \"Fingerprint\", Sequence[\"Fingerprintable\"], Mapping[\"Fingerprintable\", \"Fingerprintable\"], set[\"Fingerprintable\"]]",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 16,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "NotSetType",
+      "type": "class",
+      "signature": "class NotSetType:",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 31,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "is_not_set",
+      "type": "function",
+      "signature": "def is_not_set(obj: Any) -> TypeIs[NotSetType]:",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 47,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "NonExistenceType",
+      "type": "class",
+      "signature": "class NonExistenceType:",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 51,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "NON_EXISTENCE",
+      "type": "constant",
+      "signature": "NON_EXISTENCE = NonExistenceType()",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 64,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "is_non_existence",
+      "type": "function",
+      "signature": "def is_non_existence(obj: Any) -> TypeIs[NonExistenceType]:",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 67,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "MemoStateOutcome",
+      "type": "class",
+      "signature": "class MemoStateOutcome(NamedTuple):",
+      "file": "python/cocoindex/_internal/typing.py",
+      "line": 71,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "DisplayMode",
+      "type": "class",
+      "signature": "class DisplayMode(_enum.Enum):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 34,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "display_mode",
+      "type": "function",
+      "signature": "def display_mode() -> DisplayMode | None:",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 47,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "readable_path",
+      "type": "function",
+      "signature": "def readable_path(path: str) -> str:",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 56,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "UpdateStatus",
+      "type": "class",
+      "signature": "class UpdateStatus(_enum.StrEnum):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 136,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ComponentStats",
+      "type": "class",
+      "signature": "class ComponentStats(NamedTuple):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 141,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "UpdateStats",
+      "type": "class",
+      "signature": "class UpdateStats(NamedTuple):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 166,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "UpdateSnapshot",
+      "type": "class",
+      "signature": "class UpdateSnapshot(NamedTuple, Generic[R]):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 186,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "StatsGroupHandle",
+      "type": "class",
+      "signature": "class StatsGroupHandle(_StatsView[_CoreStatsHandle]):",
+      "file": "python/cocoindex/_internal/update_stats.py",
+      "line": 239,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "AppSpecifier",
+      "type": "class",
+      "signature": "class AppSpecifier(NamedTuple):",
+      "file": "python/cocoindex/cli.py",
+      "line": 166,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "_load_app",
+      "type": "function",
+      "signature": "def _load_app(app_target: str) -> App[Any, Any]:",
+      "file": "python/cocoindex/cli.py",
+      "line": 409,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "cli",
+      "type": "function",
+      "signature": "def cli(env_file: str | None = None, app_dir: str | None = \"\") -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 637,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "ls",
+      "type": "function",
+      "signature": "def ls(app_target: str | None, db: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 666,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "show",
+      "type": "function",
+      "signature": "def show(app_target: str | None, db: str | None, app_name: str | None, tree: bool, long_format: bool, stable_path: str | None, recursive: bool, parents: bool, fingerprints: bool, target_states: bool) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 754,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "update",
+      "type": "function",
+      "signature": "def update(app_target: str, force: bool, quiet: bool, reset: bool, full_reprocess: bool, live: bool, preview: bool, select: list[StablePath]) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1184,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "drop",
+      "type": "function",
+      "signature": "def drop(app_target: str, force: bool = False, quiet: bool = False) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1298,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "init",
+      "type": "function",
+      "signature": "def init(project_name: str | None, dir: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1357,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "auth_group",
+      "type": "function",
+      "signature": "def auth_group() -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1420,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "auth_sign_in_group",
+      "type": "function",
+      "signature": "def auth_sign_in_group() -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1425,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "auth_sign_out_group",
+      "type": "function",
+      "signature": "def auth_sign_out_group() -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1430,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "google_drive_sign_in",
+      "type": "function",
+      "signature": "def google_drive_sign_in(client_secrets: str | None, token_path: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1472,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "google_drive_sign_out",
+      "type": "function",
+      "signature": "def google_drive_sign_out(token_path: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1495,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "google_docs_sign_in",
+      "type": "function",
+      "signature": "def google_docs_sign_in(client_secrets: str | None, token_path: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1511,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "google_docs_sign_out",
+      "type": "function",
+      "signature": "def google_docs_sign_out(token_path: str | None) -> None:",
+      "file": "python/cocoindex/cli.py",
+      "line": 1535,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "connectors.amazon_s3",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.amazon_s3",
+      "file": "python/cocoindex/connectors/amazon_s3/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.doris",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.doris",
+      "file": "python/cocoindex/connectors/doris/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.google_drive",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.google_drive",
+      "file": "python/cocoindex/connectors/google_drive/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.kafka",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.kafka",
+      "file": "python/cocoindex/connectors/kafka/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "IsDeleteFn",
+      "type": "type_alias",
+      "signature": "IsDeleteFn = Callable[[Message], bool]",
+      "file": "python/cocoindex/connectors/kafka/_source.py",
+      "line": 49,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "TopicStream",
+      "type": "class",
+      "signature": "class TopicStream:",
+      "file": "python/cocoindex/connectors/kafka/_source.py",
+      "line": 244,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "topic_as_stream",
+      "type": "function",
+      "signature": "def topic_as_stream(consumer: AIOConsumer, topics: list[str]) -> TopicStream:",
+      "file": "python/cocoindex/connectors/kafka/_source.py",
+      "line": 464,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "topic_as_map",
+      "type": "function",
+      "signature": "def topic_as_map(consumer: AIOConsumer, topic: str, *, is_deletion: IsDeleteFn | None = None) -> _TopicMapFeed: ...",
+      "file": "python/cocoindex/connectors/kafka/_source.py",
+      "line": 502,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "connectors.lancedb",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.lancedb",
+      "file": "python/cocoindex/connectors/lancedb/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.localfs",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.localfs",
+      "file": "python/cocoindex/connectors/localfs/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.postgres",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.postgres",
+      "file": "python/cocoindex/connectors/postgres/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.qdrant",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.qdrant",
+      "file": "python/cocoindex/connectors/qdrant/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "PointStruct",
+      "type": "type_alias",
+      "signature": "PointStruct = qdrant_models.PointStruct",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 45,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "QdrantVectorDef",
+      "type": "class",
+      "signature": "class QdrantVectorDef(NamedTuple):",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 53,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "QdrantSparseVectorDef",
+      "type": "class",
+      "signature": "class QdrantSparseVectorDef(NamedTuple):",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 74,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "CollectionSchema",
+      "type": "class",
+      "signature": "class CollectionSchema:",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 139,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "create_client",
+      "type": "function",
+      "signature": "def create_client(url: str, *, prefer_grpc: bool = True, **kwargs: Any) -> QdrantClient:",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 355,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "CollectionTarget",
+      "type": "class",
+      "signature": "class CollectionTarget(Generic[coco.MaybePendingS], coco.ResolvesTo[\"CollectionTarget\"]):",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 522,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "collection_target",
+      "type": "function",
+      "signature": "def collection_target(db: ContextKey[QdrantClient], collection_name: str, schema: CollectionSchema, *, managed_by: target.ManagedBy = target.ManagedBy.SYSTEM) -> \"coco.TargetState[_PointHandler]\":",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 583,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "declare_collection_target",
+      "type": "function",
+      "signature": "def declare_collection_target(db: ContextKey[QdrantClient], collection_name: str, schema: CollectionSchema, *, managed_by: target.ManagedBy = target.ManagedBy.SYSTEM) -> \"CollectionTarget[coco.PendingS]\":",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 610,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "mount_collection_target",
+      "type": "function",
+      "signature": "async def mount_collection_target(db: ContextKey[QdrantClient], collection_name: str, schema: CollectionSchema, *, managed_by: target.ManagedBy = target.ManagedBy.SYSTEM) -> \"CollectionTarget[coco.ResolvedS]\":",
+      "file": "python/cocoindex/connectors/qdrant/_target.py",
+      "line": 634,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex"
+    },
+    {
+      "name": "connectors.sqlite",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.sqlite",
+      "file": "python/cocoindex/connectors/sqlite/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "connectors.surrealdb",
+      "type": "package",
+      "signature": "module python.cocoindex.connectors.surrealdb",
+      "file": "python/cocoindex/connectors/surrealdb/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.connectors"
+    },
+    {
+      "name": "ops.entity_resolution",
+      "type": "package",
+      "signature": "module python.cocoindex.ops.entity_resolution",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 1,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "CanonicalSide",
+      "type": "class",
+      "signature": "class CanonicalSide(_enum.StrEnum):",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 35,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "PairDecision",
+      "type": "class",
+      "signature": "class PairDecision:",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 46,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "ExistingCanonicalPolicy",
+      "type": "class",
+      "signature": "class ExistingCanonicalPolicy(_enum.StrEnum):",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 57,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "ResolutionEvent",
+      "type": "class",
+      "signature": "class ResolutionEvent:",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 70,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "PairResolver",
+      "type": "class",
+      "signature": "class PairResolver(_typing.Protocol):",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 101,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "ResolvedEntities",
+      "type": "class",
+      "signature": "class ResolvedEntities:",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 125,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "resolve_entities",
+      "type": "function",
+      "signature": "async def resolve_entities(entities: _Iterable[str], *, embedder: _Embedder, resolve_pair: PairResolver, is_existing_canonical: _Callable[[str], bool] | None = None, existing_policy: ExistingCanonicalPolicy = ExistingCanonicalPolicy.PINNED, on_resolution: _Callable[[ResolutionEvent], None] | None = None, max_distance: float = 0.3, top_n: int = 5) -> ResolvedEntities:",
+      "file": "python/cocoindex/ops/entity_resolution/__init__.py",
+      "line": 491,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.ops"
+    },
+    {
+      "name": "LiteLLMEmbedder",
+      "type": "class",
+      "signature": "class LiteLLMEmbedder(_schema.VectorSchemaProvider):",
+      "file": "python/cocoindex/ops/litellm.py",
+      "line": 344,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.litellm"
+    },
+    {
+      "name": "LiteLLMTranscriber",
+      "type": "class",
+      "signature": "class LiteLLMTranscriber:",
+      "file": "python/cocoindex/ops/litellm.py",
+      "line": 612,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.litellm"
+    },
+    {
+      "name": "SentenceTransformerEmbedder",
+      "type": "class",
+      "signature": "class SentenceTransformerEmbedder(_schema.VectorSchemaProvider):",
+      "file": "python/cocoindex/ops/sentence_transformers.py",
+      "line": 53,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.sentence_transformers"
+    },
+    {
+      "name": "detect_code_language",
+      "type": "function",
+      "signature": "def detect_code_language(*, filename: str) -> str | None:",
+      "file": "python/cocoindex/ops/text.py",
+      "line": 20,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.ops.text"
+    },
+    {
+      "name": "SeparatorSplitter",
+      "type": "class",
+      "signature": "class SeparatorSplitter:",
+      "file": "python/cocoindex/ops/text.py",
+      "line": 40,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.text"
+    },
+    {
+      "name": "CustomLanguageConfig",
+      "type": "class",
+      "signature": "class CustomLanguageConfig:",
+      "file": "python/cocoindex/ops/text.py",
+      "line": 88,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.text"
+    },
+    {
+      "name": "RecursiveSplitter",
+      "type": "class",
+      "signature": "class RecursiveSplitter:",
+      "file": "python/cocoindex/ops/text.py",
+      "line": 121,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.ops.text"
+    },
+    {
+      "name": "ops.text.RecursiveSplitter.split",
+      "type": "method",
+      "signature": "def split(self, text: \"str | _CodeSource\", chunk_size: int, *, min_chunk_size: int | None = None, chunk_overlap: int | None = None, language: str | None = None) -> list[_chunk.Chunk]:",
+      "file": "python/cocoindex/ops/text.py",
+      "line": 155,
+      "confidence": "T1-low",
+      "extraction_method": "source-read",
+      "ast_node_type": null,
+      "source_library": "cocoindex.ops.text"
+    },
+    {
+      "name": "TextPosition",
+      "type": "class",
+      "signature": "class TextPosition:",
+      "file": "python/cocoindex/resources/chunk.py",
+      "line": 9,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.chunk"
+    },
+    {
+      "name": "Chunk",
+      "type": "class",
+      "signature": "class Chunk:",
+      "file": "python/cocoindex/resources/chunk.py",
+      "line": 26,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.chunk"
+    },
+    {
+      "name": "Embedder",
+      "type": "class",
+      "signature": "class Embedder(_typing.Protocol):",
+      "file": "python/cocoindex/resources/embedder.py",
+      "line": 15,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.embedder"
+    },
+    {
+      "name": "FileMetadata",
+      "type": "class",
+      "signature": "class FileMetadata(_NamedTuple):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 39,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "FileLike",
+      "type": "class",
+      "signature": "class FileLike(_ABC, _Generic[ResolvedPathT]):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 56,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "FilePathMatcher",
+      "type": "class",
+      "signature": "class FilePathMatcher(_Protocol):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 207,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "MatchAllFilePathMatcher",
+      "type": "class",
+      "signature": "class MatchAllFilePathMatcher(FilePathMatcher):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 217,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "PatternFilePathMatcher",
+      "type": "class",
+      "signature": "class PatternFilePathMatcher(FilePathMatcher):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 229,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "FilePath",
+      "type": "class",
+      "signature": "class FilePath(_Generic[ResolvedPathT]):",
+      "file": "python/cocoindex/resources/file.py",
+      "line": 319,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.file"
+    },
+    {
+      "name": "generate_id",
+      "type": "function",
+      "signature": "async def generate_id(_dep: _typing.Any = None) -> int:",
+      "file": "python/cocoindex/resources/id.py",
+      "line": 31,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.resources.id"
+    },
+    {
+      "name": "generate_uuid",
+      "type": "function",
+      "signature": "def generate_uuid(_dep: _typing.Any = None) -> _uuid.UUID:",
+      "file": "python/cocoindex/resources/id.py",
+      "line": 61,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.resources.id"
+    },
+    {
+      "name": "IdGenerator",
+      "type": "class",
+      "signature": "class IdGenerator(_coco.NotMemoKeyable):",
+      "file": "python/cocoindex/resources/id.py",
+      "line": 89,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.id"
+    },
+    {
+      "name": "UuidGenerator",
+      "type": "class",
+      "signature": "class UuidGenerator(_coco.NotMemoKeyable):",
+      "file": "python/cocoindex/resources/id.py",
+      "line": 152,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.id"
+    },
+    {
+      "name": "VectorSchemaProvider",
+      "type": "class",
+      "signature": "class VectorSchemaProvider(_typing.Protocol):",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 17,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.schema"
+    },
+    {
+      "name": "VectorSchema",
+      "type": "class",
+      "signature": "class VectorSchema(_msgspec.Struct, frozen=True, tag=True):",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 23,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.schema"
+    },
+    {
+      "name": "get_vector_schema",
+      "type": "function",
+      "signature": "async def get_vector_schema(obj: object) -> VectorSchema | None:",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 33,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.resources.schema"
+    },
+    {
+      "name": "MultiVectorSchemaProvider",
+      "type": "class",
+      "signature": "class MultiVectorSchemaProvider(_typing.Protocol):",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 43,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.schema"
+    },
+    {
+      "name": "MultiVectorSchema",
+      "type": "class",
+      "signature": "class MultiVectorSchema(_msgspec.Struct, frozen=True, tag=True):",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 49,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "source_library": "cocoindex.resources.schema"
+    },
+    {
+      "name": "get_multi_vector_schema",
+      "type": "function",
+      "signature": "async def get_multi_vector_schema(obj: object) -> MultiVectorSchema | None:",
+      "file": "python/cocoindex/resources/schema.py",
+      "line": 58,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "source_library": "cocoindex.resources.schema"
+    }
+  ],
+  "public_surface": null,
+  "relocations": [],
+  "warnings": [
+    "AlreadyDeclaredError in python/cocoindex/_internal/core.pyi: the file is outside the files in scope, left out",
+    "GPUPool in python/cocoindex/_internal/core.pyi: the file is outside the files in scope, left out",
+    "LanceAsyncConnection in python/cocoindex/connectors/lancedb/_target.py: the file is outside the files in scope, left out"
+  ]
+}
