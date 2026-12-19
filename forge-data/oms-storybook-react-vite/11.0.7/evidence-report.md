@@ -767,3 +767,63 @@ Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (
 - Notes: The repair changed rows of two reference files: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).
+
+## Update Operation: 2026-12-19 (two texts of source-declarations.md the maintainer named, gap-driven repair of 11.0.7)
+
+**Trigger:** the maintainer's request, run as `--from-test-report` beside test report 20261219T224005Z-c80be211 (pass, 100%), none of whose gaps this run applied
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** d8b372ae (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0 in the provenance map: one paragraph and one description of `references/source-declarations.md`
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- All 153 rows were compared with code at d8b372ae before line 7 was rewritten. The maintainer's draft gained two exceptions with their approval: the two `re-export` rows leave out `type`, and `SectionRow` leaves out its parameter list. No other description of the file is cut off
+- The report's 222 gaps stay as they were by the maintainer's instruction, the four `provenance-line` gaps (GAP-218 to GAP-221) among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes:
+  - {"gap_id": null, "summary": "user request, not a gap: rewrite the paragraph above the tables so it names what each row leaves out or writes out", "file": "references/source-declarations.md", "line": 7}
+  - {"gap_id": null, "summary": "user request, not a gap: finish the isViewportOverlayUnderlay description cut off at \"(e.g\" from the comment above code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:180", "file": "references/source-declarations.md", "line": 368}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no line, prefix or node kind was fixed; `MaybeMocked`, `MaybeMockedDeep`, `MaybePartiallyMocked` and `MaybePartiallyMockedDeep` stay at code/core/src/test/spy.ts:18 by the maintainer's instruction, so the verifier's line moves were skipped; 230 entries name an export metadata.json does not list, the same entries as before this run)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 10 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed one paragraph and one description of a reference file: no headline name, gotcha, anchor or version moved, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (11.0.7). Workspace clone: not moved (a repair reads the pinned commit d8b372ae).

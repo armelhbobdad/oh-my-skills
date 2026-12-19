@@ -4,7 +4,7 @@ These names are declared with `export` in the source files this skill covers, bu
 
 An entry does export something under these names, so an import from that entry is valid: `hideArgTypes` (`storybook/internal/docs-tools`), `DEEPLY_EQUAL` (`storybook/internal/router`), `DOCUMENTATION_LINK` (`@storybook/addon-vitest/constants`), `DocsRenderFunction` (`storybook/internal/types`), `EVENTS` (`storybook/backgrounds`, `storybook/internal/instrumenter`), `JsDocParam` (`storybook/internal/docs-tools`), `JsDocReturns` (`storybook/internal/docs-tools`), `JsDocTags` (`storybook/internal/docs-tools`), `Listener` (`storybook/internal/channels`), `PropDefaultValue` (`storybook/internal/docs-tools`), `PropSummaryValue` (`storybook/internal/docs-tools`), `PropType` (`storybook/internal/docs-tools`), `STATUS_TYPE_ID_A11Y` (`@storybook/addon-vitest/constants`), `STATUS_TYPE_ID_COMPONENT_TEST` (`@storybook/addon-vitest/constants`), `Status` (`storybook/internal/types`), `controlOrMetaKey` (`storybook/manager-api`), `deepDiff` (`storybook/internal/router`), `isMacLike` (`storybook/manager-api`).
 
-153 declarations, grouped by file. Each signature is the source's own, without comments or function bodies.
+153 declarations, grouped by file. Each row quotes the source on one line, without comments. It leaves out `export` in most rows, the `type` or `interface` keyword that the Kind column gives, the `type` keyword of the two `re-export` rows, the body of a function or of a styled component, and the members of a class. Every other constant, type, interface and enum is written in full. `useQuerySubscription` lists its two overloads and then the implementation's signature, separated by `|`. `PreviewProps`, `SectionRow` and `storyBlockIdFromId` write out a type that the source refers to by name, and `SectionRow` also leaves out its parameter list.
 
 ## `code/addons/a11y/src/constants.ts`
 
@@ -365,7 +365,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `isViewportOverlayUnderlay` | function | `const isViewportOverlayUnderlay = (element: Element): boolean =>`: Full-viewport fixed underlays (e.g | `[AST:code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:L180]` |
+| `isViewportOverlayUnderlay` | function | `const isViewportOverlayUnderlay = (element: Element): boolean =>`: Full-viewport fixed underlays (e.g. Select/Popover dismiss layers) are tracked on `document.body` but should not inflate embed thumbnail dimensions | `[AST:code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:L180]` |
 | `isPassThroughContainer` | function | `const isPassThroughContainer = (element: Element): boolean =>`: Layout-only wrappers that stretch to their parent without painting anything visible | `[AST:code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:L198]` |
 | `ContentResizeBroadcastOptions` | type | `ContentResizeBroadcastOptions = { getViewport?: () => ResolvedViewportDimensions \| undefined; };` | `[AST:code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:L402]` |
 | `ContentResizeBroadcast` | type | `ContentResizeBroadcast = { onContentFrozen?: () => void; cleanup?: () => void; };` | `[AST:code/core/src/preview-api/modules/preview-web/setupContentResizeBroadcast.ts:L407]` |
