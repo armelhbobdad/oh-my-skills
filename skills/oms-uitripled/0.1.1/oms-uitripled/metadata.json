@@ -4,12 +4,12 @@
   "skill_type": "single",
   "source_authority": "community",
   "source_repo": "https://github.com/moumen-soliman/uitripled",
-  "source_root": "/home/armel/.skf/workspace/repos/github.com/moumen-soliman/uitripled",
+  "source_root": "~/.skf/workspace/repos/github.com/moumen-soliman/uitripled",
   "source_commit": "05d18376db775072ed61d0cab8ea184f8f527429",
   "source_ref": "HEAD",
   "confidence_tier": "Deep",
   "spec_version": "1.3",
-  "generation_date": "2026-12-16T15:15:42Z",
+  "generation_date": "2026-12-19T22:44:26Z",
   "last_update_type": "incremental-gap-driven",
   "description": "Installs React 19 and Next.js 16 UI components, blocks, and pages from the uitripled shadcn-compatible registry (the react-shadcn variant). Use when composing landing pages, dashboards, or UI from 173 animated Framer Motion components via \"npx shadcn@latest add @uitripled/COMPONENT_ID\". Covers the registry catalog, CLI install paths, ThemeProvider and UILibraryProvider setup, shadcn/ui primitives, and the @uitripled/utils helpers. Do NOT use this skill for the deferred react-baseui or react-carbon variants (they will ship as separate skills), and do NOT generate barrel imports from the react-shadcn package — its src/index.ts file is empty by design.",
   "language": "typescript",
@@ -330,7 +330,7 @@
   "tool_versions": {
     "ast_grep": "0.51.3",
     "qmd": "2.0.1",
-    "skf": "14.0.2"
+    "skf": "14.1.4"
   },
   "confidence_distribution": {
     "t1": 66,
@@ -382,5 +382,34 @@
       "source_file": "packages/uitripled/src/index.ts",
       "confidence": "T1-low"
     }
-  ]
+  ],
+  "upstream_files": {
+    "license_status": "shipped",
+    "source_repo": "https://github.com/moumen-soliman/uitripled",
+    "source_commit": "05d18376db775072ed61d0cab8ea184f8f527429",
+    "licenses": [
+      {
+        "file": "LICENSE-upstream",
+        "source_file": "LICENSE.md"
+      }
+    ],
+    "files": [
+      {
+        "file": "scripts/cli.js",
+        "source_file": "packages/uitripled/bin/cli.js",
+        "source_commit": "05d18376db775072ed61d0cab8ea184f8f527429",
+        "licenses": [
+          "LICENSE-upstream"
+        ]
+      },
+      {
+        "file": "scripts/index.ts",
+        "source_file": "packages/uitripled/src/index.ts",
+        "source_commit": "05d18376db775072ed61d0cab8ea184f8f527429",
+        "licenses": [
+          "LICENSE-upstream"
+        ]
+      }
+    ]
+  }
 }

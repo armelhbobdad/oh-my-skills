@@ -187,6 +187,15 @@ The standalone CLI fetches JSON from `https://ui.tripled.work/r/{component}.json
 <!-- Add custom notes here. This section is preserved during skill updates. -->
 <!-- [/MANUAL:additional-notes-api] -->
 
+## Scripts & Assets
+
+| File | Purpose | Verbatim copy of |
+|------|---------|------------------|
+| `scripts/cli.js` | `uitripled` command entry in plain JavaScript: `add <component>` (optional `--overwrite`) calls `add()`, no command prints the usage text, any other command prints an error and exits 1 | `packages/uitripled/bin/cli.js` `[SRC:packages/uitripled/bin/cli.js:L1]` |
+| `scripts/index.ts` | `uitripled` command entry in TypeScript, built with `commander`: declares `add [component]` with `-o, --overwrite` and passes both to `add()` | `packages/uitripled/src/index.ts` `[SRC:packages/uitripled/src/index.ts:L1]` |
+
+Read these copies; do not run them: the local modules they import (`../src/add.js`; `./commands/add` and `../package.json`) are not in this skill. Install entries with the published `uitripled` command, `npx uitripled add <component-id>`, or with the preferred shadcn command, both under CLI above. `[SRC:packages/uitripled/bin/cli.js:L3]` `[SRC:packages/uitripled/src/index.ts:L4]` `[SRC:packages/uitripled/README.md:L16]`
+
 ## Gotchas
 
 - **Copy-paste distribution: NEVER barrel-import from `@uitripled/react-shadcn`.** Its `src/index.ts` is empty by design (`export {};`): install each entry with the CLI, or import a file by its subpath (`references/integration.md`). `[SRC:packages/components/react-shadcn/src/index.ts:L2]`

@@ -321,3 +321,61 @@ All 6 findings trace to extraction bugs during the original `skf-create-skill` r
 ### Active Link
 - active_symlink_update: flipped (0.1.0 -> 0.1.1)
 - Workspace clone: not moved (the user asked this run to leave the shared source clones as they are; the clone holds a5ffb45b, not 05d18376)
+
+## Update Operation: 2026-12-19T22:44:26Z
+
+**Trigger:** test report 20261216T152720Z-768db353
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 05d18376 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 4
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes: {"gap_id": "GAP-011", "summary": "Add a `## Scripts & Assets` section to SKILL.md that lists each file in `scripts/` with its purpose", "file": "SKILL.md", "line": 190}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (quality score 100/100, 0 errors, 0 warnings; `--fix` changed nothing)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (fix applied nothing and relabeled no node kind; re-run: 0 missing, 0 stale, 0 citation and 0 node-kind findings, 328 citations and 66 node kinds checked against the tree at 05d18376. WARN: 17 orphaned entries, in the map and not in `exports[]`: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 15 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: Gap-driven repair: the prior api names all remain exported, the version is unchanged, gotchas resolve returned the prior line with nothing dropped, and the quick-start and key-types anchors still resolve in SKILL.md.
+
+### Active Link
+- active_symlink_update: ok (0.1.1)
+- Workspace clone: not moved (gap-driven repair at the pinned commit)

@@ -4,85 +4,57 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md"
+      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/blocks-and-sections.md"
+      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/catalog.md"
+      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/LICENSE-upstream"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/integration.md"
+      "path": "forge-data/oms-uitripled/0.1.1/provenance-map.json"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/motion-components.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/native-components.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/types.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/ui-primitives.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/utils.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/cli.js"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/index.ts"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/provenance-map.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/evidence-report.md"
+      "path": "forge-data/oms-uitripled/0.1.1/evidence-report.md"
     }
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 51,
-    "files_modified": 15,
+    "exports_affected": 1,
+    "files_modified": 5,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-16T15:21:23Z",
-  "run_id": "5XgOcg9R",
+  "timestamp": "2026-12-19T22:47:08Z",
+  "run_id": "BIMXCRAW",
   "headless_decisions": [],
   "warnings": [
-    "source-version-lower: HEAD reads 0.0.1, older than 0.1.0; this update keeps the patch-version rule",
+    "test-report: not routed: GAP-005 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-006 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-007 (stale-documentation): the source has no line to repair the name from, so a person removes its documentation when the name is gone from the source, fixes the brief's scope when the surface missed it, or, when the source still declares the name, keeps the documentation and re-runs Test Skill at a tier that classifies it",
+    "test-report: not routed: GAP-008 (brief-scope-stale): a person edits the brief's scope globs by hand so each matches the files it meant, since update-skill does not rewrite them, and adds a `scope.include` glob for each restored file whose exports the skill documents (a `scope.exclude` one for each it leaves out), because a restored export stays only while an include glob matches no file",
+    "test-report: not routed: GAP-009 (metadata-drift): update-skill recounts `stats.exports_public_api`, `stats.exports_documented` and `stats.effective_denominator` each time it writes metadata.json, so a metadata patch to them does not hold (under `--allow-workspace-drift` it keeps the recorded public API counts and `stats.effective_denominator` instead, and for a docs-only skill the recorded `stats.effective_denominator`); Create Skill rebuilds diverging barrel counts from the source and recounts a `stats.effective_denominator` the brief's `scope.tier_a_include` set disagrees with (denominator drift), a person fixes denominator deflation on a brief with no tier A list by adding `scope.tier_a_include` to it, and documented-surface counts that differ by the `Type::method` entries the named-export count leaves out need no fix",
+    "test-report: not routed: GAP-001 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-002 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-003 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-004 (observation): a person applies it only when they agree, since it is advisory, and a documented extra needs no change",
+    "test-report: not routed: GAP-010 (multi-denominator): no fix is needed, since the barrel and the documented surface measure different sets by design and the report records both counts",
+    "test-report: not routed: GAP-012 (discovery): a person improves the skill's description so realistic prompts route to it, or runs the discovery test Test Skill skipped",
+    "rule-departed: _bmad/skf/scripts/shared/references/compile-assembly-rules.md:92 asks Section 7b to carry the note 'Load scripts from `scripts/` and assets from `assets/` when directed by the instructions above.'; left out at the user's instruction and replaced by a note to install entries with the published commands instead of running the copies: nothing in SKILL.md directs a reader to load them, their relative imports are not in the skill, and the skill has no assets/",
     "metadata: stats.components_registered kept from an earlier run; check it still describes this run's counts",
     "metadata: stats.components_documented kept from an earlier run; check it still describes this run's counts",
     "metadata: stats.props_interfaces_extracted kept from an earlier run; check it still describes this run's counts",
     "metadata: stats.components_unique kept from an earlier run; check it still describes this run's counts",
     "metadata: stats.demo_files_excluded kept from an earlier run; check it still describes this run's counts",
     "metadata: stats.design_variants kept from an earlier run; check it still describes this run's counts",
-    "gotchas_dropped_stale: **Stale gotchas dropped:** render entries from client components (170 of the 171 files start with `\"use client\"`, and every entry declares framer-motion): the line's 3 slots went to current gotchas. The pitfalls that do not join several no longer appear in the current SKILL.md, or a place in it now contradicts them with another version or name. A dropped pitfall comes back only as a new gotcha, and no update-skill run can restate it once the `|gotchas:` line update-skill reads no longer holds it: if one is still relevant and SKILL.md does not state it yet (for one that joins several pitfalls, each of them) in a bullet of a section whose heading names gotchas, pitfalls, caveats, warnings, deprecations, migration, breaking changes or import corrections (other SKILL.md prose that says it does not add it back), state it by hand in `/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md`, in such a bullet between `<!-- [MANUAL:name] -->` and `<!-- [/MANUAL:name] -->` markers so a later update keeps it, then re-run export. For one that joins several pitfalls, state it whole in one such place, or each of its pitfalls in its own.",
     "provenance: 17 orphaned entries, in the provenance map and not in metadata.json exports[]: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection",
-    "workspace-clone-not-updated: user-instruction (this run was told to leave the shared source clones in ~/.skf/workspace/repos/ as they are, so verify-publish.md §9's advance did not run); /home/armel/.skf/workspace/repos/github.com/moumen-soliman/uitripled holds a5ffb45be05335d2c547436664cfbfb8c22d04df, so test-skill stops with workspace-drift until it holds 05d18376db775072ed61d0cab8ea184f8f527429"
+    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:33 says to load one step file at a time and never preload future steps; several step files (load-baseline.md, gap-driven.md, merge-write.md, write-metadata.md, health-check.md and shared/health-check-findings.md among them) were read alongside or just before the end of the step that comes before them. Each step was still run in order",
+    "rule-departed: .claude/skills/skf-update-skill/references/merge.md:29 and gap-spot-check.md:31 say to write nothing outside the run folder; a before-copy of the skill and its forge data, a normalized provenance map and the npm tarball of uitripled@1.1.0 (read to check what the published command ships) were written to the session's scratch folder. Nothing in the project was touched by them",
+    "rule-departed: _bmad/skf/scripts/shared/health-check-findings.md:31, :39, :129-141 and :276-284 have each health-check finding drafted on disk, put to the submit question and queued or filed; at the user's instruction the findings are only returned in the final message, with no draft, no queue file and no gh call"
   ]
 }
