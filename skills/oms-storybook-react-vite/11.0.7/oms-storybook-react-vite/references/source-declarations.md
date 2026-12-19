@@ -4,7 +4,7 @@ These names are declared with `export` in the source files this skill covers, bu
 
 An entry does export something under these names, so an import from that entry is valid: `hideArgTypes` (`storybook/internal/docs-tools`), `DEEPLY_EQUAL` (`storybook/internal/router`), `DOCUMENTATION_LINK` (`@storybook/addon-vitest/constants`), `DocsRenderFunction` (`storybook/internal/types`), `EVENTS` (`storybook/backgrounds`, `storybook/internal/instrumenter`), `JsDocParam` (`storybook/internal/docs-tools`), `JsDocReturns` (`storybook/internal/docs-tools`), `JsDocTags` (`storybook/internal/docs-tools`), `Listener` (`storybook/internal/channels`), `PropDefaultValue` (`storybook/internal/docs-tools`), `PropSummaryValue` (`storybook/internal/docs-tools`), `PropType` (`storybook/internal/docs-tools`), `STATUS_TYPE_ID_A11Y` (`@storybook/addon-vitest/constants`), `STATUS_TYPE_ID_COMPONENT_TEST` (`@storybook/addon-vitest/constants`), `Status` (`storybook/internal/types`), `controlOrMetaKey` (`storybook/manager-api`), `deepDiff` (`storybook/internal/router`), `isMacLike` (`storybook/manager-api`).
 
-153 declarations, grouped by file. Each signature is the source's own, shortened with `…` when long.
+153 declarations, grouped by file. Each signature is the source's own, without comments or function bodies.
 
 ## `code/addons/a11y/src/constants.ts`
 
@@ -49,13 +49,13 @@ An entry does export something under these names, so an import from that entry i
 | `extractComponentArgTypes` | function | `export function extractComponentArgTypes( component: Renderer['component'], parameters: Parameters ): StrictArgTypes`: Runs the renderer's docgen extractor against a component, throwing when it is unavailable | `[AST:code/addons/docs/src/blocks/blocks/argTypesShared.ts:L12]` |
 | `extractSubcomponentArgTypes` | function | `export function extractSubcomponentArgTypes( subcomponents: Record<string, Renderer['component']> \| undefined, parameters: Parameters ): Record<string, StrictArgTypes>`: Extracts argTypes for each declared subcomponent via the renderer's docgen extractor | `[AST:code/addons/docs/src/blocks/blocks/argTypesShared.ts:L24]` |
 | `DocgenServiceRows` | type | `DocgenServiceRows = { serviceComponentName: string; mainRows: StrictArgTypes; subcomponentRows: Record<string, StrictArgTypes>; };` | `[AST:code/addons/docs/src/blocks/blocks/argTypesShared.ts:L36]` |
-| `useDocgenServiceRows` | function | `export function useDocgenServiceRows({ componentId, storyId, parameters, initialArgs, customArgTypes, }: { componentId: string; storyId?: string; parameters?: Parameters; initialArgs?: Args; customArgTypes?: StrictArgTypes; }): …`: Shared docgen-service recipe for the ArgTypes and Controls blocks behind `docgenServer` | `[AST:code/addons/docs/src/blocks/blocks/argTypesShared.ts:L52]` |
+| `useDocgenServiceRows` | function | `export function useDocgenServiceRows({ componentId, storyId, parameters, initialArgs, customArgTypes, }: { componentId: string; storyId?: string; parameters?: Parameters; initialArgs?: Args; customArgTypes?: StrictArgTypes; }): { rows: DocgenServiceRows \| null; isInitialLoading: boolean }`: Shared docgen-service recipe for the ArgTypes and Controls blocks behind `docgenServer` | `[AST:code/addons/docs/src/blocks/blocks/argTypesShared.ts:L52]` |
 
 ## `code/addons/docs/src/blocks/blocks/use-query-subscription.ts`
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `useQuerySubscription` | function | `export function useQuerySubscription<TInput, TOutput>( cacheKey: string, query: Query<TInput, TOutput>, input: TInput ): QueryState<TOutput>; \| export function useQuerySubscription<TInput, TOutput, TSelected>( cacheKey: string, …`: React 16/17-safe subscription to a single open-service query, shared by the preview-side docs hooks | `[AST:code/addons/docs/src/blocks/blocks/use-query-subscription.ts:L28]` |
+| `useQuerySubscription` | function | `export function useQuerySubscription<TInput, TOutput>( cacheKey: string, query: Query<TInput, TOutput>, input: TInput ): QueryState<TOutput>; \| export function useQuerySubscription<TInput, TOutput, TSelected>( cacheKey: string, query: Query<TInput, TOutput>, input: TInput, selector: (value: TOutput) => TSelected ): QueryState<TSelected>; \| export function useQuerySubscription<TInput, TOutput, TSelected>( cacheKey: string, query: Query<TInput, TOutput>, input: TInput, selector?: (value: TOutput) => TSelected ): QueryState<TOutput \| TSelected>`: React 16/17-safe subscription to a single open-service query, shared by the preview-side docs hooks | `[AST:code/addons/docs/src/blocks/blocks/use-query-subscription.ts:L28]` |
 
 ## `code/addons/docs/src/blocks/blocks/use-service-docgen.ts`
 
@@ -124,9 +124,9 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `TableWrapper` | const | `const TableWrapper = styled.table(({ theme, compact, inAddonPanel, inTabPanel }) =>` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L22]` |
-| `ArgsTableError` | enum | `export enum ArgsTableError { NO_COMPONENT = 'No component found.', ARGS_UNSUPPORTED = 'Args unsupported. See Args documentation for your framework.', NOT_A_STORY_COMPONENT = 'No docs found for this component on this page. Import …` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L194]` |
-| `ArgsTableOptionProps` | interface | `ArgsTableOptionProps { children?: React.ReactNode; updateArgs?: (args: Args) => void; resetArgs?: (argNames?: string[]) => void; compact?: boolean; inAddonPanel?: boolean; inTabPanel?: boolean; initialExpandedArgs?: boolean; isL …` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L211]` |
+| `TableWrapper` | const | `const TableWrapper = styled.table<{ compact?: boolean; inAddonPanel?: boolean; inTabPanel?: boolean; isLoading?: boolean; }>(({ theme, compact, inAddonPanel, inTabPanel }) =>` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L22]` |
+| `ArgsTableError` | enum | `` export enum ArgsTableError { NO_COMPONENT = 'No component found.', ARGS_UNSUPPORTED = 'Args unsupported. See Args documentation for your framework.', NOT_A_STORY_COMPONENT = 'No docs found for this component on this page. Import the story file whose meta.component is this component, or pass `of={ComponentStories}`.', } `` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L194]` |
+| `ArgsTableOptionProps` | interface | `ArgsTableOptionProps { children?: React.ReactNode; updateArgs?: (args: Args) => void; resetArgs?: (argNames?: string[]) => void; compact?: boolean; inAddonPanel?: boolean; inTabPanel?: boolean; initialExpandedArgs?: boolean; isLoading?: boolean; sort?: SortType; storyId?: string; controlsId?: string; docsLang?: string; }` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L211]` |
 | `ArgsTableLoadingProps` | interface | `ArgsTableLoadingProps { isLoading: boolean; }` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L235]` |
 | `ArgsTableProps` | type | `ArgsTableProps = ArgsTableOptionProps & (ArgsTableDataProps \| ArgsTableErrorProps \| ArgsTableLoadingProps);` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/ArgsTable.tsx:L239]` |
 
@@ -168,7 +168,7 @@ An entry does export something under these names, so an import from that entry i
 | `PropType` | type | `PropType = PropSummaryValue;` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/types.ts:L29]` |
 | `PropDefaultValue` | type | `PropDefaultValue = PropSummaryValue;` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/types.ts:L30]` |
 | `TableAnnotation` | interface | `TableAnnotation { type: PropType; jsDocTags?: JsDocTags; defaultValue?: PropDefaultValue; category?: string; }` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/types.ts:L32]` |
-| `ArgType` | interface | `ArgType { name?: string; description?: string; if?: Conditional; table?: { category?: string; disable?: boolean; subcategory?: string; defaultValue?: { summary?: string \| undefined; detail?: string \| undefined; }; type?: { sum …` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/types.ts:L39]` |
+| `ArgType` | interface | `ArgType { name?: string; description?: string; if?: Conditional; table?: { category?: string; disable?: boolean; subcategory?: string; defaultValue?: { summary?: string \| undefined; detail?: string \| undefined; }; type?: { summary?: string \| undefined; detail?: string \| undefined; }; readonly?: boolean; [key: string]: any; }; [key: string]: any; }` | `[AST:code/addons/docs/src/blocks/components/ArgsTable/types.ts:L39]` |
 
 ## `code/addons/docs/src/blocks/components/BlockBackgroundStyles.tsx`
 
@@ -200,7 +200,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `PreviewProps` | type | `PreviewProps = PropsWithChildren<{ isLoading?: true; layout?: Layout; inline?: boolean; isColumn?: boolean; columns?: number; withSource?: SourceCodeProps & { isLoading?: boolean; error?: SourceError; warning?: string }; isExpanded?: boolean; withToolbar?: boolean; className?: string; additionalA …`, where `withSource` takes the `SourceProps` interface of `components/Source.tsx`, written out here, not the `Source` block's exported `SourceProps` of `doc-blocks.md` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L24]` `[AST:code/addons/docs/src/blocks/components/Source.tsx:L53]` |
+| `PreviewProps` | type | `PreviewProps = PropsWithChildren<{ isLoading?: true; layout?: Layout; inline?: boolean; isColumn?: boolean; columns?: number; withSource?: SourceCodeProps & { isLoading?: boolean; error?: SourceError; warning?: string }; isExpanded?: boolean; withToolbar?: boolean; className?: string; additionalActions?: ActionItem[]; onReloadStory?: () => void; }>;`, where `withSource` takes the `SourceProps` interface of `components/Source.tsx`, written out here, not the `Source` block's exported `SourceProps` of `doc-blocks.md` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L24]` `[AST:code/addons/docs/src/blocks/components/Source.tsx:L53]` |
 | `PreviewSkeleton` | function | `const PreviewSkeleton = () =>` | `[AST:code/addons/docs/src/blocks/components/Preview.tsx:L307]` |
 
 ## `code/addons/docs/src/blocks/components/SnippetWarning.tsx`
@@ -229,7 +229,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `TocParameters` | interface | `TocParameters { contentsSelector?: string; disable?: boolean; headingSelector?: string; ignoreSelector?: string; title?: ReactElement \| string \| null; unsafeTocbotOptions?: Omit<TocbotOptions, 'onClick' \| 'scrollEndCallback'> …` | `[AST:code/addons/docs/src/blocks/components/TableOfContents.tsx:L24]` |
+| `TocParameters` | interface | `TocParameters { contentsSelector?: string; disable?: boolean; headingSelector?: string; ignoreSelector?: string; title?: ReactElement \| string \| null; unsafeTocbotOptions?: Omit<TocbotOptions, 'onClick' \| 'scrollEndCallback'>; }` | `[AST:code/addons/docs/src/blocks/components/TableOfContents.tsx:L24]` |
 
 ## `code/addons/docs/src/blocks/components/Toolbar.tsx`
 
@@ -277,7 +277,7 @@ An entry does export something under these names, so an import from that entry i
 |---|---|---|---|
 | `HighlightParameters` | interface | `HighlightParameters { highlight?: { disable?: boolean; }; }` | `[AST:code/core/src/highlight/types.ts:L7]` |
 | `Highlight` | type | `Highlight = { id: string; priority: number; selectors: string[]; styles: Record<string, string>; hoverStyles?: Record<string, string>; focusStyles?: Record<string, string>; menu?: HighlightMenuItem[][]; };` | `[AST:code/core/src/highlight/types.ts:L75]` |
-| `Box` | type | `Box = { element: HTMLElement; id: Highlight['id']; selectors: Highlight['selectors']; styles: Highlight['styles']; hoverStyles?: Highlight['hoverStyles']; focusStyles?: Highlight['focusStyles']; menu?: Highlight['menu']; top: nu …` | `[AST:code/core/src/highlight/types.ts:L85]` |
+| `Box` | type | `Box = { element: HTMLElement; id: Highlight['id']; selectors: Highlight['selectors']; styles: Highlight['styles']; hoverStyles?: Highlight['hoverStyles']; focusStyles?: Highlight['focusStyles']; menu?: Highlight['menu']; top: number; left: number; width: number; height: number; };` | `[AST:code/core/src/highlight/types.ts:L85]` |
 
 ## `code/core/src/manager-api/modules/shortcuts.ts`
 
@@ -287,11 +287,11 @@ An entry does export something under these names, so an import from that entry i
 | `controlOrMetaKey` | function | `const controlOrMetaKey = () =>` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L26]` |
 | `keys` | function | `export function keys<O>(o: O)` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L28]` |
 | `SubState` | interface | `SubState { shortcuts: API_Shortcuts; }` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L32]` |
-| `SubAPI` | interface | `SubAPI { getShortcutKeys(): API_Shortcuts; getDefaultShortcuts(): API_Shortcuts \| API_AddonShortcutDefaults; getAddonsShortcuts(): API_AddonShortcuts; getAddonsShortcutLabels(): API_AddonShortcutLabels; getAddonsShortcutDefault …` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L36]` |
-| `API_Shortcuts` | interface | `API_Shortcuts { fullScreen: API_KeyCollection; togglePanel: API_KeyCollection; panelPosition: API_KeyCollection; toggleNav: API_KeyCollection; toolbar: API_KeyCollection; search: API_KeyCollection; focusNav: API_KeyCollection; f …` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L103]` |
+| `SubAPI` | interface | `SubAPI { getShortcutKeys(): API_Shortcuts; getDefaultShortcuts(): API_Shortcuts \| API_AddonShortcutDefaults; getAddonsShortcuts(): API_AddonShortcuts; getAddonsShortcutLabels(): API_AddonShortcutLabels; getAddonsShortcutDefaults(): API_AddonShortcutDefaults; setShortcuts( update: API_Shortcuts \| ((shortcuts: API_Shortcuts) => API_Shortcuts) ): Promise<API_Shortcuts>; setShortcut(action: API_Action, value: API_KeyCollection): Promise<API_KeyCollection>; setAddonShortcut(addon: string, shortcut: API_AddonShortcut): Promise<API_AddonShortcut>; restoreAllDefaultShortcuts(): Promise<API_Shortcuts>; restoreDefaultShortcut(action: API_Action): Promise<API_KeyCollection>; handleKeydownEvent(event: KeyboardEventLike): API_MatchableAction \| undefined; handleShortcutFeature(feature: API_MatchableAction, event: KeyboardEventLike): void; }` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L36]` |
+| `API_Shortcuts` | interface | `API_Shortcuts { fullScreen: API_KeyCollection; togglePanel: API_KeyCollection; panelPosition: API_KeyCollection; toggleNav: API_KeyCollection; toolbar: API_KeyCollection; search: API_KeyCollection; focusNav: API_KeyCollection; focusIframe: API_KeyCollection; focusPanel: API_KeyCollection; prevComponent: API_KeyCollection; nextComponent: API_KeyCollection; prevStory: API_KeyCollection; nextStory: API_KeyCollection; shortcutsPage: API_KeyCollection; aboutPage: API_KeyCollection; collapseAll: API_KeyCollection; expandAll: API_KeyCollection; remount: API_KeyCollection; openInEditor: API_KeyCollection; openInIsolation: API_KeyCollection; copyStoryLink: API_KeyCollection; goToPreviousLandmark: API_KeyCollection; goToNextLandmark: API_KeyCollection; contextMenu: API_KeyCollection; }` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L103]` |
 | `API_Action` | type | `API_Action = keyof API_Shortcuts;` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L132]` |
 | `API_MatchableAction` | type | `API_MatchableAction = API_Action \| (string & {});`: A built-in shortcut action, or the id of a shortcut that `setAddonShortcut` registers (`` `${addon}-${actionName}` ``) | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L139]` |
-| `defaultShortcuts` | const | `const defaultShortcuts: API_Shortcuts = Object.freeze({ fullScreen: ['alt', 'F'], togglePanel: ['alt', 'A'], panelPosition: ['alt', 'D'], toggleNav: ['alt', 'S'], toolbar: ['alt', 'T'], search: [controlOrMetaKey(), 'K'], focusNa …` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L152]` |
+| `defaultShortcuts` | const | `const defaultShortcuts: API_Shortcuts = Object.freeze({ fullScreen: ['alt', 'F'], togglePanel: ['alt', 'A'], panelPosition: ['alt', 'D'], toggleNav: ['alt', 'S'], toolbar: ['alt', 'T'], search: [controlOrMetaKey(), 'K'], focusNav: ['1'], focusIframe: ['2'], focusPanel: ['3'], prevComponent: ['alt', 'ArrowUp'], nextComponent: ['alt', 'ArrowDown'], prevStory: ['alt', 'ArrowLeft'], nextStory: ['alt', 'ArrowRight'], shortcutsPage: [controlOrMetaKey(), 'shift', ','], aboutPage: [controlOrMetaKey(), ','], collapseAll: [controlOrMetaKey(), 'shift', 'ArrowUp'], expandAll: [controlOrMetaKey(), 'shift', 'ArrowDown'], remount: ['alt', 'R'], openInEditor: ['alt', 'shift', 'E'], openInIsolation: ['alt', 'shift', 'I'], copyStoryLink: ['alt', 'shift', 'L'], goToPreviousLandmark: ['shift', 'F6'], goToNextLandmark: ['F6'], contextMenu: [controlOrMetaKey(), 'shift', 'U'], })` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L152]` |
 | `init` | function | `const init: ModuleFn = ({ store, fullAPI, provider }) =>` | `[AST:code/core/src/manager-api/modules/shortcuts.ts:L199]` |
 
 ## `code/core/src/preview-api/modules/addons/hooks.ts`
@@ -340,7 +340,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `getEmbedResizeViewport` | function | `const getEmbedResizeViewport = <TRenderer extends Renderer>( storyStore: StoryStore<TRenderer> \| undefined, render: StoryRender<TRenderer> \| undefined, reference: { width: number; height: number } ): ResolvedViewportDimensions …` | `[AST:code/core/src/preview-api/modules/preview-web/getEmbedResizeViewport.ts:L14]` |
+| `getEmbedResizeViewport` | function | `const getEmbedResizeViewport = <TRenderer extends Renderer>( storyStore: StoryStore<TRenderer> \| undefined, render: StoryRender<TRenderer> \| undefined, reference: { width: number; height: number } ): ResolvedViewportDimensions \| undefined =>` | `[AST:code/core/src/preview-api/modules/preview-web/getEmbedResizeViewport.ts:L14]` |
 
 ## `code/core/src/preview-api/modules/preview-web/index.ts`
 
@@ -448,7 +448,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `prepareContext` | function | `export function prepareContext< TRenderer extends Renderer, TContext extends Pick<StoryContext<TRenderer>, 'args' \| 'globals'> & { argTypes: StrictArgTypes; }, >( context: TContext ): TContext & Pick<StoryContext<TRenderer>, 'a …` | `[AST:code/core/src/preview-api/modules/store/csf/prepareStory.ts:L302]` |
+| `prepareContext` | function | `export function prepareContext< TRenderer extends Renderer, TContext extends Pick<StoryContext<TRenderer>, 'args' \| 'globals'> & { argTypes: StrictArgTypes; }, >( context: TContext ): TContext & Pick<StoryContext<TRenderer>, 'allArgs' \| 'argsByTarget' \| 'unmappedArgs'>` | `[AST:code/core/src/preview-api/modules/store/csf/prepareStory.ts:L302]` |
 
 ## `code/core/src/preview-api/modules/store/csf/processCSFFile.ts`
 
@@ -473,7 +473,7 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `BUILT_IN_FILTERS` | const | `const BUILT_IN_FILTERS = { _docs: (entry: API_PreparedIndexEntry, excluded?: boolean) => excluded ? entry.type !== 'docs' : entry.type === 'docs', _play: (entry: API_PreparedIndexEntry, excluded?: boolean) => excluded ? entry.ty …`: Built-in story filters that extend beyond simple tag inclusion/exclusion | `[AST:code/core/src/shared/constants/tags.ts:L33]` |
+| `BUILT_IN_FILTERS` | const | `const BUILT_IN_FILTERS = { _docs: (entry: API_PreparedIndexEntry, excluded?: boolean) => excluded ? entry.type !== 'docs' : entry.type === 'docs', _play: (entry: API_PreparedIndexEntry, excluded?: boolean) => excluded ? entry.type !== 'story' \|\| !entry.tags?.includes(Tag.PLAY_FN) : entry.type === 'story' && !!entry.tags?.includes(Tag.PLAY_FN), _test: (entry: API_PreparedIndexEntry, excluded?: boolean) => excluded ? entry.type !== 'story' \|\| entry.subtype !== 'test' : entry.type === 'story' && entry.subtype === 'test', }`: Built-in story filters that extend beyond simple tag inclusion/exclusion | `[AST:code/core/src/shared/constants/tags.ts:L33]` |
 | `USER_TAG_FILTER` | function | `const USER_TAG_FILTER = (tag: Tag) =>`: Logic to resolve whether a tag filters a given entry, based on whether the tag is excluded or included | `[AST:code/core/src/shared/constants/tags.ts:L50]` |
 
 ## `code/core/src/shared/story-index/sortStories.ts`
@@ -493,8 +493,8 @@ An entry does export something under these names, so an import from that entry i
 
 | Declaration | Kind | Signature | Source |
 |---|---|---|---|
-| `chromeDark` | const | `const chromeDark = { BASE_FONT_FAMILY: 'Menlo, monospace', BASE_FONT_SIZE: '11px', BASE_LINE_HEIGHT: 1.2, BASE_BACKGROUND_COLOR: 'rgb(36, 36, 36)', BASE_COLOR: 'rgb(213, 213, 213)', OBJECT_PREVIEW_ARRAY_MAX_PROPERTIES: 10, OBJEC …` | `[AST:code/core/src/theming/modules/syntax.ts:L12]` |
-| `chromeLight` | const | `const chromeLight = { BASE_FONT_FAMILY: 'Menlo, monospace', BASE_FONT_SIZE: '11px', BASE_LINE_HEIGHT: 1.2, BASE_BACKGROUND_COLOR: 'white', BASE_COLOR: 'black', OBJECT_PREVIEW_ARRAY_MAX_PROPERTIES: 10, OBJECT_PREVIEW_OBJECT_MAX_P …` | `[AST:code/core/src/theming/modules/syntax.ts:L59]` |
+| `chromeDark` | const | `const chromeDark = { BASE_FONT_FAMILY: 'Menlo, monospace', BASE_FONT_SIZE: '11px', BASE_LINE_HEIGHT: 1.2, BASE_BACKGROUND_COLOR: 'rgb(36, 36, 36)', BASE_COLOR: 'rgb(213, 213, 213)', OBJECT_PREVIEW_ARRAY_MAX_PROPERTIES: 10, OBJECT_PREVIEW_OBJECT_MAX_PROPERTIES: 5, OBJECT_NAME_COLOR: 'rgb(227, 110, 236)', OBJECT_VALUE_NULL_COLOR: 'rgb(127, 127, 127)', OBJECT_VALUE_UNDEFINED_COLOR: 'rgb(127, 127, 127)', OBJECT_VALUE_REGEXP_COLOR: 'rgb(233, 63, 59)', OBJECT_VALUE_STRING_COLOR: 'rgb(233, 63, 59)', OBJECT_VALUE_SYMBOL_COLOR: 'rgb(233, 63, 59)', OBJECT_VALUE_NUMBER_COLOR: 'hsl(252, 100%, 75%)', OBJECT_VALUE_BOOLEAN_COLOR: 'hsl(252, 100%, 75%)', OBJECT_VALUE_FUNCTION_PREFIX_COLOR: 'rgb(85, 106, 242)', HTML_TAG_COLOR: 'rgb(93, 176, 215)', HTML_TAGNAME_COLOR: 'rgb(93, 176, 215)', HTML_TAGNAME_TEXT_TRANSFORM: 'lowercase', HTML_ATTRIBUTE_NAME_COLOR: 'rgb(155, 187, 220)', HTML_ATTRIBUTE_VALUE_COLOR: 'rgb(242, 151, 102)', HTML_COMMENT_COLOR: 'rgb(137, 137, 137)', HTML_DOCTYPE_COLOR: 'rgb(192, 192, 192)', ARROW_COLOR: 'rgb(145, 145, 145)', ARROW_MARGIN_RIGHT: 3, ARROW_FONT_SIZE: 12, ARROW_ANIMATION_DURATION: '0', TREENODE_FONT_FAMILY: 'Menlo, monospace', TREENODE_FONT_SIZE: '11px', TREENODE_LINE_HEIGHT: 1.2, TREENODE_PADDING_LEFT: 12, TABLE_BORDER_COLOR: 'rgb(85, 85, 85)', TABLE_TH_BACKGROUND_COLOR: 'rgb(44, 44, 44)', TABLE_TH_HOVER_COLOR: 'rgb(48, 48, 48)', TABLE_SORT_ICON_COLOR: 'black', TABLE_DATA_BACKGROUND_IMAGE: 'linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(51, 139, 255, 0.0980392) 50%, rgba(51, 139, 255, 0.0980392))', TABLE_DATA_BACKGROUND_SIZE: '128px 32px', }` | `[AST:code/core/src/theming/modules/syntax.ts:L12]` |
+| `chromeLight` | const | `const chromeLight = { BASE_FONT_FAMILY: 'Menlo, monospace', BASE_FONT_SIZE: '11px', BASE_LINE_HEIGHT: 1.2, BASE_BACKGROUND_COLOR: 'white', BASE_COLOR: 'black', OBJECT_PREVIEW_ARRAY_MAX_PROPERTIES: 10, OBJECT_PREVIEW_OBJECT_MAX_PROPERTIES: 5, OBJECT_NAME_COLOR: 'rgb(136, 19, 145)', OBJECT_VALUE_NULL_COLOR: 'rgb(128, 128, 128)', OBJECT_VALUE_UNDEFINED_COLOR: 'rgb(128, 128, 128)', OBJECT_VALUE_REGEXP_COLOR: 'rgb(196, 26, 22)', OBJECT_VALUE_STRING_COLOR: 'rgb(196, 26, 22)', OBJECT_VALUE_SYMBOL_COLOR: 'rgb(196, 26, 22)', OBJECT_VALUE_NUMBER_COLOR: 'rgb(28, 0, 207)', OBJECT_VALUE_BOOLEAN_COLOR: 'rgb(28, 0, 207)', OBJECT_VALUE_FUNCTION_PREFIX_COLOR: 'rgb(13, 34, 170)', HTML_TAG_COLOR: 'rgb(168, 148, 166)', HTML_TAGNAME_COLOR: 'rgb(136, 18, 128)', HTML_TAGNAME_TEXT_TRANSFORM: 'lowercase', HTML_ATTRIBUTE_NAME_COLOR: 'rgb(153, 69, 0)', HTML_ATTRIBUTE_VALUE_COLOR: 'rgb(26, 26, 166)', HTML_COMMENT_COLOR: 'rgb(35, 110, 37)', HTML_DOCTYPE_COLOR: 'rgb(192, 192, 192)', ARROW_COLOR: '#6e6e6e', ARROW_MARGIN_RIGHT: 3, ARROW_FONT_SIZE: 12, ARROW_ANIMATION_DURATION: '0', TREENODE_FONT_FAMILY: 'Menlo, monospace', TREENODE_FONT_SIZE: '11px', TREENODE_LINE_HEIGHT: 1.2, TREENODE_PADDING_LEFT: 12, TABLE_BORDER_COLOR: '#aaa', TABLE_TH_BACKGROUND_COLOR: '#eee', TABLE_TH_HOVER_COLOR: 'hsla(0, 0%, 90%, 1)', TABLE_SORT_ICON_COLOR: '#6e6e6e', TABLE_DATA_BACKGROUND_IMAGE: 'linear-gradient(to bottom, white, white 50%, rgb(234, 243, 255) 50%, rgb(234, 243, 255))', TABLE_DATA_BACKGROUND_SIZE: '128px 32px', }` | `[AST:code/core/src/theming/modules/syntax.ts:L59]` |
 
 ## `code/core/src/theming/utils.ts`
 
