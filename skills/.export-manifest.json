@@ -2,7 +2,7 @@
   "schema_version": "2",
   "exports": {
     "oms-cocoindex": {
-      "active_version": "1.0.0",
+      "active_version": "1.4.0",
       "versions": {
         "0.3.37": {
           "ides": [
@@ -16,6 +16,13 @@
             "claude-code"
           ],
           "last_exported": "2026-12-16",
+          "status": "archived"
+        },
+        "1.4.0": {
+          "ides": [
+            "claude-code"
+          ],
+          "last_exported": "2026-12-19",
           "status": "active"
         }
       }
@@ -99,5 +106,5 @@
       }
     }
   },
-  "updated_at": "2026-12-18T13:09:31.100448+00:00"
+  "updated_at": "2026-12-19T02:11:30.060032+00:00"
 }
