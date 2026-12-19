@@ -65,6 +65,7 @@ Subcommands:
   metadata --metadata <metadata.json> --lists <file> --stats <file>
            --skill-md <SKILL.md> --version <version> --generation-date <iso>
            [--source-commit <sha>] [--source-ref <ref>] [--source-root <path>]
+           [--project-root <dir>]
            [--skf-root <dir>] [--extraction <file>] [--qmd-version <version>]
       The skill's metadata.json an update leaves (see "Metadata" below),
       written over --metadata through a temporary file and a rename.
@@ -318,6 +319,13 @@ Apply (update-skill write.md §3):
   T1-low when the entry has none it recognizes: the signature it keeps
   was not the runner's), never its export_type, params or return_type;
   one read by eye moves the line and file only.
+  An entry with an `extracted_signature` (see "gap-driven") compares by
+  it, in rename-candidates too. A MOVED_EXPORT keeps it with the by-eye
+  signature and its signature_source, and so do a MOVED file and a renamed
+  export whose fresh record still reads it (a part the runner reads as null
+  now as then is no difference, whatever a worker gives it). Any other
+  rewrite writes the record's signature, a null part removed, and drops the
+  key.
 
   Public-api skills (incremental only): a NEW_EXPORT or MODIFIED_EXPORT
   the map does not hold, an ADDED file's record and a MOVED file's record
@@ -351,7 +359,8 @@ Apply (update-skill write.md §3):
   gap-driven reads --reextract-records ({"mode": "gap-driven",
   "verification": [...], "files": [...]}) and --merge-records ({"exports":
   [{export_name, export_type, params, return_type}]}, merge's output for
-  an export no record covers). Each verification record names gap_id,
+  an export no record covers, and, with read_from_source, for one whose
+  record repeats the rejected text, below). Each verification record names gap_id,
   export_name, gap_category, severity, verification, in_map (the map holds
   an entry of that name), map_entry ({source_file, source_line} of the one
   entry the spot-check took, else null), source_citation, new_location,
@@ -463,7 +472,22 @@ Apply (update-skill write.md §3):
   MODIFIED_EXPORT the map holds, whose own params or return_type may be
   stale, a warning names the parts it keeps (none when it holds neither,
   as for an interface) and --export-details, where a by-eye read gives
-  them. An entry the
+  them. A --merge-records record with a read_from_source (`file:line`) is
+  the signature merge read there because the export's record repeats the
+  text the gap rejected, so that record cannot repair it: for a
+  MODIFIED_EXPORT of its name located at that file and line, or declared
+  there (its record's declaration_line), with a record, its params and
+  return_type (null for none) take the place of
+  the record's, as a source-read record's do (T1-low, below), while its
+  export_type stays the record's. One that says what the record says
+  changes nothing, and one no such export takes is not written, with a
+  warning. The entry then holds, as `extracted_signature`, the {params,
+  return_type} the recipe runner read (no key when the record was read by
+  eye): what skf-structural-diff.py compares, so a later update finds
+  no change while the declaration reads the same. Every other
+  signature a record writes drops that key; a MODIFIED_EXPORT whose record
+  only repeats it, with no new reading, changes no signature, as merge
+  kept the documentation. An entry the
   map holds keeps its confidence and
   extraction_method; when its own extraction_method is ast-grep or
   ast_bridge, it takes the signature_source of its record's labels (T1
@@ -487,7 +511,11 @@ Apply (update-skill write.md §3):
   (docs/authoritative/<path>, promoted-authoritative). A row whose
   source_file the map already holds is never added twice.
 
-  Last it sets the top-level source_commit and source_ref (when given)
+  Last it sets the top-level source_commit and source_ref (when given),
+  puts the source_repo, and the source_root of an older map, in the form
+  skf-source-root.py gives a recorded one (see "Metadata"; a source_repo
+  that named the folder --metadata-in records as source_root names
+  --source-root instead, when a local source moved there)
   and the update block, replacing an earlier update's values in place:
   last_update (--generation-date), update_type, test_report_run_id,
   files_changed (the manifest's files, in gap-driven mode the files of the
@@ -534,7 +562,15 @@ Metadata (update-skill write.md §3b):
   source_commit, source_ref and source_root when --source-commit,
   --source-ref or --source-root is given (an empty one sets null), else as
   they stand (--source-root: the local folder a run's --source-root
-  override read, load-baseline.md §6); exports, scripts and
+  override read, load-baseline.md §6), source_root, a local
+  source_repo (the one of upstream_files too) and the `file://` README of
+  a local source (doc_sources) always in the form skf-source-root.py gives
+  a recorded one (relative to --project-root inside it, else `~/...` under
+  the home folder of whoever runs the update); with --source-root, a
+  source_repo and a README URL that named the old folder name the new one.
+  Any other path stays absolute, such as one under another user's home
+  folder, and so does a document the brief lists: one warning names each
+  field that still holds one; exports, scripts and
   assets from --lists (apply's --lists-out), scripts or assets left out
   when its list is empty; confidence_distribution from --stats (the JSON
   skf-render-metadata-stats.py writes with -o), and stats: the stats
@@ -576,8 +612,8 @@ Metadata (update-skill write.md §3b):
   --lists' scripts or assets, a --generation-date of another form, an
   --extraction that is not a JSON object, a file it cannot read, a
   --skill-md with no frontmatter description or a blank one, and a
-  skf-render-quick-metadata.py or skf-description-guard.py beside it that
-  cannot be loaded.
+  skf-render-quick-metadata.py, skf-description-guard.py or
+  skf-source-root.py beside it that cannot be loaded.
 
   Summary on stdout: {"status": "written", "map": <-o>, "entries":
   {"added", "updated", "removed"}, "not_public": [{name, file}],
@@ -1460,10 +1496,21 @@ def _params(value) -> tuple | None:
     return tuple(out)
 
 
+def _as_extracted(entry: dict) -> dict:
+    """The entry as the recipe runner's record wrote it: its extracted_signature's params and return_type (a null one
+    removed) in place of the ones merge read by eye, and without that key. The entry itself when it has none."""
+    read = entry.get(EXTRACTED)
+    if not isinstance(read, dict):
+        return entry
+    parts = {part: read.get(part) for part in ("params", "return_type")}
+    return {k: v for k, v in {**entry, **parts}.items() if k != EXTRACTED and (k not in parts or v is not None)}
+
+
 def _signature(record: dict, legacy: bool = False) -> tuple:
     """(export_type, params, return_type) of an export record, the parts a signature compares. With legacy (a map
     older than skf-structural-diff.py's SIGNATURE_FORMAT), both in the older shape its legacy_shape gives, so an
     export the map holds compares with today's runner record of it."""
+    record = _as_extracted(record)
     kind = record.get("export_type", record.get("type"))
     params = _params(record.get("params", record.get("parameters")))
     ret = record.get("return_type")
@@ -1740,6 +1787,9 @@ UPDATE_BLOCK_KEYS = ("last_update", "update_type", "test_report_run_id", "files_
                      "confidence_tier", "manual_sections_preserved")
 # The parts of a signature a gap-driven repair writes from a verification record, else from merge's records.
 SIGNATURE_PARTS = ("export_type", "params", "return_type")
+# An entry's key for the {params, return_type} the recipe runner read at its line, beside the ones a gap-driven repair
+# took from merge's reading of the source; skf-structural-diff.py compares that. Gone once a record signs the entry.
+EXTRACTED = "extracted_signature"
 
 
 def _labels(method: object, node: object) -> dict:
@@ -1866,14 +1916,29 @@ class _Fresh:
         drops an `async` key the fresh record does not give; else () and the entry keeps the one it has."""
         return ("async",) if self.runner.get((name, path)) is not None else ()
 
+    def still_reads(self, entry: dict, name: str, path: str) -> bool:
+        """Whether the export's record still reads the extracted_signature the entry holds, so its by-eye signature
+        stays. A part that key holds as null is no difference while the runner reads none, whatever a worker read."""
+        kept, record, runner = entry.get(EXTRACTED), self.record(name, path), self.runner.get((name, path)) or {}
+        if not isinstance(kept, dict) or record is None:
+            return False
+        unread = {part: None for part in ("params", "return_type")
+                  if kept.get(part) is None and runner.get(part) is None}
+        return _signature({**record, **unread})[1:] == _signature(kept)[1:]
+
+
+def _unsigned(record: dict) -> dict:
+    """The record without its signature: the entry it rewrites keeps its own, by-eye one."""
+    return {k: v for k, v in record.items() if k not in ("params", "return_type", "signature_source")}
+
 
 def _without_none(fields: dict, keep: tuple = ()) -> dict:
     return {k: v for k, v in fields.items() if v is not None or k in keep}
 
 
 # a provenance entry's keys, in create-skill's order
-_ENTRY_KEYS = ("export_name", "reexported_as", "export_type", "source_library", "params", "return_type", "async",
-               "source_file", "source_line", "confidence", "extraction_method", "ast_node_type", "signature_source")
+_ENTRY_KEYS = ("export_name", "reexported_as", "export_type", "source_library", "params", "return_type", EXTRACTED,
+               "async", "source_file", "source_line", "confidence", "extraction_method", "ast_node_type", "signature_source")
 # the keys of a docs-only record that apply reads or sets: every other key the record gives goes onto its entry
 _DOCS_RECORD_KEYS = frozenset(("name", "export_name", "type", "export_type", "params", "parameters", "return_type",
                                "url", "source_file", "source_library", "confidence", "signature_source"))
@@ -2011,9 +2076,10 @@ class _Map:
         if entry.get("source_file"):
             self.touched_files.add(_norm_path(entry["source_file"]))
 
-    def update(self, index: int, fields: dict, drop: tuple = ()) -> None:
+    def update(self, index: int, fields: dict, drop: tuple = (), signed: bool = False) -> None:
+        """Rewrite an entry; `signed` when `fields` gives its signature from a record, which ends a by-eye one."""
         before = self.doc["entries"][index]
-        after = _rewrite(before, fields, drop)
+        after = _rewrite(_as_extracted(before) if signed else before, fields, drop)
         if after != before:
             self.doc["entries"][index] = after
             self.updated.append(_name_of(after))
@@ -2066,7 +2132,8 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
             if add and not off_surface(name, path):
                 pmap.add(_new_entry(record, pmap.library_for(path, name, old=old)))
             return
-        pmap.update(index, _without_none(record, keep=("ast_node_type",)), drop=fresh.async_drop(name, path))
+        pmap.update(index, _without_none(record, keep=("ast_node_type",)), drop=fresh.async_drop(name, path),
+                    signed=True)
 
     for item in per_file:
         status, path = item.get("status"), _norm_path(item.get("file_path"))
@@ -2085,6 +2152,10 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
                 carried = old_entries.get(name)
                 if carried is None and off_surface(name, key_path):
                     continue
+                if carried and fresh.still_reads(carried, name, key_path):
+                    record = _unsigned(record)  # the by-eye signature stays, as SKILL.md's does
+                elif carried:
+                    carried = _as_extracted(carried)
                 entry = _rewrite(carried, _without_none(record, keep=("ast_node_type",)),
                                  fresh.async_drop(name, key_path)) if carried \
                     else _new_entry(record, pmap.library_for(key_path, name, old=old))
@@ -2117,8 +2188,10 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
                             fields["ast_node_type"] = record["ast_node_type"]
                         entry = pmap.doc["entries"][index]
                         # its signature_source only when the record holds each signature part the entry does
-                        if all(record.get(part) is not None for part in ("params", "return_type")
-                               if entry.get(part) is not None):
+                        if EXTRACTED in entry:
+                            pass  # the signature it keeps is merge's, so is its signature_source
+                        elif all(record.get(part) is not None for part in ("params", "return_type")
+                                 if entry.get(part) is not None):
                             fields["signature_source"] = record["signature_source"]
                         elif _tier(entry.get("signature_source")) is None:
                             # the signature it keeps was read by eye: set that, or the backfill would derive T1
@@ -2140,9 +2213,11 @@ def _apply_normal(pmap: _Map, manifest: dict | None, categories: dict | None, fr
         if index is None:
             continue
         fields = {"export_name": new_name, "source_file": path}
+        # merge only swaps the name in SKILL.md, so a by-eye signature the record still stands for stays here too
+        stays = fresh.still_reads(pmap.doc["entries"][index], new_name, path)
         if record is not None:
-            fields.update(_without_none(record, keep=("ast_node_type",)))
-        pmap.update(index, fields)
+            fields.update(_without_none(_unsigned(record) if stays else record, keep=("ast_node_type",)))
+        pmap.update(index, fields, signed=record is not None and not stays)
     files = len(per_file)
     total = manifest.get("total_export_changes") if isinstance(manifest, dict) else None
     return files, total if isinstance(total, int) else 0
@@ -2211,9 +2286,14 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
     signature_source the repair changes goes to `relabeled`."""
     verification = [r for r in records.get("verification") or [] if isinstance(r, dict) and _name_of(r)]
     reextracted = _Fresh(records.get("files") or [], None, None)
-    merged = {}
+    merged: dict[str, dict] = {}
+    readings: dict[tuple, dict] = {}  # merge's by-eye signatures, by the export's name, file and line
     for record in _exports_of(merge_records, "--merge-records file") if merge_records is not None else []:
-        if _name_of(record):
+        if not _name_of(record):
+            continue
+        if record.get("read_from_source") is not None:
+            readings.setdefault((_name_of(record), *_location(record["read_from_source"])), record)
+        else:
             merged.setdefault(_name_of(record), record)
 
     def in_map(r: dict) -> bool:
@@ -2243,10 +2323,12 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
         entry = pmap.doc["entries"][index]
         drop: tuple = ()
         method = r.get("extraction_method")
-        if r.get("gap_category") in ("NEW_EXPORT", "MODIFIED_EXPORT") and method is not None \
-                and r.get("reachability") != "internal-unreachable":
+        signed = r.get("gap_category") in ("NEW_EXPORT", "MODIFIED_EXPORT") and method is not None \
+            and r.get("reachability") != "internal-unreachable"
+        if signed:
+            entry = _as_extracted(entry)
             parts, gone = signature(r, held=True)
-            fields = {**fields, **parts}
+            fields = {**fields, **parts, **({EXTRACTED: r[EXTRACTED]} if r.get(EXTRACTED) else {})}
             drop = tuple(part for part in gone if entry.get(part) is not None)
             # the signature the entry keeps is partly its own: so is its signature_source
             own = any(part not in parts and part not in gone and entry.get(part) is not None
@@ -2272,15 +2354,18 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
                     relabeled.append({"name": _name_of(entry), "file": path, "from": old, "to": new})
                     warnings.append(f"provenance: {_name_of(entry)} in {path}: signature_source {old} relabeled "
                                     f"{new}, from the {method} record of its signature")
-        pmap.update(index, fields, drop)
+        pmap.update(index, fields, drop, signed)
 
     note = _drift_note(drift)
 
     def why(r: dict) -> str:
-        """The cause of an `unknown` outcome its record gives, `<unknown_reason>: <words>`, else ''."""
+        """The cause of an `unknown` outcome its record gives, `<unknown_reason>: <words>`, else ''. A class member
+        with no definition line may have one the check did not count, because it is seen in another class."""
         reason = r.get("unknown_reason")
-        return f"{reason}: {UNKNOWN_REASONS[reason]}" if r.get("verification") == "unknown" \
-            and reason in UNKNOWN_REASONS else ""
+        if r.get("verification") != "unknown" or reason not in UNKNOWN_REASONS:
+            return ""
+        other = reason == "no-definition" and "." in (_name_of(r) or "")
+        return f"{reason}: {UNKNOWN_REASONS[reason]}{MEMBER_LINE if other else ''}"
 
     def unchecked(r: dict) -> str | None:
         """The warning for an export the map holds that its spot-check could not locate, which stays unchanged: a
@@ -2371,6 +2456,52 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
         return (f"{head} {covers} (its scope.include or scope.exclude), then re-run update-skill; otherwise re-run "
                 "Test Skill, since the test compared a declaration the skill does not cover")
 
+    taken: set[tuple] = set()
+
+    def by_eye(r: dict) -> dict:
+        """The record with the signature merge read at its line or its declaration's (`read_from_source`), for a
+        MODIFIED_EXPORT whose record repeats the text the gap rejected: that params and return_type (null for none;
+        one merge leaves out stays the record's), as a source-read record's, with the recipe runner's own under
+        `extracted_signature`. The record itself for any other, or when both say the same. With no reading, one that
+        repeats what its map entry holds under that key signs nothing: an earlier repair put it aside, and merge kept
+        the documentation."""
+        outcome = r.get("verification")
+        fresh = r if r.get("extraction_method") is not None else None
+        where = r.get("new_location") if outcome in ("moved", "re-extracted") \
+            else r.get("map_entry") or r.get("source_citation")
+        path, line = _location(where)
+        own = r
+        if outcome == "re-extracted":
+            fresh = reextracted.record(_name_of(r), path) if path else None
+            own = reextracted.worker.get((_name_of(r), path)) or {}
+        key, declared = (_name_of(r), path, line), _line_of(own.get("declaration_line"))
+        if key not in readings and declared is not None:  # a local `export { ... }` list item, located at the list
+            key = (_name_of(r), path, declared)
+        if r.get("gap_category") != "MODIFIED_EXPORT" or fresh is None:
+            return r
+        if key not in readings:
+            held = r.get("map_entry")
+            index = pmap.find(_name_of(r), *_location(held), reexport=True) if held else None
+            entry = pmap.doc["entries"][index] if index is not None else {}
+            aside = EXTRACTED in entry and _signature(entry)[1:] == _signature(fresh)[1:]
+            return {**r, "extraction_method": None} if aside else r
+        read = readings[key]
+        taken.add(key)
+        parts = {part: read.get(part, fresh.get(part)) for part in ("params", "return_type")}
+        if _signature(parts) == _signature({part: fresh.get(part) for part in parts}):
+            return r  # the source says what the record says: its labels stand
+        # a list item's parts are read now: none is left for signature() to keep as unread
+        unread = None if all(part in read for part in parts) else r.get("declaration_line")
+        ran = _labels(fresh["extraction_method"], None)["signature_source"] == "T1"  # a by-eye record: no runner's
+        return {**r, **parts, "extraction_method": "source-read", "declaration_line": unread,
+                EXTRACTED: {part: fresh.get(part) for part in parts} if ran else None}
+
+    verification = [by_eye(r) for r in verification]
+    for name, path, line in (key for key in readings if key not in taken):
+        warnings.append(f"provenance: {name}: merge read its signature at {_where(path, line) or 'no file:line'}, where "
+                        f"this repair located no MODIFIED_EXPORT of that name with a record of it; not written, so "
+                        f"compare the map entry's params and return_type with the documentation by hand")
+
     blocking = [{"export_name": _name_of(r), "severity": r.get("severity")} for r in verification
                 if r.get("verification") == "unknown" and not in_map(r) and not scoped_out(r)
                 and r.get("gap_category") in ("NEW_EXPORT", "MODIFIED_EXPORT") and _blocking(r.get("severity"))]
@@ -2402,6 +2533,10 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
             if record is None:
                 warnings.append(f"provenance: {name}: re-extracted, but no record of it in the run's files")
                 continue
+            if r.get("extraction_method") is not None:  # by_eye: the declaration's labels stay, its signature's go
+                record = {**record, "params": r.get("params"), "return_type": r.get("return_type"),
+                          EXTRACTED: r.get(EXTRACTED),
+                          "signature_source": _labels(r["extraction_method"], None)["signature_source"]}
             local = (reextracted.worker.get((name, path)) or {}).get("local")
             if isinstance(local, str) and local and local != name:
                 # matched by the public name a re-export gives it: the entry keeps its declared name
@@ -2410,7 +2545,7 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
             if existing is None:
                 pmap.add(_new_entry(record, pmap.library_for(path, name)))
             else:
-                pmap.update(existing, _without_none(record, keep=("ast_node_type",)))
+                pmap.update(existing, _without_none(record, keep=("ast_node_type",)), signed=True)
         elif outcome in ("verified", "moved") and not in_map(r) and category in ("NEW_EXPORT", "MODIFIED_EXPORT"):
             if r.get("reachability") == "internal-unreachable":
                 continue
@@ -2422,7 +2557,7 @@ def _apply_gap_driven(pmap: _Map, records: dict, merge_records: dict | None, dri
             pinned_keys.add((name, path))
             # the signature its record gives, else merge's; the source-read labels whatever the record's tool
             pmap.add(_new_entry(_without_none({
-                "export_name": name, **signature(r)[0],
+                "export_name": name, **signature(r)[0], EXTRACTED: r.get(EXTRACTED),
                 "source_file": path, "source_line": line, **_labels("source-read", None)},
                 keep=("ast_node_type",)), pmap.library_for(path, name)))
         elif outcome == "unknown" and not in_map(r) and category in ("NEW_EXPORT", "MODIFIED_EXPORT") \
@@ -2661,7 +2796,7 @@ def apply_update(*, update_type: str, provenance: dict | None, skill_name: str, 
                  generation_date: str, test_report_run_id: str | None, confidence_tier: str,
                  manual_sections_preserved: int, source_commit: str | None = None,
                  source_ref: str | None = None, drift: tuple | None = None,
-                 metadata: dict | None = None) -> tuple[dict, dict]:
+                 metadata: dict | None = None, project_root: str | Path | None = None) -> tuple[dict, dict]:
     """(new map, summary) of one update (see "Apply" in the module docstring). With `metadata` (the skill's
     metadata.json), the summary's `lists` holds the exports[], scripts[] and assets[] it takes after the update.
 
@@ -2694,7 +2829,7 @@ def apply_update(*, update_type: str, provenance: dict | None, skill_name: str, 
                 if index is None:
                     pmap.add(_new_entry(record, pmap.library_for(path, name)))
                 else:
-                    pmap.update(index, _without_none(record, keep=("ast_node_type",)))
+                    pmap.update(index, _without_none(record, keep=("ast_node_type",)), signed=True)
             files = len({path for _name, path in fresh.all_keys()})
             exports = len(fresh.all_keys())
         else:
@@ -2726,6 +2861,8 @@ def apply_update(*, update_type: str, provenance: dict | None, skill_name: str, 
     for key, value in (("source_commit", source_commit), ("source_ref", source_ref)):
         if value is not None:
             doc[key] = value or None
+    _record_source_paths(doc, project_root, (metadata or {}).get("source_root"), source_root)
+    warnings += _absolute_path_warning("provenance", [(key, doc.get(key)) for key in ("source_root", "source_repo")])
     block = {
         "last_update": generation_date,
         "update_type": update_type,
@@ -2848,7 +2985,7 @@ def update_metadata(metadata: object, lists: object, stats: object, *, version: 
                     source_root: str | None = None,
                     skf_version: str | None = None, skf_root: str | Path | None = None,
                     ast_grep_version: str | None = None, qmd_version: str | None = None,
-                    description: str | None = None) -> tuple[dict, dict]:
+                    description: str | None = None, project_root: str | Path | None = None) -> tuple[dict, dict]:
     """(the metadata.json an update leaves, {"dropped_stats": [...], "warnings": [...]}) (see "Metadata" in the
     module docstring). `description` is the merged SKILL.md's, as _skill_description reads it; None keeps the one
     metadata.json holds. Raises ValueError."""
@@ -2879,6 +3016,21 @@ def update_metadata(metadata: object, lists: object, stats: object, *, version: 
     for key, value in (("source_commit", source_commit), ("source_ref", source_ref), ("source_root", source_root)):
         if value is not None:
             out[key] = value or None
+    old_root = metadata.get("source_root")
+    _record_source_paths(out, project_root, old_root, source_root)
+    paths = [(key, out.get(key)) for key in ("source_root", "source_repo")]
+    if isinstance(out.get("upstream_files"), dict):  # the license step, which writes it, does not run under an override
+        out["upstream_files"] = dict(out["upstream_files"])
+        _record_source_paths(out["upstream_files"], project_root, old_root, source_root)
+        paths.append(("upstream_files.source_repo", out["upstream_files"].get("source_repo")))
+    if isinstance(out.get("doc_sources"), list):
+        # a document of the brief (`brief_doc_urls`) keeps the URL the skill cites and the next comparison reads
+        out["doc_sources"] = [
+            {**entry, "url": _source_root().record(
+                _source_root().moved(entry.get("url"), old_root, source_root, project_root, files=True), project_root)}
+            if isinstance(entry, dict) and entry.get("detected_via") == "readme_always" else entry
+            for entry in out["doc_sources"]]
+        paths += [("doc_sources[].url", entry.get("url")) for entry in out["doc_sources"] if isinstance(entry, dict)]
     out["exports"] = lists["exports"]
     for kind in ("scripts", "assets"):
         if lists[kind]:
@@ -2890,7 +3042,7 @@ def update_metadata(metadata: object, lists: object, stats: object, *, version: 
         ast_grep_version=ast_grep_version, qmd_version=qmd_version)
     old_stats = metadata.get("stats") if isinstance(metadata.get("stats"), dict) else {}
     out["stats"], dropped, stats_warnings = stats_after(old_stats, stats["stats"], metadata.get("scope_type"))
-    warnings += stats_warnings
+    warnings += stats_warnings + _absolute_path_warning("metadata", paths)
     out["confidence_distribution"] = stats["confidence_distribution"]
     return out, {"dropped_stats": dropped, "warnings": warnings}
 
@@ -3110,6 +3262,8 @@ UNKNOWN_REASONS = {
     "outside-scope": "the brief's scope leaves out a file the gap cites or its Remediation names, so the export is "
                      "not read there",
 }
+# What the no-definition words add for a class member (`App.close`): the file may hold a `close` that is not its own.
+MEMBER_LINE = ", which count for a member only a line its own class, or one that class extends, is seen to declare"
 # A cited-elsewhere entry's citation_check when the brief's scope leaves the cited file out, so no check ran there.
 OUTSIDE_SCOPE_CHECK = "not run: the brief's scope leaves it out"
 # The fix for a file the brief's scope leaves out that the skill covers: an include may miss it, or an exclude take it.
@@ -3976,60 +4130,70 @@ def _metadata_in(path: str | None) -> dict | None:
     return metadata
 
 
-_QUICK_METADATA = None
+_BESIDE: dict = {}
+
+
+def _beside(filename: str, need: str):
+    """A helper of this folder, loaded once as skf-extraction-inventory.py loads it, so create-skill and update-skill
+    write a field one way. Raises ValueError, one line, when it cannot be loaded or has no `need`."""
+    if filename not in _BESIDE:
+        path = Path(__file__).resolve().parent / filename
+        cannot = f"cannot load {path.name} beside {Path(__file__).name}"
+        if not path.is_file():
+            raise ValueError(f"{cannot}: it is missing; {SETUP_REMEDY}")
+        spec = importlib.util.spec_from_file_location(path.stem.replace("-", "_"), path)
+        if spec is None or spec.loader is None:
+            raise ValueError(f"{cannot}: {SETUP_REMEDY}")
+        module = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(module)
+        except (ImportError, SyntaxError, OSError) as exc:
+            raise ValueError(f"{cannot} ({type(exc).__name__}: {' '.join(str(exc).split())}): "
+                             f"{SETUP_REMEDY}") from exc
+        if not callable(getattr(module, need, None)):
+            raise ValueError(f"{cannot}: it has no {need}; {SETUP_REMEDY}")
+        _BESIDE[filename] = module
+    return _BESIDE[filename]
 
 
 def _quick_metadata():
-    """skf-render-quick-metadata.py, loaded once from this folder as skf-extraction-inventory.py loads it: its
-    probe_skf_version reads the installed SKF's version, so create-skill and update-skill read it one way. Raises
-    ValueError, one line, when it cannot be loaded."""
-    global _QUICK_METADATA
-    if _QUICK_METADATA is None:
-        path = Path(__file__).resolve().parent / "skf-render-quick-metadata.py"
-        cannot = f"cannot load {path.name} beside {Path(__file__).name}"
-        if not path.is_file():
-            raise ValueError(f"{cannot}: it is missing; {SETUP_REMEDY}")
-        spec = importlib.util.spec_from_file_location("skf_render_quick_metadata", path)
-        if spec is None or spec.loader is None:
-            raise ValueError(f"{cannot}: {SETUP_REMEDY}")
-        module = importlib.util.module_from_spec(spec)
-        try:
-            spec.loader.exec_module(module)
-        except (ImportError, SyntaxError, OSError) as exc:
-            raise ValueError(f"{cannot} ({type(exc).__name__}: {' '.join(str(exc).split())}): "
-                             f"{SETUP_REMEDY}") from exc
-        if not callable(getattr(module, "probe_skf_version", None)):
-            raise ValueError(f"{cannot}: it has no probe_skf_version; {SETUP_REMEDY}")
-        _QUICK_METADATA = module
-    return _QUICK_METADATA
-
-
-_DESCRIPTION_GUARD = None
+    """skf-render-quick-metadata.py: its probe_skf_version reads the installed SKF's version."""
+    return _beside("skf-render-quick-metadata.py", "probe_skf_version")
 
 
 def _description_guard():
-    """skf-description-guard.py, loaded once from this folder as skf-extraction-inventory.py loads it: its
-    read_description reads a SKILL.md's frontmatter description, so create-skill and update-skill read it one way.
-    Raises ValueError, one line, when it cannot be loaded."""
-    global _DESCRIPTION_GUARD
-    if _DESCRIPTION_GUARD is None:
-        path = Path(__file__).resolve().parent / "skf-description-guard.py"
-        cannot = f"cannot load {path.name} beside {Path(__file__).name}"
-        if not path.is_file():
-            raise ValueError(f"{cannot}: it is missing; {SETUP_REMEDY}")
-        spec = importlib.util.spec_from_file_location("skf_description_guard", path)
-        if spec is None or spec.loader is None:
-            raise ValueError(f"{cannot}: {SETUP_REMEDY}")
-        module = importlib.util.module_from_spec(spec)
-        try:
-            spec.loader.exec_module(module)
-        except (ImportError, SyntaxError, OSError) as exc:
-            raise ValueError(f"{cannot} ({type(exc).__name__}: {' '.join(str(exc).split())}): "
-                             f"{SETUP_REMEDY}") from exc
-        if not callable(getattr(module, "read_description", None)):
-            raise ValueError(f"{cannot}: it has no read_description; {SETUP_REMEDY}")
-        _DESCRIPTION_GUARD = module
-    return _DESCRIPTION_GUARD
+    """skf-description-guard.py: its read_description reads a SKILL.md's frontmatter description."""
+    return _beside("skf-description-guard.py", "read_description")
+
+
+def _source_root():
+    """skf-source-root.py: its record* functions write the form of a recorded source path."""
+    return _beside("skf-source-root.py", "record_repo")
+
+
+def _record_source_paths(doc: dict, project_root: str | Path | None, old=None, new=None) -> None:
+    """Put the source_root and source_repo `doc` holds (metadata.json or the provenance map) in the recorded form.
+    With `new`, the folder this run read, a source_repo that named `old` (metadata.json's source_root) names it, and
+    so does the source_root beside it: a local source that moved. A repository names no folder, so it stays."""
+    try:
+        if new and "source_repo" in doc:
+            there = _source_root().moved(doc["source_repo"], old, new, project_root)
+            if there != doc["source_repo"]:
+                doc.update({"source_repo": there, **({"source_root": str(new)} if "source_root" in doc else {})})
+        for key, write in (("source_root", _source_root().record), ("source_repo", _source_root().record_repo)):
+            if key in doc:
+                doc[key] = write(doc[key], project_root)
+    except ImportError as exc:
+        raise ValueError(f"{exc}; {SETUP_REMEDY}") from exc
+
+
+def _absolute_path_warning(written: str, paths: list[tuple]) -> list[str]:
+    """The one warning that names each field of `paths`, (name, value) pairs, that still holds an absolute path."""
+    held = list(dict.fromkeys(name for name, value in paths for item in (value if isinstance(value, list) else [value])
+                              if _source_root().is_absolute(item)))
+    return [f"{written}: {', '.join(held)} still hold{'s' if len(held) == 1 else ''} an absolute path, which names a "
+            f"folder of one machine: SKF shortens only a path inside the project or under the home folder of whoever "
+            f"runs the update, and a document the brief lists keeps its URL"] if held else []
 
 
 def _skill_description(path: str) -> str:
@@ -4077,7 +4241,7 @@ def _cmd_metadata(args: argparse.Namespace) -> int:
             generation_date=args.generation_date, source_commit=args.source_commit, source_ref=args.source_ref,
             source_root=args.source_root, skf_version=skf_version, skf_root=args.skf_root,
             ast_grep_version=_runner_ast_grep(args.extraction), qmd_version=args.qmd_version,
-            description=_skill_description(args.skill_md))
+            description=_skill_description(args.skill_md), project_root=args.project_root)
         _write_json_atomic(target, metadata)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -4125,6 +4289,7 @@ def _cmd_apply(args: argparse.Namespace) -> int:
             source_ref=args.source_ref,
             drift=(args.drift_head, args.drift_pinned) if args.drift_head else None,
             metadata=_metadata_in(args.metadata_in),
+            project_root=args.project_root,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -4344,11 +4509,14 @@ def _build_parser() -> argparse.ArgumentParser:
     p_apply.add_argument("--extraction", metavar="FILE", help="the recipe runner's output")
     p_apply.add_argument("--export-details", metavar="FILE", help="the workers' export details")
     p_apply.add_argument("--reextract-records", metavar="FILE", help="step 3's records")
-    p_apply.add_argument("--merge-records", metavar="FILE", help="merge's records of the exports no fresh record holds")
+    p_apply.add_argument("--merge-records", metavar="FILE",
+                         help="merge's records of the exports no fresh record holds or whose record it read again")
     p_apply.add_argument("--file-compare", metavar="FILE", help="skf-hash-content.py compare output")
     p_apply.add_argument("--new-files", metavar="FILE", help="skf-new-file-diff.py output")
     p_apply.add_argument("--promoted-docs", metavar="FILE", help="the documents step 2 promoted, with their hashes")
-    p_apply.add_argument("--source-root", metavar="DIR", help="the source tree: the new files' hashes")
+    p_apply.add_argument("--source-root", metavar="DIR",
+                         help="the source tree: the new files' hashes, and the folder the map's source_repo names "
+                              "after a local source moved")
     p_apply.add_argument("--skill-name", required=True, help="the skill name: source_library of a new entry")
     p_apply.add_argument("--generation-date", required=True, help="last_update: the generation_date written")
     p_apply.add_argument("--test-report-run-id", default=None, help="the run id of the test report applied")
@@ -4400,6 +4568,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_meta.add_argument("--source-root", default=None,
                         help="the local source folder a --source-root override named, which later runs read (an "
                              "empty one: null)")
+    for writer in (p_apply, p_meta):
+        writer.add_argument("--project-root", metavar="DIR", default=".",
+                            help="the project root: a source path inside it is recorded relative to it "
+                                 "(default: the current folder)")
     p_meta.add_argument("--skf-root", metavar="DIR",
                         help="the installed SKF ({project-root}/_bmad/skf): tool_versions.skf, from its package.json "
                              "or VERSION file")

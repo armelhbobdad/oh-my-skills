@@ -205,7 +205,9 @@ documentation errors a Deep-tier judge returns.
              denominator set coverage-check section 2b picked) whose kind is
              a type kind (TYPE_KINDS: interface, type alias, enum and class,
              with a Rust struct counted as a class and a trait as an
-             interface) and documented types those the inventory documents;
+             interface) and documented types those the inventory documents,
+             one documented under another name of the only value a CommonJS
+             module exports (`extraction.otherNames`) included;
              a name the stale-scope guard restored (#913) or the extraction
              recorded with no kind, such as an extraction gap (#1020), whose
              kind the provenance map does not give is left out and named in
@@ -465,7 +467,9 @@ Inputs, all files in the run folder:
                Accuracy leave out each name of the --surface it holds no
                check for, one the surface gained after the plan (the
                provenance-fold rerun rebuilds surface.json), which no judge
-               compared
+               compared, and keep each name it holds a check of that the
+               rebuilt surface lost, which its judge did compare, graded at
+               the lines the plan gives, never the rebuilt surface's
   --source-root  score only: the local source tree the judges read (a
                drifted workspace included), where an annotation-contradicted
                mismatch's `evidence_line` is checked in its file
@@ -509,6 +513,12 @@ score write their result to that file and print only its summary):
           "overSurface": true when --surface was given, so each name
           with a documented signature in its universe has a check or a
           `notCompared` entry (false for the fallback scan's maps),
+          "declarations": [{"name", "file", "line"}] (only over a surface
+          whose `denominator.rebuild` says surface.json is written again:
+          each export record and, with "internal": true, each internal
+          declaration of a file a check names, its own, its candidates'
+          or its bound forms', where score grades a name the rebuilt
+          surface lost; one line each with --output),
           "documentedSignatures": {...}, "documentedAlternatives": {name:
           [{...}], for each name with alternatives}}
          or, with --output, the summary {"compared": N, "files": the
@@ -800,6 +810,13 @@ def load_inventory(path: str) -> list[dict]:
     return [e for e in data["exports"] if isinstance(e, dict)]
 
 
+def load_other_names(path: str) -> tuple[dict[str, list[str]] | None, list[str]]:
+    """A surface's `extraction.otherNames` and its `members`, None and none for one that comes from no CommonJS."""
+    extraction = _read_json(path, "--surface").get("extraction")
+    extraction = extraction if isinstance(extraction, dict) else {}
+    return extraction.get("otherNames"), extraction.get("members") or []
+
+
 def load_surface(path: str, surface_set: str) -> tuple[list[str], list[dict], list[str]]:
     """(the chosen name set, every surface export record, the `all` set)."""
     data = _read_json(path, "--surface")
@@ -918,6 +935,26 @@ def load_plan_over_surface(path: str) -> bool:
     no such key, which an older plan is."""
     data = _read_json(path, "--plan")
     return isinstance(data, dict) and data.get("overSurface") is True
+
+
+def load_plan_declarations(path: str) -> list[dict]:
+    """[{"name", "file", "line"}] of the surface plan was built over: its
+    `declarations` (an internal one with `internal` true), else (a surface
+    not marked for a rebuild, an older plan) each check's line and its
+    candidates', which leave out a name the skill does not document."""
+    data = _read_json(path, "--plan")
+    data = data if isinstance(data, dict) else {}
+    if isinstance(data.get("declarations"), list):
+        return [d for d in data["declarations"] if isinstance(d, dict)]
+    found = []
+    for group in data.get("files") if isinstance(data.get("files"), list) else []:
+        checks = group.get("checks") if isinstance(group, dict) else None
+        for check in (c for c in (checks if isinstance(checks, list) else []) if isinstance(c, dict)):
+            candidates = check.get("candidates") if isinstance(check.get("candidates"), list) else []
+            found += [{"name": check.get("name"), "file": at.get("file"), "line": at.get("line")}
+                      for at in ({"file": group.get("file"), "line": check.get("line")}, *candidates)
+                      if isinstance(at, dict)]
+    return found
 
 
 def load_plan_not_compared(path: str) -> set[str]:
@@ -1723,7 +1760,8 @@ def batches(files: list[dict]) -> list[dict]:
 
 
 def plan(inventory: list[dict], names: list[str] | None, exports: list[dict], skill_dir: str | None = None,
-         others: list[dict] | None = None, internal: list[dict] | None = None, doc_errors: bool = False) -> dict:
+         others: list[dict] | None = None, internal: list[dict] | None = None, doc_errors: bool = False,
+         rebuild: bool = False) -> dict:
     """The comparisons over the signature universe of `names` (the `all`
     set), `exports` and `internal` (the surface's `internalDeclarations`);
     none without a surface (`names` None). A name's records are its
@@ -1752,7 +1790,11 @@ def plan(inventory: list[dict], names: list[str] | None, exports: list[dict], sk
     `doc_errors` (a Deep-tier plan, #1084) each check also carries the
     skill's import lines of its name and its entries' documented members,
     and a documented name with no compared form but with either gets a
-    check of its own, which `compared` never counts (_add_doc_checks)."""
+    check of its own, which `compared` never counts (_add_doc_checks). With
+    `rebuild` (the surface says it is written again before score reads it)
+    the plan lists where each of its records and internal declarations is,
+    as `declarations`, the internal ones marked: those in a file a check
+    names, where its judge reads."""
     forms = _forms_and_places(inventory)
     spots = _places_by_name(inventory)
     shared = _shared_places(inventory)
@@ -1815,6 +1857,10 @@ def plan(inventory: list[dict], names: list[str] | None, exports: list[dict], sk
     # The fallback scan's judges compare the names its files export: a method there would count as matching unjudged.
     named_forms = {name: [fields for fields, _ in fs] for name, fs in forms.items() if name not in methods}
     groups = [{"file": f, "checks": checks} for f, checks in sorted(files.items())]
+    # The files a check is graded at: its own, its candidates' and its bound forms' (a pair's two declarations).
+    places = [c for checks in files.values() for check in checks for c in (check.get("candidates") or [])
+              + [at for b in check.get("bound") or [] for at in (b, *(b.get("candidates") or []))]]
+    read = {_path(f) for f in files} | {_path(_record_file(at)) for at in places}
     return {
         "compared": compared,
         "files": groups,
@@ -1822,6 +1868,10 @@ def plan(inventory: list[dict], names: list[str] | None, exports: list[dict], sk
         "notCompared": not_compared,
         # Built over a surface: each name it could compare has a check or a `notCompared` entry (score's unplanned).
         "overSurface": names is not None,
+        # Where score grades a name the rebuilt surface lost: no check holds an undocumented neighbour's line.
+        **({"declarations": [{"name": r.get("name"), "file": _record_file(r), "line": r.get("line"), **mark}
+                             for found, mark in ((exports, {}), (internal or [], {"internal": True})) for r in found
+                             if _path(_record_file(r)) in read]} if rebuild else {}),
         "documentedSignatures": {name: fs[0] for name, fs in named_forms.items()},
         # The fallback scan's alternatives: a name's form n is its nth entry here, as in a check's `alternatives`.
         "documentedAlternatives": {name: fs[1:] for name, fs in named_forms.items() if len(fs) > 1},
@@ -2100,14 +2150,20 @@ def _next_declaration(exports: list[dict], file: str, line: int) -> int | None:
 
 def _source_lines(source_root: str, file: str) -> list[str] | None:
     """The lines of `file` under `source_root`, None when it is no readable
-    file there (a path that leaves the root included)."""
+    file there (a path that leaves the root included). A line ends at a
+    newline, as for the runner: str.splitlines() also ends one at a form
+    feed or a U+2028. Only a file with no newline at all ends its lines at
+    `\\r`."""
     root = Path(source_root).resolve()
     path = (root / file).resolve()
     try:
         path.relative_to(root)
-        return path.read_bytes().decode("utf-8-sig", errors="replace").splitlines()
+        text = path.read_bytes().decode("utf-8-sig", errors="replace")
     except (ValueError, OSError):
         return None
+    text = text.replace("\r\n", "\n")
+    lines = text.split("\n" if "\n" in text else "\r")
+    return lines if lines[-1] else lines[:-1]
 
 
 def _after_parens(text: str, start: int) -> int:
@@ -2925,13 +2981,15 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
           source_root: str | None = None, planned: dict[str, list[dict]] | None = None,
           bound: dict[str, dict[int, dict]] | None = None, not_compared: set[str] | None = None,
           internal: list[dict] | None = None, doc_places: dict[str, set[tuple[str, int]]] | None = None,
-          over_surface: bool = False) -> dict:
+          over_surface: bool = False, declarations: list[dict] | None = None,
+          other_names: tuple[dict[str, list[str]] | None, list[str]] = (None, [])) -> dict:
     """The two categories: Signature Accuracy over the signature universe of
     `names` (the `all` set), `exports` and `internal` (the surface's
     `internalDeclarations`, a name's records when `exports` holds none, as
     in plan, so the files offered and a declaration's line read them), Type
     Coverage over `type_names` when given, else over `names`, by the kinds
-    `exports` gives. A fallback scan's exports_found join the
+    `exports` gives, a name documented under one of its `other_names` (the
+    surface's `extraction.otherNames`, with its `members`) included. A fallback scan's exports_found join the
     universe, and `names` when no `type_names` is given. `offered` (read
     from --plan) names the files the plan offered each check at;
     `source_root` (--source-root) is the local tree an
@@ -2965,8 +3023,13 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
     was built over a surface), a name that is no method's and that the plan
     holds no check for was not on that surface (the provenance-fold rerun
     rebuilt surface.json after it), so no judge read it: it is left out
-    too, named in a warning of its own. So is a name whose check is at no
-    file and whose bound forms are all unrecorded declarations, unless a
+    too, named in a warning of its own. One the plan holds a check of that the
+    rebuilt surface lacks stays compared, as a method's does: its judge
+    compared it, so its mismatch is a gap, its declaration and the next one
+    read from `declarations` (load_plan_declarations), never from the
+    rebuilt surface, whose lines are the map's. Left out too is a name whose
+    check is at no file and whose bound forms are all unrecorded
+    declarations, unless a
     result reports a mismatch of it or lists it in `unrecorded` at a bound
     file (_found_unrecorded): its judge had nothing else to compare with, so
     without either it compared nothing. Each result's
@@ -2985,9 +3048,9 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
     # The declarations a line is located among: the surface's records, its internal declarations, and each one a form
     # is bound to (an other declaration only through a binding).
     # An unrecorded one (_unrecorded_place) is not: its line is the enclosing declaration's, not its own.
-    located = exports + (internal or []) + [{"name": name, "file": at["file"], "line": at["line"]}
-                                            for name, forms in bound.items() for at in forms.values()
-                                            if not at.get("unrecorded")]
+    bound_at = [{"name": name, "file": at["file"], "line": at["line"]}
+                for name, forms in bound.items() for at in forms.values() if not at.get("unrecorded")]
+    located = exports + (internal or []) + bound_at
     # A fallback scan reports its own names and types.
     fallback_types = {n for r in results for n in r.get("types_found") or []}
     surface = set(names) | {n for r in results for n in r.get("exports_found") or []}
@@ -2999,6 +3062,15 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
     compared = ((surface | signature_universe(names, exports, internal)) & (set(forms) - set(methods))
                 | {key for key, (owner, _) in methods.items()
                    if (key in held if held is not None else bool(records.get(owner)))})
+    # The fold can also rebuild the surface without a name the plan checked: its judge compared it, so it stays, at the
+    # lines the plan gives. The rebuilt surface's are the map's: one inside its body would fail a correct skill.
+    kept: set[str] = set()
+    if over_surface and offered is not None:
+        kept = (set(offered) & set(forms)) - set(methods) - compared
+        compared |= kept
+        planned_at = _records_or_internal([d for d in declarations or [] if not d.get("internal")],
+                                          [d for d in declarations or [] if d.get("internal")])
+        records.update({name: planned_at.get(name, []) for name in kept})
     warnings = []
     for name in sorted(set(forms) & set(planned or {})):
         if planned[name] != forms[name]:
@@ -3149,8 +3221,9 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
             fact = None
             if difference == CONTRADICTED:
                 at_line = line if at is not None else _declaration_line(records, name, file, line)
+                around = (declarations or []) + bound_at if name in kept else located
                 fact = contradiction_fact(entry, form, file, at_line,
-                                          _next_declaration(located, file, at_line), source_root)
+                                          _next_declaration(around, file, at_line), source_root)
                 warning = (f"{file}:{at_line}: the mismatch for `{name}` is tagged {CONTRADICTED}, but {fact}: "
                            "graded as an untagged mismatch (Critical)")
                 if fact is not None and warning not in warnings:
@@ -3219,7 +3292,8 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
     # it, never lowering the score. A per-file name outside its result's types_found is no type.
     kindless = sorted(n for n in pool - fallback_types if kind_of(n) is None
                       and any(r.get("origin") in ("restored", "extraction") for r in by_name.get(n, [])))
-    documented_types = types & documented
+    covered = set(_inventory().counted_names(inventory, *other_names, pool).values())
+    documented_types = types & covered
     if types:
         type_coverage = round2(len(documented_types) / len(types) * 100)
     else:
@@ -3256,7 +3330,7 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
         "typeCoverage": type_coverage,
         "documentedTypes": len(documented_types),
         "totalTypes": len(types),
-        "missingTypes": sorted(types - documented),
+        "missingTypes": sorted(types - covered),
         "mismatches": mismatches,
         "gapRecords": [_form_gap_record(m, key[3], forms[m["name"]]) for key, m in kept] + doc_records,
         "warnings": warnings,
@@ -3272,23 +3346,31 @@ def score(inventory: list[dict], names: list[str], exports: list[dict], results:
 def _write_json(path: str, payload) -> None:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes((json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+    text = json.dumps(payload, indent=2, ensure_ascii=False)
+    if isinstance(payload, dict) and payload.get("declarations"):
+        # The step opens the plan, so each of its declarations takes one line. No string holds the raw newline.
+        rows = ",\n".join("    " + json.dumps(d, ensure_ascii=False) for d in payload["declarations"])
+        text = json.dumps({**payload, "declarations": None}, indent=2, ensure_ascii=False).replace(
+            '\n  "declarations": null', f'\n  "declarations": [\n{rows}\n  ]', 1)
+    target.write_bytes((text + "\n").encode("utf-8"))
 
 
 def _cmd_plan(args: argparse.Namespace) -> tuple[dict, int]:
     inventory = load_inventory(args.inventory)
-    names, exports, others, internal = (None, [], [], [])
+    names, exports, others, internal, rebuild = (None, [], [], [], False)
     if args.surface is not None:
         _, exports, names = load_surface(args.surface, args.surface_set)
         others = load_other_declarations(args.surface)
         internal = load_internal_declarations(args.surface)
+        denominator = _read_json(args.surface, "--surface").get("denominator")
+        rebuild = isinstance(denominator, dict) and bool(denominator.get("rebuild"))
     if args.skill_dir is not None:
         if not args.skill_dir.strip():
             raise InputError("--skill-dir is empty: pass the skill package (the folder that holds SKILL.md)")
         _read_text(str(Path(args.skill_dir) / "SKILL.md"), "--skill-dir")
     elif args.doc_errors:
         raise InputError("--doc-errors needs --skill-dir: pass the skill package whose import lines the checks carry")
-    out = plan(inventory, names, exports, args.skill_dir, others, internal, args.doc_errors)
+    out = plan(inventory, names, exports, args.skill_dir, others, internal, args.doc_errors, rebuild)
     if args.output:
         _write_json(args.output, out)
         # The step reads the plan from the file, so stdout gives only its counts and the path (#1018).
@@ -3318,9 +3400,10 @@ def _cmd_score(args: argparse.Namespace) -> tuple[dict, int]:
     not_compared = load_plan_not_compared(args.plan) if args.plan is not None else None
     doc_places = load_plan_doc_places(args.plan) if args.plan is not None else None
     over_surface = load_plan_over_surface(args.plan) if args.plan is not None else False
+    declarations = load_plan_declarations(args.plan) if args.plan is not None else None
     out = score(inventory, names, exports, results, None if args.surface_set == "all" else chosen, offered,
                 args.source_root, planned, bound, not_compared, load_internal_declarations(args.surface), doc_places,
-                over_surface)
+                over_surface, declarations, load_other_names(args.surface))
     if args.output:
         _write_json(args.output, out)
     if args.gaps_output:

@@ -100,7 +100,7 @@ uv run {validateInventoryScript} --input "{run_dir}/inventory-response.txt" --sk
 
 ### 1b. Cross-Check Split-Body Consistency
 
-Only when the validated inventory's `references` is non-empty. Each `cross_check_mismatches` entry is a High `split-body-mismatch` gap. §5b records it titled `Split-body mismatch: {export} ({reference_file})`, with its `export` and its Source at the side the source contradicts (`{reference_file}` when no source settles it): update-skill makes the edits its remediation names, reading no source. An entry for two references the body does not settle is titled `Split-body mismatch: {export} ({other_file}, {reference_file})`.
+Only when the validated inventory's `references` is non-empty. Each `cross_check_mismatches` entry is a High `split-body-mismatch` gap. §5b records it titled `Split-body mismatch: {export} ({reference_file})`, with its `export` and its Source at the side the source contradicts (else `{reference_file}`, docs-only runs aside): update-skill makes the edits its remediation names, reading no source. An entry for two references the body does not settle is titled `Split-body mismatch: {export} ({other_file}, {reference_file})`.
 
 ### 2. Analyze Source Code (Tier-Dependent)
 
@@ -176,7 +176,7 @@ uv run {coverageInputsScript} metadata --metadata "{resolved_skill_package}/meta
 - **A stack skill** (`branch` `stack`): `coverage-inputs.json` `stack.denominator`. Its own barrel is empty by design, and its `[from skill: …]` citations never make it docs-only. **If `stack.denominator` is 0**: HALT (`halt_reason: "indeterminate-surface"`, phase `coverage-check:denominator`) with `Error: stack composition surface empty: {skill_name} cites no contracts, libraries, or integration pairs, so Export Coverage is undefined. Verify the stack was compiled from at least one constituent skill.` Do not write the Coverage Analysis section; this is an indeterminate state, not a FAIL.
 - **A docs-only skill**: the `docsOnly` branch, over the inventory.
 
-**Numerator ground truth.** A declared count equal to the denominator (`stats.exports_documented == stats.effective_denominator`, the inflation signature) may be padded to a tautological 100%. A declared name is `verified` only when the validated inventory gives it an entry and the skill's text writes it: one the skill writes only where the inventory contract gives it none (such as a mention in running text, a bullet list or a description cell, a type position in another name's signature, a sentence saying the skill does not cover it, a local import alias, a name it says the source does not export, a form marked removed or from an earlier version) is `absent`. A name a module path qualifies has the entry of its last segment (`cognee.add` that of `add`), and one the provenance map types `module` or `package`, which the inventory has no kind for, is `verified` when the text writes it. Run it on every source-based skill (without the signature it reports `skipped`):
+**Numerator ground truth.** A declared count equal to the denominator (`stats.exports_documented == stats.effective_denominator`, the inflation signature) may be padded. A declared name is `verified` only when the validated inventory gives it an entry and the skill's text writes it: one the skill writes only where the inventory contract gives it none (such as a mention in running text, a bullet list or a description cell, a type position in another name's signature, a sentence saying the skill does not cover it, a local import alias, a name it says the source does not export, a form marked removed or from an earlier version) is `absent`. A name a module path qualifies has the entry of its last segment (`cognee.add` that of `add`), and one the provenance map types `module` or `package`, which the inventory lists only as a `constant`, or not at all, is `verified` when the text writes it. Run it on every source-based skill (without the signature it reports `skipped`):
 
 ```bash
 uv run {numeratorVerifyScript} --inputs "{run_dir}/coverage-inputs.json" --skill-dir "{resolved_skill_package}" --inventory "{run_dir}/inventory.json" --output "{run_dir}/numerator.json"
@@ -195,9 +195,10 @@ Export Coverage is undefined, and scoring would yield a vacuous PASS. Fix one of
   - Set `scope.include` in the brief to point at the package's entry point(s)
   - Add `[EXT:]` citations if this is actually a docs-only skill
   - Verify the skill's source_root / source_ref resolve to the intended tree
+{each `surface-choice.json` `notes` entry}
 ```
 
-Do not write the Coverage Analysis section or attach a score: this is an indeterminate state, not a FAIL. **If `docs_only_mode == true` and the validated inventory documents no item:** HALT the same way with "docs-only skill declares zero items: no API surface to test. Document at least one item in SKILL.md, or build the skill from source."
+Write no Coverage Analysis section and no score: this is an indeterminate state, not a FAIL. **If `docs_only_mode == true` and the validated inventory documents no item:** HALT the same way with "docs-only skill declares zero items: no API surface to test. Document at least one item in SKILL.md, or build the skill from source."
 
 **Score the signatures** (Forge, Forge+ and Deep tier at State 1, once §2 compared them; never for a stack or a reference app, whose signatures §2 does not compare, so no `signatures.json` or `signature-gaps.json` is written for one). Give `{scoreSignaturesScript}` `denominator.surfaceSet` as `--surface-set`. Give it one `--results` per batch, in batch order (the fallback scan's `per-file-<n>.txt`, else the `signatures-<n>.txt`), and `--source-root` whenever the source is local (State 1, Forge tier or above), under a drift override too, since the judges read that tree:
 
@@ -205,7 +206,7 @@ Do not write the Coverage Analysis section or attach a score: this is an indeter
 uv run {scoreSignaturesScript} score --inventory "{run_dir}/inventory.json" --surface "{run_dir}/surface.json" --surface-set <set> --plan "{run_dir}/signature-plan.json" [--source-root "{source_path}"] --results "{run_dir}/signatures-<n>.txt" --output "{run_dir}/signatures.json" --gaps-output "{run_dir}/signature-gaps.json"
 ```
 
-It grades each mismatch of a compared name by facts it checks, never a `difference` alone, into `signature-gaps.json`, which §5b appends to the ledger. A bound form's mismatch is recorded at its bound declaration or its `candidates` one the judge names (the least severe), another file in `warnings`; a bound declaration joins no name, set or count. A name the plan holds no check for, one the provenance-fold rerun added to `surface.json` after §2 planned, is left out of Signature Accuracy, since no judge read it. §5's render lists its `warnings`.
+It grades each mismatch of a compared name by facts it checks, never a `difference` alone, into `signature-gaps.json`, which §5b appends to the ledger. A bound form's mismatch is recorded at its bound declaration or its `candidates` one the judge names (the least severe), another file in `warnings`; a bound declaration joins no name, set or count. A name the plan holds no check for, one the provenance-fold rerun added to `surface.json` after §2 planned, is left out of Signature Accuracy, since no judge read it. One the rerun dropped stays in, its mismatch a gap. §5's render lists its `warnings`.
 
 ### 2c. Reconcile Documented vs Source Surface (Deterministic Intersection)
 

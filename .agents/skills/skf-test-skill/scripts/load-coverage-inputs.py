@@ -57,10 +57,10 @@ reading files and writing one JSON object:
                            singular or plural and bare or wrapped in `**`
                            or `__`, Export, Symbol, Function, Class,
                            Interface, Type, Hook, Component, Helper,
-                           Constant, Enum, API or Query, or is parts split
-                           at `/`, each read the same way, whose first is
-                           one of those words and each other one of them
-                           or Props, Params or Parameters
+                           Constant, Enum, API, Query or Declaration, or is
+                           parts split at `/`, each read the same way, whose
+                           first is one of those words and each other one of
+                           them or Props, Params or Parameters
                            (`Component / Props`, `Function/Type`; #1004).
                            A Name, Method, Prop, Param, Import or Subpath
                            table gives none, and so does a `Prop / Type`
@@ -256,9 +256,10 @@ reading files and writing one JSON object:
             with the declared names verify-declared-numerator.py looks up
             (the `exports[]` names, else the provenance named exports); the
             entry names the map types `module` or `package` (`moduleNames`),
-            which the inventory has no kind for, so that helper and the
-            stack branch look them up in the skill's text alone; and,
-            for a stack, its composition surface: the distinct provenance
+            which the inventory may list only as a `constant`, or not at
+            all, so that helper and the stack branch look them up in the
+            skill's text alone; and, for a stack, its composition surface:
+            the distinct provenance
             named exports when the map has entries, else each library and
             each integration pair (`{a} + {b}`, as the stack's Library Pair
             Integrations heading writes it), as reconcile-coverage.py's
@@ -571,7 +572,28 @@ holds, so the per-file scan has to run instead. A run keeps its exports
 whatever its status; `extraction.readByEye` lists the files to read by eye,
 at any status: each file the runner could not parse or decode (a
 `syntax-errors` or `not-utf8` file issue) and, on an `incomplete` run, each
-file a failed call names. `extraction.unread` lists the files nobody can
+file a failed call names. `extraction.commonjs`, there only when the runner
+read the names from CommonJS modules (its `--commonjs`), lists its warnings:
+that reading runs no code, so it may lack a name. `extraction.otherNames`,
+beside it, gives each function or class that is all a module exports, and each
+module's `default`, by the name the surface counts, with the other names it
+goes by: the code that requires the module names it. `extraction.members` lists
+the names of that module as members of it (`micromatch.isMatch`), less each one
+its file shows on its instances too: a method or field of the class body, a
+name set on `this`, `X.prototype.<name> =` or a key of `X.prototype = {...}`.
+A member the instances inherit or get in any other way (`Object.assign`,
+`Object.defineProperty`, another name for the prototype, a quoted key) is not
+seen and counts. `extraction.classMembers` lists the ones the file does show
+there, and the static ones of the class body: none counts as an export, and one
+the skill documents as a method needs no gap. `extraction.sourceRoot`,
+`packages` and `unresolved` (each module or subpath the runner could not
+follow) are what reconcile-coverage.py needs to look for a documented name in
+the whole source tree.
+reconcile-coverage.py and score-signatures.py count another name
+as the name the source gives the value, and a documented `method` as the
+export only when `members` has it; read-command-surface.py select stops a
+run whose names, counted so, and the skill's disagree.
+`extraction.unread` lists the files nobody can
 read (a `missing` or `unreadable` file issue); a `no-recipes` file, such as
 a stylesheet, holds nothing to read and is in neither list.
 
@@ -650,10 +672,13 @@ FLOOR_FORMS = ("table-row", "heading", "declaration")
 # The header words (lower case, singular or plural) of a table whose first column names exports: its first header
 # cell is one, or parts split at `/` whose first is one and each other one or a FLOOR_PROPS_HEADERS word, as
 # `Component / Props` is and `Prop / Type` and `Symbol / keyword` are not (_floor_table_header, #1004).
+# inventory-contract.md's definition of an export table lists the same words (a test holds the two lists together),
+# and adds two kinds of table a reader takes and the floor leaves out: Name beside a column that says what each
+# name is, and Command or Tool.
 FLOOR_TABLE_HEADERS = frozenset({
     "export", "exports", "symbol", "symbols", "function", "functions", "class", "classes", "interface", "interfaces",
     "type", "types", "hook", "hooks", "component", "components", "helper", "helpers", "constant", "constants",
-    "enum", "enums", "api", "apis", "query", "queries"})
+    "enum", "enums", "api", "apis", "query", "queries", "declaration", "declarations"})
 # The header words (as _header_label reads them, a partial label cut) of a floor table's column that writes the row's
 # signature (#888): its header is one, or has a part split at `/` that is one, as `Signature / Purpose` and
 # `Props / Signature` do (_signature_column, #1030); a header with any other text after the word, such as
@@ -1454,8 +1479,8 @@ def _library_name(lib) -> str | None:
     return None
 
 
-# The export_types a provenance map gives a module or a package, read case-insensitively: the inventory has no kind
-# for either (#1068), as skf-verify-provenance-completeness.py's NO_DEFINITION_EXPORT_TYPES finds no definition.
+# The export_types a provenance map gives a module or a package, read case-insensitively: the inventory may list
+# either only as a `constant`, or not at all (#1068), as skf-verify-provenance-completeness.py's NO_DEFINITION_EXPORT_TYPES finds no definition.
 MODULE_EXPORT_TYPES = ("module", "package")
 
 
@@ -1787,8 +1812,10 @@ UNREADABLE_ISSUES = frozenset({"missing", "unreadable"})
 
 def _extraction_summary(data: dict, language: str | None) -> dict:
     """The surface's `extraction` object: the runner's status and counts,
-    the files to read by eye, the files no one can read and the fallback
-    verdict."""
+    the files to read by eye, the files no one can read, the fallback
+    verdict and, when the runner read the names from CommonJS modules, its
+    warnings (`commonjs`), since such a reading may lack a name, and what a
+    search of the source tree for that name needs."""
     counts = data.get("counts") if isinstance(data.get("counts"), dict) else {}
     arms = data.get("arms") if isinstance(data.get("arms"), dict) else {}
     entry_points = data.get("entry_points") if isinstance(data.get("entry_points"), dict) else {}
@@ -1828,7 +1855,31 @@ def _extraction_summary(data: dict, language: str | None) -> dict:
         "readByEye": read_by_eye,
         "unread": unread,
         "fallback": {"needed": reason is not None, "reason": reason},
+        **({"commonjs": [w for w in data.get("warnings") or [] if isinstance(w, str)],
+            "otherNames": _other_names(data, entry_points),
+            **{key: sorted({m for e in entry_points.get("files") or [] if isinstance(e, dict)
+                            for m in e.get(listed) or []})
+               for key, listed in (("members", "members"), ("classMembers", "class_members"))},
+            "unresolved": sorted({str(u.get("subpath") or u.get("from")) for u in entry_points.get("unresolved") or []
+                                  if isinstance(u, dict)}),
+            "packages": sorted({str(e.get("package") or "") for e in entry_points.get("files") or []
+                                if isinstance(e, dict)}),
+            "sourceRoot": data.get("source_root")} if entry_points.get("commonjs") is True else {}),
     }
+
+
+def _other_names(data: dict, entry_points: dict) -> dict[str, list[str]]:
+    """{name: the other names it goes by} of each function or class that is all a CommonJS module exports, and of a
+    module's `default`. The code that requires the module names that value, so a skill may document it under any of
+    them, less one another export has."""
+    diff = data.get("entry_point_diff") if isinstance(data.get("entry_point_diff"), dict) else {}
+    public = [row for row in diff.get("public") or [] if isinstance(row, dict)]
+    rows, taken = [*public, *(diff.get("other_definitions") or [])], {row.get("name") for row in public}
+    files = [entry for entry in entry_points.get("files") or [] if isinstance(entry, dict)]
+    # a value declared out of the brief's scope has no row for its other names, only its entry point's `other_names`
+    return {name: sorted({row["local"] for row in rows if row.get("name") == name and row.get("local")}.union(
+                *(e.get("other_names") or [] for e in files if e.get("one_export") == name))
+                - taken) for name in sorted({entry.get("one_export") for entry in files} & taken)}
 
 
 NO_UMBRELLA = {"entries": [], "names": 0, "reexported": 0, "ratio": None, "umbrella": False}
