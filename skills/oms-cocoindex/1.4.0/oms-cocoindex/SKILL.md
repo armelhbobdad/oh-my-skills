@@ -226,12 +226,12 @@ Provenance: [SRC:python/cocoindex/_internal/stable_path.py:L9] [SRC:python/cocoi
 cocoindex [-V] [-e ENV_FILE] [-d APP_DIR] COMMAND ...
 
 cocoindex update APP_TARGET [-L] [--preview] [--select PATH]... [--full-reprocess] [--reset] [-f] [-q]
-cocoindex show [APP_TARGET] [STABLE_PATH] [--db PATH --app-name NAME] [--tree] [-l] [-r] [-p] [--target-states]
+cocoindex show [APP_TARGET] [STABLE_PATH] [--db PATH --app-name NAME] [--tree] [-l] [-r] [-p] [--fingerprints] [--target-states]
 cocoindex ls   [APP_TARGET] [--db PATH]
 cocoindex drop APP_TARGET [-f] [-q]
 cocoindex init [PROJECT_NAME] [--dir DIR]
-cocoindex auth sign-in  google-drive|google-docs [CLIENT_SECRETS]
-cocoindex auth sign-out google-drive|google-docs
+cocoindex auth sign-in  google-drive|google-docs [CLIENT_SECRETS] [--token-path PATH]
+cocoindex auth sign-out google-drive|google-docs [--token-path PATH]
 ```
 [AST:python/cocoindex/cli.py:L637] [AST:python/cocoindex/cli.py:L1184] [AST:python/cocoindex/cli.py:L754]
 

@@ -430,3 +430,58 @@ The full v0.3.37 evidence report is preserved at `forge-data/oms-cocoindex/0.3.3
 - Regenerated: false
 - Triggers fired: none
 - Notes: The version, the api names, the gotchas line and the section anchors are unchanged, so the snippet still holds.
+
+## Update Operation: 2026-12-19 (second)
+
+**Trigger:** user request of five corrections (REQ-1 to REQ-5), started with `--from-test-report` on test report 20261219T002622Z-d12740c2, whose gaps the operation above repaired; no gap of the report was applied here
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** e64f3d6b (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 3 (`_FunctionDecorator.__call__`, `TargetActionSink`, `use_state`), each verified at its provenance line
+
+### Merge Results
+- Exports updated: 3 (`_FunctionDecorator.__call__`: its citation in `references/component-api.md` and its provenance entry's params and return type; `TargetActionSink`: the class's bases and the return types of `from_fn` and `from_async_fn` in `references/target-state.md`; `use_state`: the implementation's signature in `references/component-api.md`)
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 3
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: resolved_count 0, files_scanned 0, signature_files_scanned 3, exports_matched 0, tier Deep
+
+### Repairs Applied
+- Structural fixes: REQ-4: SKILL.md CLI synopsis: add [--fingerprints] to `cocoindex show` and [--token-path PATH] to `cocoindex auth sign-in` and `auth sign-out`, as references/settings-cli.md gives them (SKILL.md:229)
+- Metadata patches: REQ-5: Set the four fields the update to 1.4.0 carried over from 1.0.0: `compatibility` "==1.4.0", `previous_version` "1.0.0", `previous_source_commit` "5fe4f37a526e51516655832ec9814e7ca24ade9a", `update_trigger` "drift report drift-report-20261218-225346.md (CRITICAL, 288 findings)"
+- Metadata patch outcomes: REQ-5: `compatibility` applied; `previous_version` applied; `previous_source_commit` applied; `update_trigger` applied
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (SKF Skill Check quality score 95/100, 0 errors, 1 warning, nothing fixed: `links.local_markdown_resolves` reads the code span `ContextKey[T](key, *, detect_change=False)` at SKILL.md:150 as a Markdown link, which is GAP-176, left as it is)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no source line, citation prefix or node kind needed a fix. Missing: none. Unverified: `CodeAst` at `python/cocoindex/ops/code.py:329`. Left as WARN: 29 orphaned entries outside `exports[]`, the same as in the operation above: `AnyCallable`, `App.drop`, `App.drop_blocking`, `App.update`, `App.update_blocking`, `AsyncCallable`, `ComponentMountHandle.ready`, `EnvironmentBuilder.provide`, `EnvironmentBuilder.provide_async_with`, `EnvironmentBuilder.provide_with`, `EnvironmentBuilder.set_exception_handler`, `LiveComponentOperator.delete`, `LiveComponentOperator.mark_ready`, `LiveComponentOperator.update`, `LiveComponentOperator.update_full`, `Settings.from_env`, `TargetActionSink.from_async_fn`, `TargetActionSink.from_fn`, `TargetHandler.reconcile`, `TargetStateProvider.attachment`, `TargetStateProvider.target_state`, `_FunctionDecorator.__call__`, `_FunctionDecorator.as_async`, `_load_app`, `cocoindex (package)`, `create_core_component_processor`, `fn_ret_deserializer`, `is_live_component_class`, `ops.text.RecursiveSplitter.split`. 678 of 1779 skill citations match a map entry)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 17 files)
+- Active link: active_symlink_update: ok (1.4.0)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: true
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The version, the api names, the gotchas line and the section anchors are unchanged, so the snippet still holds.

@@ -214,7 +214,7 @@ async with coco.runtime():
 
 ## @coco.fn
 
-`coco.fn` is a singleton instance of the private class `_FunctionDecorator`. It is the decorator `@coco.fn(...)` and carries the `as_async` variant. [SRC:python/cocoindex/_internal/function.py:L2445] · `__call__` [SRC:python/cocoindex/_internal/function.py:L146] (its implementation: [SRC:python/cocoindex/_internal/function.py:L2210]) · `as_async` [SRC:python/cocoindex/_internal/function.py:L2318] (its implementation: [SRC:python/cocoindex/_internal/function.py:L2361])
+`coco.fn` is a singleton instance of the private class `_FunctionDecorator`. It is the decorator `@coco.fn(...)` and carries the `as_async` variant. [SRC:python/cocoindex/_internal/function.py:L2445] · `__call__` [SRC:python/cocoindex/_internal/function.py:L2194] (its implementation: [SRC:python/cocoindex/_internal/function.py:L2210]) · `as_async` [SRC:python/cocoindex/_internal/function.py:L2318] (its implementation: [SRC:python/cocoindex/_internal/function.py:L2361])
 
 ```python
 # @coco.fn: preserves sync/async (sync fn -> SyncFunction, async fn -> AsyncFunction)
@@ -516,6 +516,7 @@ async def on_error(exc: BaseException, ctx: coco.ExceptionContext) -> None:
 def use_state(key: StableKey, initial_value: Any = None) -> StateHandle[Any]: ...
 @overload
 def use_state(key: StableKey, initial_value: _StateT | None = None, *, type_hint: type[_StateT]) -> StateHandle[_StateT]: ...
+def use_state(key: StableKey, initial_value: Any = None, *, type_hint: type[Any] | None = None) -> StateHandle[Any]: ...
 
 class StateHandle(Generic[_StateT]):
     @property

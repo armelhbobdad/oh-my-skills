@@ -39,19 +39,19 @@ class TargetReconcileOutput(Generic[ActionT, TrackingRecordT_co, OptChildHandler
 The sink is what changes the target backend.
 
 ```python
-class TargetActionSink(Generic[ActionT_contra]):
+class TargetActionSink(Generic[ActionT_contra, _DeprecatedChildHandlerT_co]):
     @staticmethod
     def from_fn(
         fn: TargetActionSinkFn[ActionT_contra],
         *,
         child_handler: ChildHandlerFn[ActionT_contra, TargetHandler[Any, Any, Any]] | None = None,
-    ) -> TargetActionSink[ActionT_contra]: ...
+    ) -> TargetActionSink[ActionT_contra, _DeprecatedChildHandlerT_co]: ...
     @staticmethod
     def from_async_fn(
         fn: AsyncTargetActionSinkFn[ActionT_contra],
         *,
         child_handler: ChildHandlerFn[ActionT_contra, TargetHandler[Any, Any, Any]] | None = None,
-    ) -> TargetActionSink[ActionT_contra]: ...
+    ) -> TargetActionSink[ActionT_contra, _DeprecatedChildHandlerT_co]: ...
 ```
 [AST:python/cocoindex/_internal/target_state.py:L228] · `from_fn` [SRC:python/cocoindex/_internal/target_state.py:L276] · `from_async_fn` [SRC:python/cocoindex/_internal/target_state.py:L314]
 

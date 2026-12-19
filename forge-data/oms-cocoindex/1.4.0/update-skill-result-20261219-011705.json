@@ -1,0 +1,58 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/component-api.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/target-state.md"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 5,
+    "files_modified": 6,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-19T01:17:05Z",
+  "run_id": "LmMzOF2T",
+  "headless_decisions": [],
+  "warnings": [
+    "rule-departure: .claude/skills/skf-update-skill/references/gap-driven.md:30 and .claude/skills/skf-update-skill/references/gap-spot-check.md:30 (\"Focus only on the gaps the report lists\"): the user asked for five corrections (REQ-1 to REQ-5) that test report d12740c2 does not list as gaps, and they replace the report's gaps as this run's input; no gap of the report was taken",
+    "rule-departure: .claude/skills/skf-update-skill/references/gap-driven.md:120 (\"Build the change manifest through {parseGapsHelper}, never by hand\") and :62-66 (its gaps are read from the report's ledger): change-manifest.json was written from the user's request, in the shape skf-parse-gaps.py translate writes, with an added origin key; its ids are REQ-n, not gap ids, and translate did not run",
+    "rule-departure: .claude/skills/skf-update-skill/references/gap-driven.md:30 (\"read no source file here\"): each declaration the user named was read in the pinned source before the manifest was written, because the user asked for each to be checked first; all five are as the user states them",
+    "rule-departure: .claude/skills/skf-update-skill/references/gap-spot-check.md:204 (params are read by eye for a function export the runner left null): remediation-details.json also gives the params of the class TargetActionSink, read at target_state.py:264 (its __init__). A null there makes apply remove the params its map entry holds, and the user asked for every other map entry to stay as it is",
+    "rule-departure: .claude/skills/skf-update-skill/references/merge.md:87-88 (Priority 4 replaces an export's content with its record, the first overload alone): the user asked for single lines, so only those lines change in the three blocks (REQ-1, REQ-2, REQ-3); the overload sets, descriptions and other lines stay, and the return types of from_fn and from_async_fn and the implementation of use_state were read at target_state.py:276-314 and api.py:850-855, not taken from a record",
+    "rule-departure: .claude/skills/skf-update-skill/references/merge.md:89 (documentation that cites another declaration of the name in the same file is kept as it stands): the citation at references/component-api.md:217 names function.py:L146, another class's __call__, and is the line the user asked to correct (REQ-1); the text around it describes _FunctionDecorator.__call__",
+    "rule-departure: .claude/skills/skf-update-skill/references/merge.md:118-124 (Priority 8b stages the patch a metadata gap's remediation describes): the patch REQ-5 comes from the user's request, with no gap of the report behind it",
+    "rule-departure: .claude/skills/skf-update-skill/references/merge.md:105-114 (Priority 8 applies a STRUCTURAL_FIX gap of the report): the edit REQ-4 of SKILL.md's CLI synopsis comes from the user's request, with no gap of the report behind it",
+    "metadata: stats.exports_documented_in_array kept from an earlier run; check it still describes this run's counts",
+    "metadata: stats.documented_surface_components kept from an earlier run; check it still describes this run's counts",
+    "rule-departure: .claude/skills/skf-update-skill/references/write.md:208 (a gap-driven run writes the test report as its Trigger): the evidence report's Trigger names the user's request, since no gap of test report d12740c2 was applied here; --test-report-run-id (write.md:118) still passes 20261219T002622Z-d12740c2, the value the map already held, so the map keeps the record that the previous repair applied that report",
+    "Gotchas left off the line: 10 bullets of SKILL.md's `## Gotchas` (a live component's one-shot updates, the operator inside `process_live`, `deps=` read once, a repeated `ContextKey` name or `mount_each` key, `logic_tracking`, `use_mount`'s return value, the GPU runner's process, same names in several connectors, one item per call of `@coco.fn.as_async` batches, and the packages left out on purpose). The line's 3 slots went first to the prior pitfalls SKILL.md still states. The snippet was not regenerated, so its line is unchanged",
+    "observed-not-changed: the provenance map's entry `_FunctionDecorator.__call__` keeps its note from 1.0.0 (it names L1690-1707, a _SyncFunctionBuilder the pinned source no longer has, and :1519, :1479, :1681, L1754): the workflow's records hold a type, params and a return type but no note, and apply keeps every key the update does not set (skf-build-change-manifest.py's Apply section). The records also hold one signature per entry, so the entry gives the first overload (L2194), as the map's other overload sets do, not the two direct forms at L2205 and L2209 the reference file also documents",
+    "observed-not-changed: the provenance map's top-level previous_source_commit (87c5dbf0...), previous_source_ref (v0.3.37) and skill_version (1.0.0) were carried over from 1.0.0 like the four metadata.json fields REQ-5 corrects; the metadata patch reaches metadata.json only and the request names no field of the map, so they stay",
+    "provenance: CodeAst is unverified: the line-check rules find no definition line for it in python/cocoindex/ops/code.py (recorded line 329)",
+    "provenance: 29 orphaned entries, in the map and not in metadata exports[], the same as before this run: AnyCallable, App.drop, App.drop_blocking, App.update, App.update_blocking, AsyncCallable, ComponentMountHandle.ready, EnvironmentBuilder.provide, EnvironmentBuilder.provide_async_with, EnvironmentBuilder.provide_with, EnvironmentBuilder.set_exception_handler, LiveComponentOperator.delete, LiveComponentOperator.mark_ready, LiveComponentOperator.update, LiveComponentOperator.update_full, Settings.from_env, TargetActionSink.from_async_fn, TargetActionSink.from_fn, TargetHandler.reconcile, TargetStateProvider.attachment, TargetStateProvider.target_state, _FunctionDecorator.__call__, _FunctionDecorator.as_async, _load_app, cocoindex (package), create_core_component_processor, fn_ret_deserializer, is_live_component_class, ops.text.RecursiveSplitter.split"
+  ]
+}
