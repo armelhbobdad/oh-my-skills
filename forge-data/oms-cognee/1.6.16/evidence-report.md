@@ -656,3 +656,66 @@ Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (
 - Notes: The repair changed statements only: no headline name, version, gotchas line (`gotchas resolve` returned the prior line) or anchor changed, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (a repair reads the pinned commit 29f88df7).
+
+## Update Operation: 2026-12-20 (6 more corrections the maintainer named, gap-driven repair of 1.6.16)
+
+**Trigger:** the maintainer's request, run as `--from-test-report` beside test report 20261220T182918Z-2f182f43 (pass, 99%), none of whose gaps this run applied
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 29f88df7 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0: 6 corrections of statements in SKILL.md (2), references/full-api-reference.md (3) and references/core-workflow.md (1)
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 2
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- The report's 48 gaps stay as they were, `run_migrations` (GAP-038) and `body.max_tokens` (GAP-048) among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes (each was read against the source at 29f88df7 by this run; the `run` results are the maintainer's, not repeated here):
+  - {"correction_id": "sweep-1 a", "summary": "Maintainer's correction; its evidence: session_aware_completion.py:428-452 returns only after retrieval; run of all 22 types with a stubbed LLM: these nine called it, the other thirteen did not (CYPHER and CODE with queries that work); cypher_search_retriever.py and natural_language_retriever.py:216 return None as context; contradicts skill-4", "file": "references/full-api-reference.md", "line": 195}
+  - {"correction_id": "sweep-1 b", "summary": "Maintainer's correction; its evidence: as sweep-1 a", "file": "references/core-workflow.md", "line": 305}
+  - {"correction_id": "sweep-2", "summary": "Maintainer's correction; its evidence: update.py:212-238: the warning lists eight arguments, and these three are not among them; contradicts core-10 a and b", "file": "SKILL.md", "line": 236}
+  - {"correction_id": "sweep-3", "summary": "Maintainer's correction; its evidence: query_router.py:192-198 (COMPLETION_ONLY_TYPES holds three types), :288-292 (pinned_route forces only_context for those alone); the same nine types as sweep-1 a need the LLM", "file": "SKILL.md", "line": 158}
+  - {"correction_id": "sweep-4", "summary": "Maintainer's correction; its evidence: field_edges.py:60-83; run: the bare Edge stored no edge, the tuple and Edge(target=...) stored friend_of with weight 0.9; contradicts pipelines-3", "file": "references/full-api-reference.md", "line": 325}
+  - {"correction_id": "sweep-5", "summary": "Maintainer's correction; its evidence: get_specific_user_permission_datasets.py:35-38; run: export(uuid4()) raised PermissionDeniedError, export('nosuch') DatasetNotFoundError; same rule as core-5", "file": "references/full-api-reference.md", "line": 528}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: WARN (quality score 90/100: frontmatter 30, description 30, body 10, links 10, file 10; 0 errors, 1 warning: body.max_tokens, body token estimate 7765 exceeds max 5000, 7741 before this run; --fix changed nothing; no split, at the maintainer's request)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: PASS (110/110 entries, 109 exports; 0 missing/orphaned/stale; 0 citation findings (1443 citations scanned, 200 matched); 78 node kinds checked; 3 line checks skipped; no finding for fix or relabel)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 7 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed statements only: no headline name, version, gotchas line (`gotchas resolve` returned the prior line) or anchor changed, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (a repair reads the pinned commit 29f88df7).
