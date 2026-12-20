@@ -108,8 +108,10 @@ A correction at the same upstream commit keeps the version number, so nothing in
 To get the corrected copy, run this in your project, or with `-g` in place of `-p` if you installed it for all your projects:
 
 ```bash
-npx skills update -p
+npx skills@1.10.1 update -p
 ```
+
+With 1.11.0, `update -g` fails with `No matching skills found`, for the same reason `add` does.
 
 If you copied the folder by hand, copy it again. [The scores, including the points we lost](#the-scores-including-the-points-we-lost) says how each correction was found and checked.
 
