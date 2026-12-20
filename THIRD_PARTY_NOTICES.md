@@ -11,7 +11,7 @@ Skill Forge's Update Skill bundled these two files into the `oms-uitripled` 0.1.
 | [`skills/oms-uitripled/0.1.1/oms-uitripled/scripts/cli.js`](skills/oms-uitripled/0.1.1/oms-uitripled/scripts/cli.js) | [`packages/uitripled/bin/cli.js`](https://github.com/moumen-soliman/uitripled/blob/05d18376db775072ed61d0cab8ea184f8f527429/packages/uitripled/bin/cli.js) |
 | [`skills/oms-uitripled/0.1.1/oms-uitripled/scripts/index.ts`](skills/oms-uitripled/0.1.1/oms-uitripled/scripts/index.ts) | [`packages/uitripled/src/index.ts`](https://github.com/moumen-soliman/uitripled/blob/05d18376db775072ed61d0cab8ea184f8f527429/packages/uitripled/src/index.ts) |
 
-Both are covered by uitripled's license, reproduced below verbatim from [`LICENSE.md`](https://github.com/moumen-soliman/uitripled/blob/05d18376db775072ed61d0cab8ea184f8f527429/LICENSE.md) at the same commit:
+Both are covered by uitripled's license, which the skill also ships as [`LICENSE-upstream`](skills/oms-uitripled/0.1.1/oms-uitripled/LICENSE-upstream), reproduced below verbatim from [`LICENSE.md`](https://github.com/moumen-soliman/uitripled/blob/05d18376db775072ed61d0cab8ea184f8f527429/LICENSE.md) at the same commit:
 
 ```text
 MIT License
