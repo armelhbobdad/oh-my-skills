@@ -65,7 +65,7 @@ No hallucinations. No guesswork. Just real code, cited by file and line.
 | [**Storybook**](skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/SKILL.md) (React + Vite, TS) | 11.0.7 | [**100%**](forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T233901Z-218cb8cf.md) | [`storybookjs/storybook`](https://github.com/storybookjs/storybook) | [`d8b372ae`](https://github.com/storybookjs/storybook/commit/d8b372ae20f34043f4aebb174244af3333f38243) · 2026-12-16 |
 | [**uitripled**](skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md) (TS) | 0.1.1 | [**100%**](forge-data/oms-uitripled/0.1.1/test-report-oms-uitripled-20261219T225757Z-b2faa72b.md) | [`moumen-soliman/uitripled`](https://github.com/moumen-soliman/uitripled) | [`05d18376`](https://github.com/moumen-soliman/uitripled/commit/05d18376db775072ed61d0cab8ea184f8f527429) · 2026-08-28 |
 
-**Staleness has a date.** Every row above carries the upstream's own commit date. Your `.cursorrules` file doesn't. When upstream ships, we recompile and publish a new skill version next to the old one, never in place. Only a correction at the same upstream commit edits the version that ships, and git history holds it.
+**Staleness has a date.** Every row above carries the upstream's own commit date. Your `.cursorrules` file doesn't. When upstream ships, we recompile and publish a new skill version next to the old one, never in place. Only a correction at the same upstream commit edits the version that ships. [Corrected versions](#corrected-versions) lists those, and git history holds each change.
 
 **What the Storybook skill leaves out.** It serves people who write stories. Storybook 11 adds an API for addon and toolset authors, `storybook/open-service` (70 names), with `getService` and `registerService` in `storybook/preview-api` and `storybook/manager-api`. The skill does not document them, on purpose: note 11 of its [brief](forge-data/oms-storybook-react-vite/skill-brief.yaml) says so for `storybook/open-service` and `storybook/preview-api`. If you write addons or toolsets against that API, start from [the README in Storybook's source](https://github.com/storybookjs/storybook/blob/v11.0.7/code/core/src/shared/open-service/README.md); the docs folder at v11.0.7 does not cover it.
 
@@ -78,8 +78,10 @@ No hallucinations. No guesswork. Just real code, cited by file and line.
 The [`skills`](https://www.npmjs.com/package/skills) CLI from [Vercel Labs](https://github.com/vercel-labs/skills) installs any skill from a GitHub URL — and it's the same CLI that powers [skills.sh](https://skills.sh), the open agent-skills directory where SKF-compatible skills are listed and ranked. One command, one placeholder:
 
 ```bash
-npx skills add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
+npx skills@1.10.1 add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
 ```
+
+Keep the `@1.10.1` for now. Version 1.11.0 of the CLI, the latest on 2026-12-20, stops with `No valid skills found` on these paths, because this repo has symbolic links under `skills/`. Its fix is merged ([vercel-labs/skills#3130](https://github.com/vercel-labs/skills/issues/3130)) but not released yet. Don't install by name with `--skill` instead: for cocoindex that gave us 0.3.37, the oldest version here.
 
 Replace `<SKILL>` with the path for the skill you want:
 
@@ -91,6 +93,25 @@ Replace `<SKILL>` with the path for the skill you want:
 | oms-uitripled            | `oms-uitripled/0.1.1/oms-uitripled`                      |
 
 The CLI drops the package under your project's skills directory (`.claude/skills/` for Claude Code, `.cursor/rules/` for Cursor, etc.). After install, paste the skill's `context-snippet.md` into the SKF-managed block of your `CLAUDE.md` / `AGENTS.md` / `.cursorrules` — see this repo's own [`CLAUDE.md`](CLAUDE.md) for the expected block format.
+
+### Corrected versions
+
+A correction at the same upstream commit keeps the version number, so nothing in your project tells you about it. If you installed one of these versions before the time shown, your copy still has the mistakes:
+
+| Skill | Published | Corrected (UTC) | What was wrong |
+| --- | --- | --- | --- |
+| oms-cocoindex 1.4.0 | 2026-12-19 | 2026-12-20 05:29, [#30](https://github.com/armelhbobdad/oh-my-skills/pull/30) | More than 20 statements that the source contradicts or that left something out, such as which failures an exception handler sees, what a `*.md` pattern matches and what `cocoindex[azure_blob]` installs |
+| oms-cognee 1.6.16 | 2026-12-18 | 2026-12-20 00:49, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) | `HYBRID_COMPLETION` was said to fall back "silently", but cognee logs a warning; the dependency list in `metadata.json` was out of date |
+| oms-storybook-react-vite 11.0.7 | 2026-12-18 | 2026-12-20 00:49, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) | 16 signatures were cut short, two left out part of a type with no mark, and one description broke off |
+| oms-uitripled 0.1.1 | 2026-12-17 | 2026-12-20 00:49, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) | The skill did not mention the two upstream scripts it ships, and five counts in `metadata.json` were wrong |
+
+To get the corrected copy, run this in your project, or with `-g` in place of `-p` if you installed it for all your projects:
+
+```bash
+npx skills update -p
+```
+
+If you copied the folder by hand, copy it again. [The scores, including the points we lost](#the-scores-including-the-points-we-lost) says how each correction was found and checked.
 
 ### Why two files? (SKILL.md + context-snippet.md)
 
@@ -271,7 +292,7 @@ Skill Forge can do a lot of things. This repo deliberately ships the narrowest u
 - **No "official" authority claim.** All four skills are tagged `source_authority: community` in `metadata.json`. Only library maintainers can publish official skills through the [agentskills.io](https://agentskills.io) open-format ecosystem ([spec repo](https://github.com/agentskills/agentskills), Anthropic-maintained). **Authority is a costume; audit is a garment.** These are accurate community builds — audited, not blessed.
 - **No MCP server, no runtime.** Skills are plain markdown and JSON. No process to run, no port to open, no dependency to manage. Your assistant reads them like any other file in the repo. If you want runtime doc-fetch, use an MCP server — this repo solves a different problem: reproducible, version-controlled, **grep-able** context.
 - **No "curated" anything.** Every awesome-list on GitHub is curated. Curation is trust-by-vibes. What this repo ships is **compilation** — extracted from the source at a pinned commit, tested against it, shipped with a receipt. *The skills are the demo; the pipeline is the moat.*
-- **No silent updates.** A skill version never moves to another upstream commit. We may correct the version that ships in place, and git history holds each change; the copy you installed stays as it is until you update it.
+- **No silent updates.** A skill version never moves to another upstream commit. We may correct the version that ships in place, and git history holds each change; the copy you installed stays as it is until you update it. [Corrected versions](#corrected-versions) says which copies need that.
 
 ## How the skills are built
 
