@@ -1,0 +1,56 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-cognee"
+    ],
+    "always_on_tokens": 952,
+    "on_trigger_tokens": {
+      "oms-cognee": 20723
+    }
+  },
+  "timestamp": "2026-12-20T20:10:00Z",
+  "run_id": "DxryMOno",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-cognee",
+            "verdict": "pass",
+            "score": 99,
+            "report": "test-report-oms-cognee-20261220T193022Z-bb7ffe10.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": [
+    "gotchas_left_off: oms-cognee: Gotchas left off the line: `cognee.run_migrations()` is the top-level migration entry point; `cognee.run_startup_migrations` (the v1.0.0 name) no longer exists and raises `AttributeError` (## Deprecations & Gotchas, bullet 2); `from cognee.pipelines import run_pipeline` gives the lightweight `BoundTask` runner with no dataset locking or run records: import the orchestrator from `cognee.modules.pipelines` (## Deprecations & Gotchas, bullet 5); `search()` defaults `query_type` to `SearchType.HYBRID_COMPLETION`, which defers to `GRAPH_COMPLETION` with only a logged warning, and results do not name the type that ran: pin `query_type` when the result shape matters (## Deprecations & Gotchas, bullet 6); a blocking `remember()` (the defaults `run_in_background=False`, `raise_on_error=True`) raises `CognifyFailedError` when the graph build fails (## Deprecations & Gotchas, bullet 7); `cognee.agent_memory` requires the wrapped function to be async: decorating a sync function raises `CogneeValidationError` (## Deprecations & Gotchas, bullet 8); `cognee.serve()` takes only `url` and `api_key`; `serve(url=...)` raises `CogneeConfigurationError` on 401/403, so `api_key=` is effectively required for instances with auth enabled (## Deprecations & Gotchas, bullet 9); `visualize_graph` HTML embeds session history by default: pass `include_session_events=False` before sharing the file (## Deprecations & Gotchas, bullet 10); `cognee.start_ui` is sync (not async) and requires a `pid_callback` positional argument: do not `await cognee.start_ui()` (## Deprecations & Gotchas, bullet 11); `cognee.start_visualization_server` is a module, not a function: call `cognee.start_visualization_server.visualization_server(port)` (## Deprecations & Gotchas, bullet 12); `add()`, `cognify()`, `search()`, `remember()`, `recall()`, `prune.prune_data()` and `prune.prune_system()` are async: await each call (Quick Start). The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it."
+  ]
+}
