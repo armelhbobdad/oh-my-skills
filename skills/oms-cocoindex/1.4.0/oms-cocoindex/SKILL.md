@@ -173,7 +173,7 @@ See:
 - [Ops](references/ops.md): text, code search, embedders, transcription, entity resolution
 - [Resources](references/resources.md): files, chunks, ids, vector schemas, `LiveMap`, `RateLimiter`
 - [Settings and CLI](references/settings-cli.md)
-- [Internal names](references/internals.md): what no `__all__` lists, and how to import it
+- [Internal names](references/internals.md): other names of the source, for reading a traceback or connector code, and how to import one
 
 <!-- [MANUAL:api-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->
@@ -276,7 +276,7 @@ Every public module of v0.3.37 is gone, so a port is a rewrite. Existing v0.3.37
 - **Pin the version:** `cocoindex==1.4.0` in `requirements.txt` or `pyproject.toml`. v1 minor releases remove names and change behavior: 1.0.0 still had `ServerSettings` and `QueryInfo`, and 1.4.0 does not.
 - **`mount*`, `map`, `App.update`, `App.drop`, `start` and `stop` are async.** From sync code use `update_blocking()`, `drop_blocking()`, `start_blocking()`, `stop_blocking()`. [SRC:python/cocoindex/_internal/app.py:L371] [AST:python/cocoindex/_internal/api.py:L744]
 - **`Settings.from_env()` does not read `COCOINDEX_DB`.** Only the default environment does, and it raises `ValueError` when neither `db_path` nor the variable is set. [SRC:python/cocoindex/_internal/setting.py:L122] [SRC:python/cocoindex/_internal/environment.py:L434]
-- **A live component runs `process_live` in one-shot updates too.** `mark_ready()` ends it there, so call it after the first full pass, or the update never finishes. `LiveMapFeed` sources such as Kafka work in one-shot updates: they catch up and stop. [SRC:python/cocoindex/_internal/live_component.py:L417]
+- **A live component runs `process_live` in one-shot updates too.** `mark_ready()` ends it there: a `process_live` that loops must call it after the first full pass, or the update never finishes. `LiveMapFeed` sources such as Kafka work in one-shot updates: they catch up and stop. [SRC:python/cocoindex/_internal/live_component.py:L417]
 - **Inside `process_live` use the operator.** `coco.mount`, `mount_each` and `use_mount` raise `RuntimeError` there. [SRC:python/cocoindex/_internal/live_component.py:L94]
 - **`deps=` is read once, when the function is decorated.** Pass per-call values as arguments. [SRC:python/cocoindex/_internal/function.py:L2274]
 - **A repeated `ContextKey` name or `mount_each` key raises `AlreadyDeclaredError`**, a `ValueError`. Use names such as `"my_module.PG_DB"`. [SRC:python/cocoindex/_internal/context_keys.py:L107]

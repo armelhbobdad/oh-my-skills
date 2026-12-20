@@ -255,7 +255,7 @@ def as_async(self, fn=None, /, *, memo: bool = False, memo_key: MemoKeySpec = No
 **`@coco.fn(...)` accepts none of `batching`, `max_batch_size`, `max_in_flight`, `rate_limiter` and `runner`.** Its implementation names them, and any one that is set raises `ValueError("@coco.fn does not support batching, ...")` at decoration time, for a sync or an async function [SRC:python/cocoindex/_internal/function.py:L2298]. Use `@coco.fn.as_async`.
 
 Behavior:
-- **Memoization** (`memo=True`): skips execution when the inputs are unchanged. Without batching or a runner the call must happen inside a processing component; with either, the memo is checked when a component is active [SRC:python/cocoindex/_internal/function.py:L2425].
+- **Memoization** (`memo=True`): skips execution when the inputs are unchanged. The memo is used only when the call happens inside a processing component: outside one the function simply runs [SRC:python/cocoindex/_internal/function.py:L1007].
 - **`memo_key`**: per parameter, `None` leaves the argument out of the memo key and a callable maps its value to what is fingerprinted [SRC:python/cocoindex/_internal/function.py:L2235].
 - **`version`**: when set, the integer replaces the fingerprint of the code. Bump it to force re-execution even when the code looks the same [SRC:python/cocoindex/_internal/function.py:L2246].
 - **`logic_tracking`**: see below.
@@ -532,7 +532,7 @@ cur.value = Cursor(cur.value.pos + 1, "next")
 ```
 
 - The value is serialized once, when the component commits, so an object that cannot be serialized fails there and not at the assignment [SRC:python/cocoindex/_internal/api.py:L864].
-- It raises `RuntimeError` inside a `with coco.component_subpath()` block and inside a memoized function [SRC:python/cocoindex/_internal/api.py:L922] [SRC:python/cocoindex/_internal/api.py:L927]. Declaring one key twice in one run raises `AlreadyDeclaredError` (the docstring still says `RuntimeError`) [SRC:python/cocoindex/_internal/api.py:L933].
+- It raises `RuntimeError` inside a `with coco.component_subpath()` block and inside a memoized function that you call, also through a plain function it calls [SRC:python/cocoindex/_internal/api.py:L922] [SRC:python/cocoindex/_internal/api.py:L927]. A mounted component whose own function has `memo=True` may use it. Declaring one key twice in one run raises `AlreadyDeclaredError` (the docstring still says `RuntimeError`) [SRC:python/cocoindex/_internal/api.py:L933].
 
 ## Timeouts and cancellation
 

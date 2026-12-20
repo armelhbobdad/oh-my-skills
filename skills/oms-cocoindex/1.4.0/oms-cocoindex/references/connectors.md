@@ -10,7 +10,7 @@ Cocoindex v1.4.0 ships 22 connector packages under `cocoindex.connectors`. Impor
 |---|---|---|---|
 | `localfs` | source (live) and target | none needed | [files](connectors-files.md#local-filesystem--cocoindexconnectorslocalfs) |
 | `amazon_s3` | source | `amazon_s3` | [files](connectors-files.md#amazon-s3--cocoindexconnectorsamazon_s3) |
-| `azure_blob` | source | `azure_blob` | [files](connectors-files.md#azure-blob-storage--cocoindexconnectorsazure_blob) |
+| `azure_blob` | source | `azure_blob`, and `aiohttp` beside it | [files](connectors-files.md#azure-blob-storage--cocoindexconnectorsazure_blob) |
 | `oci_object_storage` | source (live with a stream) | **`oci`** | [files](connectors-files.md#oci-object-storage--cocoindexconnectorsoci_object_storage) |
 | `google_drive` | source | `google_drive` | [files](connectors-files.md#google-drive--cocoindexconnectorsgoogle_drive) |
 | `google_docs` | target, with read-back (experimental) | `google_docs` | [files](connectors-files.md#google-docs--cocoindexconnectorsgoogle_docs) |
@@ -41,7 +41,7 @@ The extras are declared in `pyproject.toml` [SRC:pyproject.toml:L76].
 await coco.mount_each(process_file, localfs.walk_dir(path, live=True).items(), target)
 ```
 
-**A target** comes in three forms. Take the first one unless you have a reason not to:
+**A target** comes in three forms (`google_docs` has only `declare_doc`). Take the first one unless you have a reason not to:
 
 | Form | Returns | Use |
 |---|---|---|
@@ -50,8 +50,9 @@ await coco.mount_each(process_file, localfs.walk_dir(path, live=True).items(), t
 | `pkg.<kind>_target(db, name, ...)` | a `coco.TargetState` | to pass to `coco.mount_target` yourself |
 
 - **The connection is a `ContextKey`.** Provide the client or pool in the lifespan and pass the key, not the client. The key's name is part of the target's identity, so renaming it makes CocoIndex treat the target as new [SRC:python/cocoindex/connectors/postgres/_target.py:L1711].
-- **`managed_by`** takes `ManagedBy.SYSTEM` (the default: CocoIndex creates, alters and drops the container) or `ManagedBy.USER` (you own the container, CocoIndex only writes into it): `from cocoindex.connectorkits.target import ManagedBy` [SRC:python/cocoindex/connectorkits/target.py:L10]. `cocoindex.connectorkits` is otherwise left out of this skill on purpose.
+- **`managed_by`** (every target but those of `localfs`, `google_docs`, `kafka` and `iggy` has it) takes `ManagedBy.SYSTEM` (the default: CocoIndex creates, alters and drops the container) or `ManagedBy.USER` (you own the container, CocoIndex only writes into it): `from cocoindex.connectorkits.target import ManagedBy` [SRC:python/cocoindex/connectorkits/target.py:L10]. `cocoindex.connectorkits` is otherwise left out of this skill on purpose.
 - **A target you stop declaring is removed**, with its data, unless you manage it yourself.
+- **Seven targets write a nested dataclass or Pydantic value as text, not as an object.** `postgres`, `sqlite`, `bigquery`, `snowflake`, `doris`, `lancedb` and `zvec` put its `str()` into the JSON they store: `"Address(city='x')"` for a dataclass, `"city='x'"` for a Pydantic model, also inside a list or a dict. Make the field a `dict` and fill it with `dataclasses.asdict(...)` or `.model_dump()` [SRC:python/cocoindex/connectors/postgres/_target.py:L179] [SRC:python/cocoindex/connectors/sqlite/_target.py:L232].
 
 ## Writing a connector of your own
 

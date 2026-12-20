@@ -1,6 +1,6 @@
 # Target State Reconciliation
 
-v0.3.37's flow lifecycle calls (`Flow.setup` / `Flow.drop` / `setup_all_flows` / `drop_all_flows`) have no counterpart: target state is declared and reconciled. A *target state* is the desired configuration of an external resource (a Postgres table, a Qdrant collection, a Kafka topic). Cocoindex compares it against tracked previous records and applies the difference through a sink. All defined in `python/cocoindex/_internal/target_state.py`.
+v0.3.37's setup calls (`Flow.setup` / `setup_all_flows`) have no counterpart: target state is declared and reconciled. In place of `Flow.drop` / `drop_all_flows`, call `await app.drop()` on each app: it reverts that app's target states [SRC:python/cocoindex/_internal/app.py:L432]. A *target state* is the desired configuration of an external resource (a Postgres table, a Qdrant collection, a Kafka topic). Cocoindex compares it against tracked previous records and applies the difference through a sink. All defined in `python/cocoindex/_internal/target_state.py`.
 
 Contents: [Building blocks](#building-blocks) · [Sinks](#sinks) · [Container targets](#container-targets-child_handler) · [Provider and state](#provider-and-state) · [Declaration helpers](#declaration-helpers) · [Patterns](#patterns) · [Deprecated sink forms](#deprecated-sink-forms) · [Auto-deserialization](#auto-deserialization)
 

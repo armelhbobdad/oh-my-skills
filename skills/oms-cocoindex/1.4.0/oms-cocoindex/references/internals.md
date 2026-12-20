@@ -1,6 +1,6 @@
 # Internal names
 
-Names the source declares at module level and that **no `__all__` lists**. They are not public API: they are here so that you can recognize one in a traceback or in connector code, and they can change in any release. Nothing here is reachable as `coco.<name>`.
+Names the source declares at module level and that **`cocoindex.__all__` does not list** (the `start` and `stop` it lists are other functions than the two below). They are not public API: they are here so that you can recognize one in a traceback or in connector code, and they can change in any release. Nothing here is reachable as `coco.<name>`.
 
 Import one, when you must, from the module it is listed under, such as `from cocoindex._internal.live_component import is_live_component_class`. The internal names of a connector are in that connector's section ([connectors.md](connectors.md)).
 

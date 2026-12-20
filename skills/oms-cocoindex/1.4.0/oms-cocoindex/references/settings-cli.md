@@ -50,7 +50,7 @@ An `Environment` you build yourself needs `db_path` in its settings: it raises `
 
 `coco.Settings` and `coco.LmdbSettings` are the only import path to use: there is no `cocoindex.setting` module.
 
-Two more environment variables matter at run time: `COCOINDEX_MAX_INFLIGHT_COMPONENTS` (default 1024; `AppConfig.max_inflight_components` wins over it) [SRC:python/cocoindex/_internal/app.py:L51], and `COCOINDEX_RUN_GPU_IN_SUBPROCESS` (see [component-api.md](component-api.md#runners-and-the-gpu-pool)).
+More environment variables matter at run time: `COCOINDEX_MAX_INFLIGHT_COMPONENTS` (default 1024; `AppConfig.max_inflight_components` wins over it) [SRC:python/cocoindex/_internal/app.py:L51], `COCOINDEX_RUN_GPU_IN_SUBPROCESS` (see [component-api.md](component-api.md#runners-and-the-gpu-pool)), `COCOINDEX_NUM_GPUS` (the size of the default GPU pool) [SRC:python/cocoindex/_internal/runner.py:L7], `COCOINDEX_LOG_LEVEL` (the CLI's log level, default `WARNING`) [SRC:python/cocoindex/cli.py:L74], and `COCOINDEX_DISABLE_USAGE_TRACKING` (any value but an empty one or `0` turns the usage telemetry off) [SRC:rust/core/src/telemetry/mod.rs:L109]. Set `COCOINDEX_LOG_LEVEL` and `COCOINDEX_DISABLE_USAGE_TRACKING` in the shell, not in `.env`: the CLI reads both before it loads that file [SRC:python/cocoindex/cli.py:L641] [SRC:rust/py/src/runtime.rs:L81].
 
 ## ContextKey and ContextProvider
 
@@ -145,6 +145,6 @@ The CLI has no lifespan of its own. The `coco_lifespan` in `cli.py` is template 
 ## v0.3.37 names that are gone
 
 - **Settings fields** `database`, `db_schema_name`, `app_namespace`, `ignore_target_drop_failures`, and the `GlobalExecutionOptions` class with its `source_max_inflight_*` fields. Use `AppConfig.max_inflight_components` to limit concurrency.
-- **`ServerSettings`** and the `cocoindex server` command. Nothing in the package serves HTTP.
+- **`ServerSettings`** and the `cocoindex server` command. The package has no query server.
 - **The query-handler types** `QueryHandlerResultFields`, `QueryHandlerInfo`, `QueryInfo`, `QueryOutput` and `Flow.add_query_handler`. Query the target store with its own client.
 - **`cocoindex setup`** (the first `update` creates targets) and **`cocoindex evaluate`** (`update --preview` is the nearest thing).

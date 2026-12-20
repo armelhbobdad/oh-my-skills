@@ -1,0 +1,91 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/SKILL.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/component-api.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-files.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-sql.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors-vector.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/connectors.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/internals.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/live-components.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/memoization.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/resources.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/settings-cli.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/references/target-state.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-cocoindex/1.4.0/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 0,
+    "files_modified": 15,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-20T03:44:28Z",
+  "run_id": "KWyrzCFC",
+  "headless_decisions": [],
+  "warnings": [
+    "rule-departure: gap-driven.md:30 (focus only on the gaps the report lists) and gap-spot-check.md:30: this run takes 30 text corrections and 4 metadata corrections the user gave in corrections.json and in the request, which test report 0b9a84ab does not list as gaps. Each was checked against the v1.4.0 source at e64f3d6b first.",
+    "rule-departure: gap-driven.md:120 (build the change manifest through skf-parse-gaps.py, never by hand): the change manifest was written by a script of this run from the user's list, its entries named correction-*, not GAP-*. The report's own gaps were parsed to gaps.json for reference only.",
+    "rule-departure: gap-driven.md:75-84 (route each gap of the report by its category): no gap of report 0b9a84ab is repaired. GAP-001 (KeyFn), the one gap the table routes, is false: references/connectors-streams.md:194 gives the type as iggy/_source.py:46 declares it. GAP-090, GAP-186, GAP-188, GAP-189 and the other Info gaps are left as the user asked.",
+    "rule-departure: gap-driven.md:113 (a STRUCTURAL_FIX is a finding from the markdown alone, with no source change): the 30 text corrections are routed as STRUCTURAL_FIX although they correct statements about the source, because it is the only route that edits named text and touches no provenance entry. The source itself did not change.",
+    "provenance: CodeAst unverified: the rules find no definition line for it in python/cocoindex/ops/code.py (recorded line 329); left as it is (GAP-188)",
+    "provenance: 29 entries are orphaned (in the provenance map but not in exports[] of metadata.json), as before this run; left as they are",
+    "rule-departure: write.md:131 (--test-report-run-id goes with a gap-driven run, the report it applied): not passed, since no gap of report 0b9a84ab was applied, so test_report_run_id of provenance-map.json is now null (it was 20261219T002622Z-d12740c2)",
+    "rule-departure: write.md:209 (a gap-driven run writes the test-report Trigger with the report it applied): the evidence report's Trigger names the user's request, and report 0b9a84ab as one no gap of which was applied",
+    "rule-departure: SKILL.md:33 (load one step file at a time): load-baseline.md was read before init.md section 1b was done, gap-driven.md before load-baseline.md section 8, gap-spot-check.md and merge.md while the corrections were still being checked, write.md before merge-write.md section 7, and write-metadata.md before write.md section 2",
+    "rule-departure: gap-spot-check.md:30 (read only the source lines and files sections 4 and 4a name): the source files behind the corrections, rust/, docs and pyproject.toml included, were read at the pinned commit to check each correction, and 15 of the corrections were also run on an installed cocoindex 1.4.0",
+    "rule-departure: gap-driven.md:139 (record each warning translate returns): translate ran on the report for reference only, and its \"test-report: not routed\" lines are not repeated here, since the gaps of the report are not the input of this run",
+    "rule-departure: report.md:267 (exports_affected is the gap count in gap-driven mode): set to 0, since no export changed; the 34 manifest entries are text and metadata corrections",
+    "rule-departure: shared/health-check.md:61 (with a finding, load health-check-findings.md and draft, queue or submit it): by the user's instruction nothing is filed on GitHub and no draft or queue file is written; the findings are only in the final message of the run. health-check.md and shared/health-check.md were read before the report step ended (SKILL.md:33), so that this line reaches the run log"
+  ]
+}

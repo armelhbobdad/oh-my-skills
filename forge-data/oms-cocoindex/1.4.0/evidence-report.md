@@ -485,3 +485,92 @@ The full v0.3.37 evidence report is preserved at `forge-data/oms-cocoindex/0.3.3
 - Regenerated: false
 - Triggers fired: none
 - Notes: The version, the api names, the gotchas line and the section anchors are unchanged, so the snippet still holds.
+
+## Update Operation: 2026-12-20
+
+**Trigger:** user request of 34 corrections (30 of text, 4 of metadata.json), started with `--from-test-report` on test report 20261220T025347Z-0b9a84ab, which passed at 99.15%; none of them is a gap of that report, and no gap of the report was applied here
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** e64f3d6b (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 3
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes (text corrections, each checked against the source at v1.4.0 first):
+  - correction-T1 (references/live-components.md:67): rust/core/src/engine/live_component.rs:672-684 reads StateKind::Live only; run on 1.4.0: (None, None), then (None, 'W')
+  - correction-T2 (references/live-components.md:64): component_ctx.py:249 raise current_exc; component.rs Err(propagated); docs exception_handlers.mdx:68; run on 1.4.0: KeyError raised
+  - correction-T3 (references/live-components.md:45): live_component.py:689-694 awaits update_full with no try; run on 1.4.0: one cycle, then KeyError
+  - correction-T4 (references/memoization.md:40): memo_fingerprint.py:698-707 lists both in its own __all__
+  - correction-T5a (references/internals.md:3): memo_fingerprint.py:698-707 and connectorkits/fingerprint.py:41-47 list four of them
+  - correction-T5b (SKILL.md:176): as T5a
+  - correction-T6 (references/component-api.md:258): function.py:1006-1013 and :1595; run on 1.4.0: called outside a component, the body ran twice and no error
+  - correction-T7 (references/settings-cli.md:53): gpu_pool.rs detect_num_gpus; cli.py:74; telemetry/mod.rs:101-110
+  - correction-T8 (references/target-state.md:3): app.py:432-448; SKILL.md:256 already maps Flow.drop() to app.drop()
+  - correction-T9 (references/settings-cli.md:148): connectors/google_drive/_oauth.py:469 runs a loopback HTTPServer during cocoindex auth
+  - correction-T10 (references/resources.md:91): pattern_matcher.rs:86-126, :176-190; run on 1.4.0: is_file_included True
+  - correction-T11 (references/component-api.md:535): function.py:1127, :1682 set _in_memo_fn for inline calls only; tests/core/test_use_state.py:355; run on 1.4.0
+  - correction-C1 (references/connectors-files.md:747): google_docs/_target.py:443 and _internal/context_keys.py:262-263
+  - correction-C2 (references/connectors-files.md:261): clean install of cocoindex[azure_blob]==1.4.0: ImportError Unable to create async transport. Please check aiohttp is installed.
+  - correction-C3 (references/connectors-vector.md:690): zvec/_target.py:290
+  - correction-C4 (references/connectors-vector.md:275): lancedb/_target.py:124
+  - correction-C5 (references/connectors-vector.md:277): lancedb/_target.py:319-327
+  - correction-C6 (references/connectors-vector.md:133): qdrant/_target.py:774-780, rust/py/src/stable_path.rs:54; run on 1.4.0: a target key of 2**63 and of 2**64 - 1 raises OverflowError
+  - correction-C7 (references/connectors.md:44): google_docs/__init__.py exports no other form
+  - correction-C8 (references/connectors.md:53): no managed_by in those four packages, one or more in each of the 13 others (counted by this run; the request said 12)
+  - correction-C9 (references/connectors.md:54): json.dumps(value, default=str) in each; run on 1.4.0 with sqlite's encoder
+  - correction-C10a (references/connectors-sql.md:136): points at C9
+  - correction-C10b (references/connectors-sql.md:264): points at C9
+  - correction-C10c (references/connectors-sql.md:560): points at C9
+  - correction-C10d (references/connectors-sql.md:684): points at C9
+  - correction-C10e (references/connectors-vector.md:276): points at C9
+  - correction-T12 (SKILL.md:279): rust/core/src/engine/live_component.rs:1021 ensure_mark_ready when process_live returns; run on 1.4.0: a process_live that returns without mark_ready() lets the update end
+  - correction-C2b (references/connectors.md:13): as C2
+  - correction-C3b (references/connectors-vector.md:690): the citation of bool
+  - correction-C4b (references/connectors-vector.md:275): the citation of bool
+- Metadata patches:
+  - correction-metadata-dependencies: the eight core requirements pyproject.toml of v1.4.0 declares: {"dependencies": ["typing-extensions>=4.12", "click>=8.1.8", "rich>=14.0.0", "python-dotenv>=1.1.0", "watchdog>=7.0.0", "numpy>=1.23.2", "psutil>=7.2.1", "msgspec>=0.19.0"]}
+  - correction-metadata-ast_node_count: the 451 exports the recipe runner matched at v1.4.0 (aggregates.exports, full mode, with the brief); 145 was 1.0.0's: {"ast_node_count": 451}
+  - correction-metadata-stats.exports_documented_in_array: the length of exports, 412; 115 was 1.0.0's: {"stats.exports_documented_in_array": 412}
+  - correction-metadata-stats.documented_surface_components: the names of exports that hold a dot, 24; 36 was 1.0.0's: {"stats.documented_surface_components": 24}
+- Metadata patch outcomes: `dependencies` applied; `ast_node_count` applied; `stats.exports_documented_in_array` applied; `stats.documented_surface_components` applied
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (SKF Skill Check quality score 95/100, 0 errors, 1 warning, nothing fixed: `links.local_markdown_resolves` reads the code span `ContextKey[T](key, *, detect_change=False)` at SKILL.md:150 as a Markdown link, which is GAP-189, left as it is)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no source line, citation prefix or node kind needed a fix. Missing: none. Unverified: `CodeAst` at `python/cocoindex/ops/code.py:329`. Left as WARN: 29 orphaned entries outside `exports[]`, the same as in the operation above: `AnyCallable`, `App.drop`, `App.drop_blocking`, `App.update`, `App.update_blocking`, `AsyncCallable`, `ComponentMountHandle.ready`, `EnvironmentBuilder.provide`, `EnvironmentBuilder.provide_async_with`, `EnvironmentBuilder.provide_with`, `EnvironmentBuilder.set_exception_handler`, `LiveComponentOperator.delete`, `LiveComponentOperator.mark_ready`, `LiveComponentOperator.update`, `LiveComponentOperator.update_full`, `Settings.from_env`, `TargetActionSink.from_async_fn`, `TargetActionSink.from_fn`, `TargetHandler.reconcile`, `TargetStateProvider.attachment`, `TargetStateProvider.target_state`, `_FunctionDecorator.__call__`, `_FunctionDecorator.as_async`, `_load_app`, `cocoindex (package)`, `create_core_component_processor`, `fn_ret_deserializer`, `is_live_component_class`, `ops.text.RecursiveSplitter.split`)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 17 files)
+- Active link: active_symlink_update: ok (1.4.0)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: true
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The version, the api names, the gotchas line and the section anchors are unchanged. The live component gotcha keeps its wording, since SKILL.md:279 still states its main claim.
