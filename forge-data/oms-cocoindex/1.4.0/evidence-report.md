@@ -643,3 +643,60 @@ The full v0.3.37 evidence report is preserved at `forge-data/oms-cocoindex/0.3.3
 - Regenerated: true
 - Triggers fired: gotchas (at the user's request, correction-U10; by write.md section 5 alone no trigger fires, since the old wording's main claim still stands in SKILL.md)
 - Notes: Only the third pitfall of the gotchas line changed, to the wording SKILL.md:279 gives; the version, the api names and the section anchors are unchanged.
+
+## Update Operation: 2026-12-20 (second)
+
+**Trigger:** user request of 2 text corrections (both in references/), started with `--from-test-report` on test report 20261220T025347Z-0b9a84ab, which passed at 99.15%; neither is a gap of that report, and no gap of the report was applied here
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** e64f3d6b (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 3
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes (text corrections, each checked against the source at v1.4.0 first and by running cocoindex 1.4.0):
+  - correction-W1 (references/component-api.md:496): live_component.rs:1027 and :1030; run: raised before `mark_ready()`, the error comes out of the update and no handler is called; raised after it, the engine logs "process_live failed after mark_ready", no handler is called and the update ends normally
+  - correction-W2 (references/resources.md:90): file.py:237 names `*.py`, not `*.md`; run: `included_patterns=["*.py"]` matches d/e/a.py as well as a.py
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: PASS (SKF Skill Check quality score 95/100, 0 errors, 1 warning, nothing fixed: `links.local_markdown_resolves` reads the code span `ContextKey[T](key, *, detect_change=False)` at SKILL.md:150 as a Markdown link, which is GAP-189, left as it is)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: WARN (no source line, citation prefix or node kind needed a fix. Missing: none. Unverified: `CodeAst` at `python/cocoindex/ops/code.py:329`. Left as WARN: 29 orphaned entries outside `exports[]`, as before this run: `AnyCallable`, `App.drop`, `App.drop_blocking`, `App.update`, `App.update_blocking`, `AsyncCallable`, `ComponentMountHandle.ready`, `EnvironmentBuilder.provide`, `EnvironmentBuilder.provide_async_with`, `EnvironmentBuilder.provide_with`, `EnvironmentBuilder.set_exception_handler`, `LiveComponentOperator.delete`, `LiveComponentOperator.mark_ready`, `LiveComponentOperator.update`, `LiveComponentOperator.update_full`, `Settings.from_env`, `TargetActionSink.from_async_fn`, `TargetActionSink.from_fn`, `TargetHandler.reconcile`, `TargetStateProvider.attachment`, `TargetStateProvider.target_state`, `_FunctionDecorator.__call__`, `_FunctionDecorator.as_async`, `_load_app`, `cocoindex (package)`, `create_core_component_processor`, `fn_ret_deserializer`, `is_live_component_class`, `ops.text.RecursiveSplitter.split`)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 17 files)
+- Active link: active_symlink_update: ok (1.4.0)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The version, the api names, the gotchas line and the section anchors are unchanged.

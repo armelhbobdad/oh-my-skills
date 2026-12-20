@@ -11,7 +11,7 @@
   "previous_source_commit": "5fe4f37a526e51516655832ec9814e7ca24ade9a",
   "confidence_tier": "Deep",
   "spec_version": "1.3",
-  "generation_date": "2026-12-20T04:12:35Z",
+  "generation_date": "2026-12-20T04:18:58Z",
   "update_workflow": "skf-update-skill",
   "update_trigger": "drift report drift-report-20261218-225346.md (CRITICAL, 288 findings)",
   "description": "Build incremental data pipelines with cocoindex v1.4.0, a Python framework on a Rust engine for ETL, RAG indexing, vector search and knowledge graphs. Use when writing or debugging cocoindex v1 code - App, Environment, @coco.lifespan, @coco.fn memoization and batching, mount / mount_each / use_mount, target states, live components, the 22 built-in connectors (Postgres, Qdrant, LanceDB, Neo4j, Kafka, S3, Google Drive, Snowflake and more), embedding and text-splitting ops, or the cocoindex CLI - and when porting a v0.3 flow. The v0.3 API (flow_def, FlowBuilder, DataScope, DataSlice) does not exist in v1; do not mix the two vocabularies.",

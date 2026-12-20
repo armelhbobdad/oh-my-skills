@@ -87,7 +87,7 @@ files = localfs.walk_dir(sourcedir, recursive=True,
     ))
 ```
 
-- Patterns are [globset](https://docs.rs/globset) globs, matched against the whole relative path with forward slashes. `*` also matches `/`, so `*.md` and `**/*.md` both match at any depth, although the docstring says `*.md` matches in the root only; `{*.md,*.txt}` matches either [SRC:python/cocoindex/resources/file.py:L232] [SRC:rust/ops_text/src/pattern_matcher.rs:L8].
+- Patterns are [globset](https://docs.rs/globset) globs, matched against the whole relative path with forward slashes. `*` also matches `/`, so `*.md` and `**/*.md` both match at any depth, although the docstring says `*.py` matches in the root only; `{*.md,*.txt}` matches either [SRC:python/cocoindex/resources/file.py:L232] [SRC:rust/ops_text/src/pattern_matcher.rs:L8].
 - An excluded directory excludes everything in it. An excluded pattern that starts with `!` lets a path back in, whichever pattern excluded it and wherever it stands in the list: above, `.github/node_modules/x.md` is let in although `**/node_modules/**` comes last [SRC:rust/ops_text/src/pattern_matcher.rs:L176]. The walk must also be able to enter the folder: with `["**/.*", "!**/ci.md"]`, `.github/ci.md` stays out, because `.github` itself is excluded. Write `!**/.github/**` or `!.github/ci.md` [SRC:rust/ops_text/src/pattern_matcher.rs:L209].
 - Both calls get the path relative to the root of the walk or listing. Object-store sources apply `is_dir_included` to each folder above an object, so excluded folders work in `amazon_s3.list_objects` as they do in `localfs.walk_dir` [SRC:python/cocoindex/connectorkits/_object_store.py:L38].
 
