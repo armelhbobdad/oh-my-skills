@@ -1,0 +1,56 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-storybook-react-vite"
+    ],
+    "always_on_tokens": 943,
+    "on_trigger_tokens": {
+      "oms-storybook-react-vite": 5442
+    }
+  },
+  "timestamp": "2026-12-20T00:26:56Z",
+  "run_id": "2z2StaV2",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-storybook-react-vite",
+            "verdict": "pass",
+            "score": 100,
+            "report": "test-report-oms-storybook-react-vite-20261219T233901Z-218cb8cf.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": [
+    "gotchas_left_off: oms-storybook-react-vite: Gotchas left off the line: 8 new gotchas: (1) `globalTypes.<name>.defaultValue` is gone, use `initialGlobals`; (2) `parameters.options.storySort` in `preview.ts` is no longer read, use `storySorts` in `main.ts`; (3) `typescript.reactDocgen` has no effect while `features.docgenServer` is on and is deprecated for removal in Storybook 12; (4) the `provider: \"playwright\"` string of a Vitest browser config, pass `playwright({})`; (5) `parameters.componentSubtitle`, the `.story` annotation and the context`s `kind` and `story` are gone (1 to 5: bullets of `## v11 Breaking Changes a Story Author Meets`); (6) v10 consolidates `@storybook/*` sub-packages into one `storybook` package; (7) CSF2 default-export stories are not v11 style; (8) import `composeStories` and `setProjectAnnotations` from `@storybook/react-vite` (6 to 8: bullets of `## Gotchas`). The 3 slots went first to the 3 prior pitfalls the current SKILL.md still states, in their prior order. To give one a slot, remove from the `|gotchas:` line a prior pitfall that SKILL.md states only in other prose, then re-run export."
+  ]
+}

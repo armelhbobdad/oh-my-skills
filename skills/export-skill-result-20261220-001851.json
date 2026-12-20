@@ -1,0 +1,54 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "CLAUDE.md"
+    },
+    {
+      "type": "manifest",
+      "path": "skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "oms-uitripled"
+    ],
+    "always_on_tokens": 943,
+    "on_trigger_tokens": {
+      "oms-uitripled": 4715
+    }
+  },
+  "timestamp": "2026-12-20T00:18:51Z",
+  "run_id": "5NkAm0DD",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation",
+      "evidence": {
+        "test_results": [
+          {
+            "skill": "oms-uitripled",
+            "verdict": "pass",
+            "score": 100,
+            "report": "test-report-oms-uitripled-20261219T225757Z-b2faa72b.md"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": []
+}

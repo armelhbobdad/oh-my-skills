@@ -459,3 +459,64 @@
 
 - Active symlink: active_symlink_update: flipped (1.6.14 -> 1.6.16); verify: active_symlink_update: ok (1.6.16)
 - Workspace clone: not moved, at the user's request (verify-publish.md section 9 skipped); it holds ba3631f2
+
+## Update Operation: 2026-12-19 (two corrections the maintainer named, gap-driven repair of 1.6.16)
+
+**Trigger:** the maintainer's request, run as `--from-test-report` beside test report 20261219T231444Z-0221a2de (pass, 99%), none of whose gaps this run applied
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 29f88df7 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0: one clause of SKILL.md line 233 and the `dependencies` list of metadata.json
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 2
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- All 17 listed dependencies were compared with `[project] dependencies` of pyproject.toml at 29f88df7: ten match, six took the source's range, and `instructor` left the list (only the extras `instructor`, `llama-cpp` and `dev` name it). No package was added. `ladybug` is listed without the environment marker of pyproject.toml L133; L132 gives macOS 13/14 `ladybug>=0.17.0,<0.18`
+- The report's 48 gaps stay as they were, `run_migrations` (GAP-038) and `body.max_tokens` (GAP-048) among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes:
+  - {"gap_id": null, "summary": "User's correction: HYBRID_COMPLETION defers to GRAPH_COMPLETION with only a logged warning, not silently (cognee/modules/search/methods/get_retriever_output.py:60-67)", "file": "SKILL.md", "line": 233}
+- Metadata patches:
+  - {"gap_id": null, "summary": "User's correction: the dependencies list takes the ranges of pyproject.toml [project] dependencies at v1.6.16 (six changed), and drops instructor, now only in extras", "set": {"dependencies": ["openai>=1.80.1", "litellm>=1.102.2,<2.0.0", "pydantic>=2.13", "sqlalchemy>=2.0.39,<3.0.0", "aiosqlite>=0.20.0,<1.0.0", "alembic>=1.13.3,<2", "lancedb>=0.39.0,<0.40.0", "pylance>=12.0.0,<12.1.0", "ladybug==0.22.3", "networkx>=3.4.2,<4", "fastembed>=0.9.1,<0.10", "fastapi>=0.116.2,<1.0.0", "uvicorn>=0.34.0,<1.0.0", "fastapi-users[sqlalchemy]>=15.0.2", "tiktoken>=0.8.0,<1.0.0", "structlog>=25.2.0,<26"]}}
+- Metadata patch outcomes:
+  - {"gap_id": null, "field": "dependencies", "outcome": "applied", "why": null}
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: WARN (quality score 90/100: frontmatter 30, description 30, body 10, links 10, file 10; 0 errors, 1 warning: body.max_tokens, body token estimate 7450 exceeds max 5000; --fix changed nothing; body.max_tokens: no Tier 2 section without a [MANUAL] block left to move)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: PASS (110/110 entries, 109 exports; 0 missing/orphaned/stale; 0 citation findings (1378 citations scanned, 200 matched); 78 node kinds checked; 3 line checks skipped; no finding for fix or relabel)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 7 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed one clause of SKILL.md and the dependencies list: no headline name, version, gotchas line (`gotchas resolve` returned the prior line) or anchor changed, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (a repair reads the pinned commit 29f88df7).

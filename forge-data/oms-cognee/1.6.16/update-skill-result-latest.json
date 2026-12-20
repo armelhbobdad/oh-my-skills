@@ -8,15 +8,7 @@
     },
     {
       "type": "skill",
-      "path": "skills/oms-cognee/1.6.16/oms-cognee/references/full-api-reference.md"
-    },
-    {
-      "type": "skill",
       "path": "skills/oms-cognee/1.6.16/oms-cognee/metadata.json"
-    },
-    {
-      "type": "skill",
-      "path": "skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md"
     },
     {
       "type": "skill",
@@ -25,26 +17,29 @@
     {
       "type": "skill",
       "path": "forge-data/oms-cognee/1.6.16/evidence-report.md"
-    },
-    {
-      "type": "skill",
-      "path": "skills/oms-cognee/active"
     }
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 16,
-    "files_modified": 7,
+    "exports_affected": 0,
+    "files_modified": 4,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-18T09:28:26Z",
-  "run_id": "nTiYDILv",
+  "timestamp": "2026-12-19T23:48:46Z",
+  "run_id": "am4F3V1e",
   "headless_decisions": [],
   "warnings": [
-    "provenance: 19 new export(s) off the public surface of this public-api skill not added (the summary's not_public lists each with its file): status_pipeline_name, ForgetTarget, delete_data_memory, reset_memory_status, download_frontend_assets, find_frontend_path, get_frontend_cache_dir, get_frontend_download_info, install_frontend_dependencies, is_development_frontend and 9 more",
-    "gotchas_left_off: `cognee.run_startup_migrations` no longer exists: use `cognee.run_migrations()`; `cognee.pipelines` is `cognee/modules/pipelines/`, not the `cognee/pipelines/` package; `search()` defaults to `SearchType.HYBRID_COMPLETION`: pin `query_type` when the result shape matters; a blocking `remember()` raises on failure by default; `cognee.agent_memory` requires an async function; `cognee.serve()` takes only `url` and `api_key`, and a bare call reconnects only to a saved API-key connection; `visualize_graph` HTML embeds session history unless `include_session_events=False`; `cognee.start_ui` is sync and requires `pid_callback`; `cognee.start_visualization_server` is a module, not a function; `SearchType.TRIPLET_COMPLETION` is deprecated: it runs as `GRAPH_COMPLETION`; `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call. The snippet's 3 slots went to the prior pitfalls SKILL.md still states.",
-    "Spec compliance: WARN (body.max_tokens: no Tier 2 section without a [MANUAL] block left to move); body token estimate 7446 exceeds max 5000",
-    "workspace-clone-not-updated: skipped at the user's request; /home/armel/.skf/workspace/repos/github.com/topoteretes/cognee holds ba3631f2ed363a6ea50d649c34c56885af6b36fe, so test-skill stops with workspace-drift until it holds 29f88df74bc13b1bae891480db965d6ee9cbdb5e"
+    "rule-departure: gap-driven.md:30, :56, :122 and :147 (repair only the report's gaps, the manifest built by skf-parse-gaps.py translate and never by hand, and an empty manifest goes to report.md as no-changes): at the user's request the change manifest holds the user's two corrections (metadata.json dependencies, SKILL.md:233) in place of report 0221a2de's gaps, and was written by this run; translate ran first and routed 0 of that report's 48 gaps, so none was repaired, GAP-038 (run_migrations) and GAP-048 (body.max_tokens) included",
+    "rule-departure: gap-driven.md:139 (record each warning translate returns): its 48 lines \"test-report: not routed\" (46 observation, 1 stale-documentation, 1 external-validator) are not repeated here, since the report's gaps are not this run's input",
+    "rule-departure: gap-driven.md:113 and :117 (rules R2 and R4, a structural fix or a metadata patch comes from a gap of a test report): the two entries are the user's corrections, with no gap_id, category or severity, since no gap was invented for them",
+    "rule-departure: gap-driven.md:30 and gap-spot-check.md:30 (read only the source lines the gaps name): pyproject.toml and cognee/modules/search/methods/get_retriever_output.py were read at the pinned commit, though no gap names them, to check the two corrections",
+    "rule-departure: SKILL.md:33 (load one step file at a time): gap-driven.md was read before load-baseline.md section 4 finished, and gap-spot-check.md, merge.md, merge-write.md and the first part of write.md were read before gap-driven.md section 3 was done",
+    "rule-departure: write.md:131 (--test-report-run-id goes with a gap-driven run, the report it applied): not passed, since this run applied no gap of report 0221a2de, so provenance-map.json records no applied report (test_report_run_id null, as before)",
+    "rule-departure: write.md:209 (a gap-driven run writes the test-report Trigger with the report it applied): the evidence report's Trigger names the maintainer's request, and report 0221a2de as one no gap of which was applied",
+    "spec-compliance: body.max_tokens: no Tier 2 section without a [MANUAL] block left to move (body token estimate 7450 exceeds max 5000; it was 7446 before this run; GAP-048 stays by the user's instruction)",
+    "rule-departure: SKILL.md:33 (load one step file at a time), later steps: write-metadata.md was read during the spot-check step, write.md section 5 during the merge, verify-publish.md before write.md was done, and report.md, health-check.md and shared/health-check.md before the report step ran",
+    "rule-departure: report.md:267 (exports_affected is the gap count in gap-driven mode): set to 0, since no export changed and translate counted 0 gaps; gap-records counted the two hand-written manifest entries as 2",
+    "rule-departure: shared/health-check.md:61 (with a finding, load health-check-findings.md and draft, queue or submit it): by the user's instruction nothing is filed on GitHub and no draft or queue file is written; the findings are only in the run's final message"
   ]
 }

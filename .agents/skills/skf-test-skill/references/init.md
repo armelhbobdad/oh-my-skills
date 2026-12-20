@@ -32,6 +32,9 @@ forgeTierRwHelper: '{project-root}/_bmad/skf/scripts/skf-forge-tier-rw.py'
 # if it is missing. It runs the workspace drift guard, once per repository
 # of a stack skill.
 checkWorkspaceDriftHelper: '{project-root}/_bmad/skf/scripts/skf-check-workspace-drift.py'
+# `{sourceRootHelper}` is SKF's `skf-source-root.py`; §5 HALTs if it is
+# missing. It gives the absolute path of the source root metadata.json records.
+sourceRootHelper: '{project-root}/_bmad/skf/scripts/skf-source-root.py'
 # `{runLockHelper}` is SKF's `skf-run-lock.py`; §6a HALTs if it is
 # missing. §6a takes the run lock and the run id through it, and it stays
 # bound for the rest of the run: SKILL.md Workflow Rules renew the lock
@@ -223,12 +226,19 @@ This section reads no file: §4's call applied a valid `tier_override` already (
 Read `metadata.json` to extract:
 - `name`: display name
 - `skill_type`: single or stack (needed for mode detection)
-- `source_root`: the source tree the skill was extracted from; bind `{source_path}` ← `source_root` (null or absent for a docs-only skill and a stack skill)
 - `source_commit`: pinned commit the skill was extracted against (may be null for docs-only skills, `"local"` for non-git sources, or a per-repo map for stack skills)
 - `source_ref`: pinned ref (tag/branch/`HEAD`) used at extraction time
 - `generation_date`: when skill was generated
 - `confidence_tier`: tier used during creation
 - `generated_by`: the SKF workflow that built the skill (coverage-check §2 reads it at Quick tier)
+
+**The source tree the skill was extracted from.** metadata.json records its `source_root` relative to the project root or as `~/...` (an absolute path in an older skill), and a shell never expands a quoted `~`, so do not bind it by hand. Use `{sourceRootHelper}` (SKF's `skf-source-root.py` helper under the module root) and, from `{project-root}`, run:
+
+```bash
+uv run {sourceRootHelper} resolve --metadata "{resolved_skill_package}/metadata.json" --project-root "{project-root}"
+```
+
+Bind `{source_path}` ← its `source_root`, the absolute path (null for a docs-only skill and a stack skill, and without a call when §2 found no metadata.json). If the helper is missing, HALT (`halt_reason: "helper-missing"`, phase `init:workspace-drift`) with: "Error: cannot locate skf-source-root.py at {project-root}/_bmad/skf/scripts/skf-source-root.py. Ask the bmad skill to run `bmad setup skf` from the project root." If it exits non-zero or prints no JSON, HALT (`halt_reason: "helper-failed"`, phase `init:workspace-drift`) with its stderr message.
 
 ### 5b. Verify Workspace HEAD Matches Pinned Commit
 
@@ -248,7 +258,7 @@ uv run {checkWorkspaceDriftHelper} "{tree}" --pinned-commit "{pinned_commit}" [-
 
 Log each call's `log_message`, then act on the statuses together:
 
-- **Any `mismatch`** (exit 2): HALT (`halt_reason: "workspace-drift"`, phase `init:workspace-drift`), displaying the `halt_message` of every tree that drifted, verbatim: it names the pinned commit and ref, the workspace HEAD, the `git checkout` that re-syncs the tree, and `--allow-workspace-drift`. The test report has not been created; no partial writes.
+- **Any `mismatch`** (exit 2): HALT (`halt_reason: "workspace-drift"`, phase `init:workspace-drift`), displaying the `halt_message` of every tree that drifted, verbatim: it names the pinned commit and ref, the workspace HEAD, the `git checkout` that re-syncs the tree (or, when the repository does not hold the pinned commit, what works instead), and `--allow-workspace-drift`. The test report has not been created; no partial writes.
 - **Any `overridden`, and no `mismatch`:** carry `workspaceDrift: overridden` into the report frontmatter. The later steps read it there, never the flag: score.md §6's `settle` demotes a PASS under drift to `pass-with-drift` and writes `update-skill` as its `nextWorkflow`, never `export-skill`, and coverage-check §4c skips its line check. A flag passed on a clean tree changes nothing. Continue.
 - **Otherwise** every call is `ok` or `skipped`: set `workspaceDrift: ok` when at least one tree was checked, else `not-checked`, and continue.
 - A call that exits 1 or prints no JSON could not read its tree (for example, `git` is not installed): log `workspace_drift_check: skipped (helper error: {its stderr})`, keep `workspace-drift-not-checked: {tree}: {its first stderr line, or no output}` as a warning §6b records, count it as `skipped`, and continue. A tree skipped above (no `source_root`, no tree on disk, no pinned commit) is expected and keeps no warning.

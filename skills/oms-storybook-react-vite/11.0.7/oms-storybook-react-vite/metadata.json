@@ -4,12 +4,12 @@
   "skill_type": "single",
   "source_authority": "community",
   "source_repo": "https://github.com/storybookjs/storybook",
-  "source_root": "/home/armel/.skf/workspace/repos/github.com/storybookjs/storybook",
+  "source_root": "~/.skf/workspace/repos/github.com/storybookjs/storybook",
   "source_commit": "d8b372ae20f34043f4aebb174244af3333f38243",
   "source_ref": "v11.0.7",
   "confidence_tier": "Deep",
   "spec_version": "1.3",
-  "generation_date": "2026-12-18T12:33:18Z",
+  "generation_date": "2026-12-19T23:34:33Z",
   "description": "Authors Storybook v11 stories using the consolidated `storybook` package import surface for React plus Vite. Use when writing or editing `*.stories.tsx`, `preview.ts`, or `.storybook/main.ts` files on a Storybook 11 project, including CSF3 story syntax, `play` functions with `storybook/test`, `preview-api` hooks, theming, MDX doc blocks from `@storybook/addon-docs/blocks`, and the a11y, themes, and vitest addons. Covers the `@storybook/react-vite` framework, `@storybook/react` renderer, and `@storybook/builder-vite` layer model so defects can be located at the right layer. Do NOT use for first-time project setup, framework selection, or upgrade migration (those flows are covered by the official upgrade CLI). Do NOT generate CSF2 default-export story arrays: v11 uses CSF3 named exports with the `satisfies` meta pattern, and training data frequently shows `@storybook/*` sub-package import paths that the single `storybook` package replaced, and v10 APIs that v11 removed.",
   "language": "typescript",
   "ast_node_count": 710,
@@ -439,7 +439,7 @@
   "tool_versions": {
     "ast_grep": "0.51.3",
     "qmd": "2.0.1",
-    "skf": "14.1.0"
+    "skf": "14.1.4"
   },
   "confidence_distribution": {
     "t1": 732,

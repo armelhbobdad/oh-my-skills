@@ -1,0 +1,46 @@
+{
+  "skill": "skf-update-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/references/source-declarations.md"
+    },
+    {
+      "type": "skill",
+      "path": "skills/oms-storybook-react-vite/11.0.7/oms-storybook-react-vite/metadata.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/provenance-map.json"
+    },
+    {
+      "type": "skill",
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/evidence-report.md"
+    }
+  ],
+  "summary": {
+    "update_status": "success",
+    "exports_affected": 1,
+    "files_modified": 4,
+    "validation_status": "warnings",
+    "security_result": "pass"
+  },
+  "timestamp": "2026-12-19T23:36:21Z",
+  "run_id": "tBKvu1Ap",
+  "headless_decisions": [],
+  "warnings": [
+    "rule-departure: gap-driven.md:30, :56 and :120 (repair only the report's gaps, translated by skf-parse-gaps.py): at the user's request the change manifest holds the user's two edits of references/source-declarations.md in place of report c80be211's gaps, and was written by this run, not by translate; none of that report's gaps was translated or repaired, GAP-218 to GAP-221 included",
+    "rule-departure: gap-driven.md:113 (rule R2, STRUCTURAL_FIX takes a coherence or split-body finding of a test report): the two entries are the user's markdown edits, with no gap_id, category or severity, since no gap was invented for them",
+    "rule-departure: gap-driven.md:30 and gap-spot-check.md:30 (read only the source lines the gaps name): the declarations and comments of all 153 rows of references/source-declarations.md were read from the pinned source, though no gap names them, to check the new line 7 and to find cut-off descriptions",
+    "rule-departure: SKILL.md:33 (load one step file at a time): load-baseline.md and gap-driven.md were read together, gap-spot-check.md before gap-driven.md section 3 was done, and merge.md before the spot-check step finished",
+    "rule-departure: write.md:131 (--test-report-run-id goes with a gap-driven run, the report it applied): not passed, since this run applied no gap of report c80be211, so provenance-map.json records no applied report (test_report_run_id null)",
+    "rule-departure: verify-publish.md:133 (--no-line-moves only under the drift override): passed at the user's instruction, so fix moves no line of MaybeMocked, MaybeMockedDeep, MaybePartiallyMocked or MaybePartiallyMockedDeep (GAP-218 to GAP-221): code/core/src/test/spy.ts:18 exports them with export type *, and lines 3 to 6 only import them",
+    "provenance: MaybeMocked line 18 does not define it; definition lines 3 (left at code/core/src/test/spy.ts:18, its export line, by the user's instruction: line-moves-skipped)",
+    "provenance: MaybeMockedDeep line 18 does not define it; definition lines 4 (left at code/core/src/test/spy.ts:18, its export line, by the user's instruction: line-moves-skipped)",
+    "provenance: MaybePartiallyMocked line 18 does not define it; definition lines 5 (left at code/core/src/test/spy.ts:18, its export line, by the user's instruction: line-moves-skipped)",
+    "provenance: MaybePartiallyMockedDeep line 18 does not define it; definition lines 6 (left at code/core/src/test/spy.ts:18, its export line, by the user's instruction: line-moves-skipped)",
+    "provenance: 230 entries name an export metadata.json exports[] does not list (orphaned), the same entries as before this run; none was changed",
+    "rule-departure: report.md:267 (exports_affected is the gap count in gap-driven mode): set to 1, the one name whose row this run changed (isViewportOverlayUnderlay), since this run repaired no gap"
+  ]
+}

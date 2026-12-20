@@ -104,7 +104,26 @@ cites (never read; default `metadata.json`):
             it in `missingTypes` and with the file and line `exports[]`
             records for it, then how many more, and its remediation
             corrects the denominator as the guard's gap says, then re-runs
-            Test Skill. Each `stale`
+            Test Skill. When the --surface result's `extraction` has a
+            `commonjs` list (the runner read the names from CommonJS
+            modules without running them, so it may lack a name), each
+            `stale` name is an Info `observation` gap `Not checked by
+            script: {name} (CommonJS export)` at the line that documents
+            the name, else `SKILL.md`, whatever the --stale result says of
+            it, unless the brief scopes out the file that defines it
+            (below; a module's one value is named as the skill writes it):
+            its issue says where the source declares it (`defined_at`) or its
+            provenance cites it (`source`), and its remediation asks no
+            change unless the package lacks the name. One that the
+            --input result's `sourceSearch` lists stands in no
+            JavaScript or TypeScript file of the source tree: it is `Not
+            found in the source: {name} (CommonJS export)` in its place, a
+            Medium `stale-documentation` gap with a null `why`, else an Info
+            `observation` that gives the `why`. Each documented member of
+            the module's one value that it lists has the same gap, always
+            Info, at its inventory `at`, and one under `unchecked`, which
+            stands in such a file, is `Not checked by script`.
+            The rest is for any other surface. Each `stale`
             name the --stale result (classify-stale) marks `fabricated` is a
             Critical `fabricated-signature` gap `Fabricated signature:
             {name}` at its `source` (one with no `source` is INVALID_INPUT,
@@ -160,7 +179,9 @@ cites (never read; default `metadata.json`):
             entry's star lifts included) needs it, and a
             malformed one is then INVALID_INPUT. Any other is a Medium `stale-documentation` gap
             `Stale documentation: {name}` at the line that documents the
-            name (with --skill-dir), else `SKILL.md`. That line is the
+            name, else `SKILL.md`. That line is one the --inventory result
+            records for the name when it records any (below). With
+            --skill-dir, the text gives a line too: the
             first that writes it as an export, the first tier that holds
             the name winning: (1) its first origin in the documented
             inventory's floor (load-coverage-inputs.py floor); (2) a
@@ -203,13 +224,15 @@ cites (never read; default `metadata.json`):
             `!` or `?` before whitespace, or at a table row's
             unescaped `|`, never inside a code span, and runs across a
             block's lines, so the line's other sentences and the row's other
-            cells still document a name (#1080). With no
-            such line, or without --skill-dir, the line that documents it
-            is the first `at` the --inventory result (validate-inventory.py,
+            cells still document a name (#1080). The text's line is the
+            one cited when the --inventory result (validate-inventory.py,
             which keeps an `at` only on a line that writes the name) gives
-            an entry of the name that is no `method`: SKILL.md's, then the
-            first file in path order, then its lowest line (#1006). With
-            none, the Source is `SKILL.md`. Each such `at` of the name is
+            it as an `at` of an entry of the name that is no `method`, or
+            gives the name no `at`. Any other time the line cited is the
+            first of those: SKILL.md's, then the
+            first file in path order, then its lowest line (#1006), so a
+            sentence that lists the name is not cited for its row. With
+            neither, the Source is `SKILL.md`. Each such `at` of the name is
             also one of a homonym's forms, whose own citations pick its
             declaring file first (#1077).
             An --inventory that is no object
@@ -1395,6 +1418,17 @@ def _inventory_places(forms: dict[str, list[tuple[str, int]]]) -> dict[str, str]
     return {name: f"{path}:{line}" for name, [(path, line), *_] in forms.items()}
 
 
+def _stale_place(name: str, documenting: dict[str, str], placed: dict[str, str],
+                 forms: dict[str, list[tuple[str, int]]]) -> str | None:
+    """The `file:line` a stale name's gap cites: the line the text gives (`_documenting_lines`) when the validated
+    inventory records it for the name too, or records none; else the first the inventory records
+    (`_inventory_places`). The text alone takes a sentence that lists a name for the place that documents it."""
+    line = documenting.get(name)
+    if name not in placed or line in {f"{path}:{number}" for path, number in forms[name]}:
+        return line
+    return placed[name]
+
+
 def _documents(doc: str | None, name: str) -> str:
     """The subject of a stale name's Issue: the line that documents it, else the skill."""
     return f"{f'`{doc}`' if doc else 'the skill'} documents `{name}`"
@@ -1660,12 +1694,15 @@ def _scoped_out_gap(name: str, row: dict, doc: str | None, brief: str) -> dict:
         [f"narrow `{glob}` so it no longer matches that file (to remove the glob instead, record a `demoted-exclude` "
          "scope-expansion amendment in the brief)"] if glob else [])
     who = f"the entry point `{entry}`" if isinstance(entry, str) and entry else "an entry point"
+    # the one value of a CommonJS module goes by the name the skill writes
+    called = "" if row["name"] == name else (
+        ", the module's `default`" if row["name"] == "default" else f" as `{row['name']}`")
     return _gap(
         "Medium", "stale-documentation", f"Stale documentation: {name}", doc or "SKILL.md",
         f"Decide whether `{name}` belongs on the surface: `{brief}` scopes out `{at}`, where it is defined, since "
         f"{' and '.join(causes)}. To keep its documentation, {' and '.join(fixes)}; else remove the documentation "
         f"of `{name}` at {doc or 'SKILL.md'}.",
-        issue=f"{_documents(doc, name)}, which {who} exports and `{at}` defines, a file `{brief}` scopes out "
+        issue=f"{_documents(doc, name)}, which {who} exports and `{at}` defines{called}, a file `{brief}` scopes out "
               "(`excluded.outsideScope`)",
         export=name)
 
@@ -1764,6 +1801,53 @@ def _unchecked_star_gap(name: str, stars: list[dict], doc: str | None, mapped: l
         export=name)
 
 
+# How the title of each gap of a documented name a CommonJS reading lacks ends: build-result-context.py counts them.
+COMMONJS_TITLE = " (CommonJS export)"
+
+
+def _unchecked_commonjs_gap(name: str, item: dict, doc: str | None, member: bool = False) -> dict:
+    """The Info `observation` of a documented name a CommonJS reading lacks: the runner runs no code, so it cannot
+    tell a name set at run time or by another module from one the package does not export, nor a `member` of the
+    module's one value that its instances inherit from one nothing has."""
+    declared, cited = item.get("defined_at"), item.get("source")
+    where = (f"; the source declares it at `{declared}`" if isinstance(declared, str) and declared else
+             f"; its provenance cites `{cited}`" if isinstance(cited, str) and cited else "")
+    inherited = ", nor one an instance inherits or gets in a way the class does not show"
+    return _gap(
+        "Info", "observation", f"Not checked by script: {name}{COMMONJS_TITLE}", doc or "SKILL.md",
+        f"No change unless the package does not export `{name}`{' and no instance has it' if member else ''}: the names "
+        "come from its CommonJS modules, read without running them, so check by hand that the package exports "
+        f"`{name}`{' or that an instance has it' if member else ''}.",
+        issue=f"{_documents(doc, name)}, which the names read from the package's CommonJS modules lack{where}. A "
+              f"name set at run time or by another module is not read{inherited if member else ''}",
+        export=name)
+
+
+def _unsearched(searched: dict) -> str:
+    """The files of reconcile-coverage.py's `sourceSearch` that could not be searched, ten at most, '' for none."""
+    files = [f"`{f}`" for f in searched.get("unread") or []]
+    more = f" and {len(files) - 10} more" if len(files) > 10 else ""
+    return f"; {', '.join(files[:10])}{more} could not be searched" if files else ""
+
+
+def _absent_commonjs_gap(item: dict, searched: dict, doc: str | None, cited: object) -> dict:
+    """The gap of a documented name that a CommonJS reading lacks and that stands in no JavaScript or TypeScript file
+    of the source tree (reconcile-coverage.py `sourceSearch`): Medium, as for an ES module's name the surface lacks,
+    else Info with the sign that the package may export it all the same (`why`)."""
+    name, why, at = item["name"], item.get("why"), doc or item.get("at") or "SKILL.md"
+    where = f"; its provenance cites `{cited}`" if isinstance(cited, str) and cited else ""
+    return _gap(
+        "Info" if why else "Medium", "observation" if why else "stale-documentation",
+        f"Not found in the source: {name}{COMMONJS_TITLE}", at,
+        f"Check by hand that the package exports `{name}`; if it does not, correct `{name}` to the name the source "
+        f"gives it, or remove its documentation at {at}.",
+        issue=f"{_documents(doc or item.get('at'), name)}, which the names read from the package's CommonJS modules "
+              f"lack{where}. None of the {searched['files']} JavaScript and TypeScript files searched holds the word "
+              f"(in or out of the brief's scope, `node_modules` left out){_unsearched(searched)}. That does not settle "
+              f"it: {why or 'a module the run did not read may still build the name or pass it on'}",
+        export=name)
+
+
 def _named_inputs(surface: object, signatures: object) -> tuple[dict | None, set[str], set[str]]:
     """The --surface result, the names --signatures lists in `missingTypes` and the names whose documented
     signature it compared (`comparedNames`), for a result that names its missing and stale exports."""
@@ -1792,11 +1876,12 @@ def _missing_gaps(cov: dict, surface: dict | None, types: set[str], meta: str) -
 
 def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str],
                 skill_dir: str | None, inventory: object = None) -> list[dict]:
-    """One gap per `stale` name: fabricated, a documented extra, not checked by script (cited at a file whose
+    """One gap per `stale` name: not checked when the surface is a CommonJS reading, which may lack a name
+    (`_unchecked_commonjs_gap`), else fabricated, a documented extra, not checked by script (cited at a file whose
     `export *` from another package no script resolves, #1005, or whose provenance map entry cites such a star's
     own line, `_entry_stars`, which a fabricated name then is not, #1070), or stale documentation (with its own
-    wording for a name defined in a file the brief scopes out, #796). A name no line documents (`_documenting_lines`)
-    is documented at its first inventory place (`_inventory_places`, #1006), else by the skill. Each of its
+    wording for a name defined in a file the brief scopes out, #796). The line that documents a name is one the
+    validated inventory records for it, when it records any (`_stale_place`, #1006). Each of its
     inventory places is a form whose own citations pick a homonym's declaring file first (`_documented_extra_at`,
     #1077)."""
     records: list[dict] = []
@@ -1812,16 +1897,32 @@ def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str]
             raise AdapterError("--stale is not classify-stale JSON (a list)")
         classified = {i["name"]: i for i in stale if isinstance(i, dict) and isinstance(i.get("name"), str)}
     names = _names(cov, "stale", "--input")
+    extraction = (surface or {}).get("extraction")
+    commonjs = isinstance(extraction, dict) and isinstance(extraction.get("commonjs"), list)
+    searched = _object(cov.get("sourceSearch") or {"absent": []}, "--input sourceSearch", "absent")
+    absent = {item["name"]: item for item in _list(searched, "absent", "--input sourceSearch")}
     # the lines that document each name, read once for every stale name
     documenting = _documenting_lines(Path(skill_dir)) if skill_dir and names else {}
-    # the validated inventory's places of each name's forms (#1077), the first that of a name no line documents
-    # as an export (#1006)
+    # the validated inventory's places of each name's forms (#1077): the line a stale name's gap cites is one of
+    # them when it has any (#1006)
     forms = _inventory_forms(inventory)
     placed = _inventory_places(forms)
+    # the surface names a CommonJS module's one value as the source does: {that name: the first one the skill writes}
+    counted = _sibling("validate-inventory.py").counted_names(
+        (inventory or {}).get("exports"), extraction.get("otherNames")) if commonjs else {}
+    written = {source: name for name, source in reversed(counted.items()) if source not in counted}
     for name in names:
-        item = classified.get(name) or {}
+        item, said = classified.get(name) or {}, written.get(name, name)
         cited = item.get("source")
-        doc = documenting.get(name) or placed.get(name)
+        doc = _stale_place(said, documenting, placed, forms)
+        if commonjs:
+            if not outside_read:
+                outside, outside_read = _outside_scope(surface, classified, skill_dir, forms), True
+            row = (outside or {}).get(name)
+            records.append(_scoped_out_gap(said, row, doc, _brief_of(surface)) if row and _scoped_out_by(row)
+                           else _absent_commonjs_gap(absent[name], searched, doc, cited) if name in absent
+                           else _unchecked_commonjs_gap(said, item, doc))
+            continue
         # the stars whose own line a map entry of the name cites (#1070), read like those stars
         starred = _star_entries(item)
         if starred and stars is None:
@@ -1899,7 +2000,10 @@ def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str]
             f"{doc or 'SKILL.md'}: the enumerated source surface does not export it.",
             issue=f"{_documents(doc, name)}, which the enumerated source API surface lacks",
             export=name))
-    return records
+    # a documented member of the one value a CommonJS module exports is no stale name
+    return records + [_absent_commonjs_gap(item, searched, None, None) for name, item in absent.items()
+                      if name not in names] + [_unchecked_commonjs_gap(item["name"], {}, item.get("at"), member=True)
+                                               for item in searched.get("unchecked") or []]
 
 
 def _residual_gap(cov: dict, meta: str) -> list[dict]:

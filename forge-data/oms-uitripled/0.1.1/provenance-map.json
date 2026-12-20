@@ -6,8 +6,8 @@
   "source_commit": "05d18376db775072ed61d0cab8ea184f8f527429",
   "source_ref": "HEAD",
   "generated_at": "2026-04-11T00:00:00Z",
-  "last_update": "2026-12-16T15:15:42Z",
-  "update_type": "incremental",
+  "last_update": "2026-12-19T22:53:25Z",
+  "update_type": "gap-driven",
   "update_operations": [
     {
       "date": "2026-04-11T11:33:03Z",
@@ -4119,9 +4119,9 @@
       "signature_source": "T1"
     }
   ],
-  "test_report_run_id": null,
-  "files_changed": 46,
-  "exports_affected": 51,
+  "test_report_run_id": "20261216T152720Z-768db353",
+  "files_changed": 0,
+  "exports_affected": 0,
   "confidence_tier": "Deep",
   "manual_sections_preserved": 4,
   "file_entries": [

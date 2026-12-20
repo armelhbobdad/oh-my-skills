@@ -92,137 +92,137 @@
       "sourceType": "github"
     },
     "bmod-skf": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "6f125866803d22ec27ef8415ab96f2c5db0a18ebfa5832b608b1f86ed07a3048",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "9f890e8c983bac1ed8d52fc4b0b3bcf3003fde284de4d98a0f1c35f664157776",
+      "ref": "v14.1.4",
       "skillPath": "skills/bmod-skf/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-analyze-source": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "f562ae860822aa4ba859db956a9532f8190a44afa986d178805ebc779cf2659b",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "6c92230cc97b16837a11f49a3cae2e03bac2c657f9c4632c4c1a539739b7f320",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-analyze-source/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-audit-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "304203d8945e674b9665b5579b4b20962d5bed864dd5f8071fb3f19ff5609f94",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "bc69bd9134be5e61a1ff94136922b9c10c4b61374deec7378dbb8be602496dc1",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-audit-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-brief-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "e65c0ee5bcfaa3ec85118aac97df69df09b8a3dc64153dd417c31e85e749b8ae",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-brief-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-campaign": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "008159d940d657f7af9c6e7560f8ece8f0e51732a0832edfefe6648720c767c6",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-campaign/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-create-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "6a9c94e9e8ce5cf63d25ff4236466ce3e25cb593761211b2012dec6b8137f7c2",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "6dc36ca0180a7760f0ba14270f8f2a7f667e3a70013ae3034fb0c5c8618a1953",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-create-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-create-stack-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "734b5ece93d95916cd56ad7db3e3a43a73e690b423155cf1d16093f79fd38ca3",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-create-stack-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-drop-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "5ee3ea7ba92f650597b8d86acdc1811741bcd861eef1a2696ebbc8c855a398a8",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-drop-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-export-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "cc8904d668d40ab3f2b8ee55166a84c4a6423894a6abbff227f0efefb4e52a4b",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-export-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-forger": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "ad42f12b18151ab36889ec81ff7988516f467bc1f3a7b6d2dde6e8cfbefa3df5",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "54db86f3156aa90ffbd4a7a98e798282fe41f8c92fbe909f00aef4b89d532ec0",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-forger/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-init-forge": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "e1e5cdcdafa203cd707399819150d70997d218506acdac2b104545605cb6a498",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-init-forge/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-quick-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "715273f7780b1accbdaec1e222dd5412946ed9e526b34313589e16e75efe4d6b",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "7132bbd967d2e7b0dfb8c7781a36be37975608d39dc4fd4f35ee512041125575",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-quick-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-refine-architecture": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "148f82f48ba955fc2c8a42e794a98420def246d10a916cfb34f9bb324f8bbb38",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-refine-architecture/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-rename-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "feb7eb352c6351e3a63bf0d9a9faca34f643385abacd7c86430eaeb4266a03c7",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-rename-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-test-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "370933e609469a78807291f904e5c8ff91bda3ef136cf0aeea2e9616cf2be3a0",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "bce43fb0f81b832c691b95048d19bc39f84c5f37407992701c8e1f3b29eb1858",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-test-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-update-skill": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
-      "computedHash": "535f835793e5f93fab4ed781f4584f70ac62b004d57a57046c748bf092cbd060",
-      "ref": "v14.1.2",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
+      "computedHash": "b4c74f6a4b6ee4ebeb09eca66e507462269154de553d791a94d488d0e6060838",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-update-skill/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"
     },
     "skf-verify-stack": {
-      "commit": "e54afc9da4dcaddd7e3b0f351910e096c35f6251",
+      "commit": "45f226da4c3114f93913ab7fce57dc622701d905",
       "computedHash": "75a3a927f7b07ad5a2c8468c0a7457cafacd2a04d2759242245dd9c039ec80aa",
-      "ref": "v14.1.2",
+      "ref": "v14.1.4",
       "skillPath": "skills/skf-verify-stack/SKILL.md",
       "source": "armelhbobdad/bmad-module-skill-forge",
       "sourceType": "github"

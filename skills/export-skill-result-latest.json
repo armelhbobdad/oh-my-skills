@@ -4,7 +4,7 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "skills/oms-cocoindex/1.4.0/oms-cocoindex/context-snippet.md"
+      "path": "skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md"
     },
     {
       "type": "config",
@@ -17,15 +17,15 @@
   ],
   "summary": {
     "skills": [
-      "oms-cocoindex"
+      "oms-cognee"
     ],
-    "always_on_tokens": 937,
+    "always_on_tokens": 943,
     "on_trigger_tokens": {
-      "oms-cocoindex": 6663
+      "oms-cognee": 19902
     }
   },
-  "timestamp": "2026-12-19T02:11:52Z",
-  "run_id": "tJ7BALfd",
+  "timestamp": "2026-12-20T00:35:42Z",
+  "run_id": "gyowdiGX",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",
@@ -35,10 +35,10 @@
       "evidence": {
         "test_results": [
           {
-            "skill": "oms-cocoindex",
+            "skill": "oms-cognee",
             "verdict": "pass",
-            "score": 99.15,
-            "report": "test-report-oms-cocoindex-20261219T012107Z-6468cf9d.md"
+            "score": 99,
+            "report": "test-report-oms-cognee-20261219T235125Z-e9284f6b.md"
           }
         ]
       }
@@ -51,7 +51,6 @@
     }
   ],
   "warnings": [
-    "gotchas_left_off: oms-cocoindex: **Gotchas left off the line:** Inside `process_live` use the operator: `coco.mount`, `mount_each` and `use_mount` raise `RuntimeError` there (SKILL.md ## Gotchas) | `deps=` is read once, when the function is decorated: pass per-call values as arguments (SKILL.md ## Gotchas) | A repeated `ContextKey` name or `mount_each` key raises `AlreadyDeclaredError`, a `ValueError` (SKILL.md ## Gotchas) | `logic_tracking` decides what a code change invalidates: `\"full\"` (the default) follows every `@coco.fn` function reached, and editing a plain helper without `@coco.fn` re-runs nothing (SKILL.md ## Gotchas) | `use_mount` returns what the child returns: `ResolvesTo[T]` only tells the type checker that a pending target comes back resolved (SKILL.md ## Gotchas) | The GPU runner works in this process by default: `COCOINDEX_RUN_GPU_IN_SUBPROCESS=1` moves GPU work to worker processes, and the function and its arguments must then be picklable (SKILL.md ## Gotchas) | `TableSchema`, `ColumnDef` and `mount_table_target` exist in many connector packages and are not interchangeable: write `postgres.TableSchema` (SKILL.md ## Gotchas) | `@coco.fn.as_async` batches take one item per call: the body gets a list, the caller does not pass one (SKILL.md ## Gotchas) | `cocoindex.connectorkits` and `cocoindex.inspect` are left out of this skill on purpose, apart from `connectorkits.target.ManagedBy` (SKILL.md ## Gotchas) | `coco.mount_each()`, `coco.map()`, `postgres.mount_table_target()`, `postgres.TableSchema.from_class()`, `SentenceTransformerEmbedder.embed()`, `IdGenerator.next_id()` and `FileLike.read_text()` are async: await each call (SKILL.md Quick Start). The line`s 3 slots went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-coco/skills/oms-cocoindex/1.4.0/oms-cocoindex/context-snippet.md` a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it. A left-off prior pitfall is different: this export takes it off the line, and no later export brings it back on its own. To keep one, write it back onto the `|gotchas:` line of `/home/armel/Projects/OSS/oms-wt-coco/skills/oms-cocoindex/1.4.0/oms-cocoindex/context-snippet.md` in place of another pitfall before the next export (a prior pitfall the current SKILL.md still states keeps its slot), or state it as a bullet under a gotchas heading in `/home/armel/Projects/OSS/oms-wt-coco/skills/oms-cocoindex/1.4.0/oms-cocoindex/SKILL.md`, from which it comes back as a new gotcha when a slot is free: on a full line, also remove from the `|gotchas:` line a prior pitfall that SKILL.md states only in other prose.",
-    "gotchas_dropped_wrong: oms-cocoindex: **Gotchas dropped as wrong:** All `mount*`, `App.update`, `App.drop`, `start`/`stop` and `coco.map` are async — wrap in `asyncio.run()` or use `update_blocking()` / `drop_blocking()` / `start_blocking()` / `stop_blocking()` from sync code (not-stated: SKILL.md no longer names `asyncio.run()`). A finding of the skill`s latest test report shows a `refuted` one wrong, and SKILL.md no longer names what a `not-stated` one names, so neither took a slot or was carried forward. If one is right after all, correct the SKILL.md line the finding cites, or restate the pitfall in SKILL.md with the names it gives, run `@Ferris TS` again, then re-run export: a pitfall a bullet of a gotchas place states comes back as a new gotcha."
+    "gotchas_left_off: oms-cognee: Gotchas left off the line: `temporal_cognify` is no longer a `cognify()` parameter: passing it emits a `DeprecationWarning` and has no effect; `functional_relationships` raises `TypeError` (Key API Summary row `cognee.cognify`) | `SearchType.TRIPLET_COMPLETION` is deprecated: it runs as `GRAPH_COMPLETION` (Key API Summary row `cognee.SearchType`) | `improve()` deprecates `node_name`, `result.memify_run` (read `result.stages`) and the `extraction_tasks`, `enrichment_tasks`, `data`, `node_type`, `vector_db_config` and `graph_db_config` keywords, which warn with a `FutureWarning` (Key API Summary row `cognee.improve`) | `cognee.run_migrations()` is the top-level migration entry point: `cognee.run_startup_migrations` (the v1.0.0 name) no longer exists and raises `AttributeError` (Deprecations & Gotchas) | `from cognee.pipelines import run_pipeline` gives the lightweight runner with no dataset locking or run records: import the orchestrator from `cognee.modules.pipelines` (Deprecations & Gotchas) | `search()` defaults to `SearchType.HYBRID_COMPLETION`, which can defer to `GRAPH_COMPLETION` with only a logged warning: pin `query_type` when the result shape matters (Deprecations & Gotchas) | a blocking `remember()` raises `CognifyFailedError` when the graph build fails: status \"errored\" only appears with `run_in_background=True` or `raise_on_error=False` (Deprecations & Gotchas) | `cognee.agent_memory` requires an async function: decorating a sync one raises `CogneeValidationError` (Deprecations & Gotchas) | `cognee.serve()` takes only `url` and `api_key`, and raises `CogneeConfigurationError` on 401/403 or when no saved API-key connection can be reused (Deprecations & Gotchas) | `visualize_graph` HTML embeds session history: pass `include_session_events=False` before sharing the file (Deprecations & Gotchas) | `cognee.start_ui` is sync and requires a `pid_callback` positional argument: do not await it (Deprecations & Gotchas) | `cognee.start_visualization_server` is a module, not a function: call `cognee.start_visualization_server.visualization_server(port)` (Deprecations & Gotchas) | `prune.prune_data()`, `prune.prune_system()`, `add()`, `cognify()`, `search()`, `remember()` and `recall()` are async: await each call (Quick Start). The 3 slots of the line went first to the prior pitfalls the current SKILL.md still states, in their prior order, then to new gotchas in source order. Review now whether the line holds the pitfalls that matter most: to give a left-off gotcha a slot, remove from the `|gotchas:` line of skills/oms-cognee/1.6.16/oms-cognee/context-snippet.md a prior pitfall that SKILL.md states only in other prose, then re-run export. A pitfall one of those SKILL.md places states comes back as a new gotcha, in source order, so removing it frees a slot only for a left-off gotcha stated before it."
   ]
 }

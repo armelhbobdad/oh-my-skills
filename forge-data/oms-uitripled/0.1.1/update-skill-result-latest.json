@@ -4,85 +4,39 @@
   "outputs": [
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md"
+      "path": "skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/blocks-and-sections.md"
+      "path": "forge-data/oms-uitripled/0.1.1/provenance-map.json"
     },
     {
       "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/catalog.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/integration.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/motion-components.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/native-components.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/types.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/ui-primitives.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/references/utils.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/metadata.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/context-snippet.md"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/cli.js"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/scripts/index.ts"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/provenance-map.json"
-    },
-    {
-      "type": "skill",
-      "path": "/home/armel/Projects/OSS/oms-wt-w6/forge-data/oms-uitripled/0.1.1/evidence-report.md"
+      "path": "forge-data/oms-uitripled/0.1.1/evidence-report.md"
     }
   ],
   "summary": {
     "update_status": "success",
-    "exports_affected": 51,
-    "files_modified": 15,
+    "exports_affected": 0,
+    "files_modified": 3,
     "validation_status": "warnings",
     "security_result": "pass"
   },
-  "timestamp": "2026-12-16T15:21:23Z",
-  "run_id": "5XgOcg9R",
+  "timestamp": "2026-12-19T22:55:42Z",
+  "run_id": "RZ52EVcy",
   "headless_decisions": [],
   "warnings": [
-    "source-version-lower: HEAD reads 0.0.1, older than 0.1.0; this update keeps the patch-version rule",
-    "metadata: stats.components_registered kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.components_documented kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.props_interfaces_extracted kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.components_unique kept from an earlier run; check it still describes this run's counts",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:30 and gap-spot-check.md:30 limit a repair to the gaps the report lists; at the user's instruction the run's only input is the user's request (the component counts in metadata.json stats), which report 768db353 does not list, and none of the report's 12 gaps is repaired",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:120 builds the change manifest through skf-parse-gaps.py translate, never by hand; translate takes only a report's gaps and would have routed GAP-011, so it was not run and change-manifest.json was written by hand with one `metadata update` entry whose gap_id, category and severity are null. The report's not-routed gaps are therefore not listed in these warnings",
     "metadata: stats.demo_files_excluded kept from an earlier run; check it still describes this run's counts",
-    "metadata: stats.design_variants kept from an earlier run; check it still describes this run's counts",
-    "gotchas_dropped_stale: **Stale gotchas dropped:** render entries from client components (170 of the 171 files start with `\"use client\"`, and every entry declares framer-motion): the line's 3 slots went to current gotchas. The pitfalls that do not join several no longer appear in the current SKILL.md, or a place in it now contradicts them with another version or name. A dropped pitfall comes back only as a new gotcha, and no update-skill run can restate it once the `|gotchas:` line update-skill reads no longer holds it: if one is still relevant and SKILL.md does not state it yet (for one that joins several pitfalls, each of them) in a bullet of a section whose heading names gotchas, pitfalls, caveats, warnings, deprecations, migration, breaking changes or import corrections (other SKILL.md prose that says it does not add it back), state it by hand in `/home/armel/Projects/OSS/oms-wt-w6/skills/oms-uitripled/0.1.1/oms-uitripled/SKILL.md`, in such a bullet between `<!-- [MANUAL:name] -->` and `<!-- [/MANUAL:name] -->` markers so a later update keeps it, then re-run export. For one that joins several pitfalls, state it whole in one such place, or each of its pitfalls in its own.",
+    "component-stats-definition: stats.components_registered, components_documented, components_unique and design_variants.react-shadcn were set to 173, the react-shadcn entries of packages/registry/registry.json, the meaning the 171 recorded at 0.1.0 has. skf-detect-registry.py:237-245 counts them otherwise: run on 05d18376 with the skill brief and its registry_path it gives components_registered 282 (every variant's entries), components_documented 18 (entries a Props contract links to), components_unique 282 and design_variants.react-shadcn 28 (entries it joined to a component by name)",
+    "props-interfaces-recount: stats.props_interfaces_extracted was set to 28, what skf-detect-registry.py:243 counts (the Props contracts in the brief's scope, one per name and file); the same count gives 27 at 0.1.0's commit a5ffb45b, so the 21 recorded there was counted another way. The provenance map holds 25 of the 28: second files declare NativeHoverCardProps, NativeLiquidButtonProps and NativeStartNowProps",
+    "rule-departed: .claude/skills/skf-update-skill/references/write.md:209 gives a gap-driven run the Trigger line of the test report it applied; this run applied no gap of the report, so the evidence report's Trigger names the user's request. write.md section 3 still took --test-report-run-id 20261216T152720Z-768db353, which keeps the value the provenance map already held",
     "provenance: 17 orphaned entries, in the provenance map and not in metadata.json exports[]: ComponentCategory, GridCell, HeroSection, NativeHoverCard, NativeHoverCardProps, THEME_STORAGE_KEY, ThemeMode, UILibrary, countSavedProjectComponents, createPage, extractSavedPages, fetchComponent, getCellKey, getGapSliderIndex, getGapValueFromIndex, initializeCells, isCellInSelection",
-    "workspace-clone-not-updated: user-instruction (this run was told to leave the shared source clones in ~/.skf/workspace/repos/ as they are, so verify-publish.md §9's advance did not run); /home/armel/.skf/workspace/repos/github.com/moumen-soliman/uitripled holds a5ffb45be05335d2c547436664cfbfb8c22d04df, so test-skill stops with workspace-drift until it holds 05d18376db775072ed61d0cab8ea184f8f527429"
+    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:33 says to load one step file at a time and never preload future steps; gap-driven.md, gap-spot-check.md, merge-write.md, write.md, write-metadata.md, verify-publish.md, health-check.md and the shared health check files were read alongside or just before the end of the step that comes before them. Each step was still run in order",
+    "rule-departed: .claude/skills/skf-update-skill/SKILL.md:16 says no stage reads another skill's folder; skf-create-skill's component-extraction.md and assembly-component-library.md were read, to tell what each component stats field counts",
+    "rule-departed: .claude/skills/skf-update-skill/references/gap-driven.md:30-31, gap-spot-check.md:30-31 and merge.md:29 say to read no source beyond what the gaps name and to write nothing outside the run folder; the registry and the component sources were read to make the counts, and a copy of registry.json, exports of the trees at a5ffb45b and 05d18376 and the counting helpers' output were written to the session's scratch folder. The shared source clone was only read and nothing in the project was touched by them",
+    "rule-departed: .claude/skills/skf-update-skill/references/report.md:267 gives exports_affected as the gap count in gap-driven mode; gap-records counted the user's request as one gap, but no gap was applied and no export changed, so the result records 0",
+    "rule-departed: _bmad/skf/scripts/shared/health-check-findings.md:31, :39, :129-141 and :276-284 have each health-check finding drafted on disk, put to the submit question and queued or filed; at the user's instruction the findings are only returned in the final message, with no draft, no queue file and no gh call"
   ]
 }
