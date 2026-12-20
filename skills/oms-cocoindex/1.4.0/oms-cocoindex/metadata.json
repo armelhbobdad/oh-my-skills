@@ -4,19 +4,19 @@
   "skill_type": "single",
   "source_authority": "community",
   "source_repo": "https://github.com/cocoindex-io/cocoindex",
-  "source_root": "/home/armel/.skf/workspace/repos/github.com/cocoindex-io/cocoindex",
+  "source_root": "~/.skf/workspace/repos/github.com/cocoindex-io/cocoindex",
   "source_commit": "e64f3d6b362e0acc7facefb256f2ef19af9e3372",
   "source_ref": "v1.4.0",
   "previous_version": "1.0.0",
   "previous_source_commit": "5fe4f37a526e51516655832ec9814e7ca24ade9a",
   "confidence_tier": "Deep",
   "spec_version": "1.3",
-  "generation_date": "2026-12-19T01:15:13Z",
+  "generation_date": "2026-12-20T04:18:58Z",
   "update_workflow": "skf-update-skill",
   "update_trigger": "drift report drift-report-20261218-225346.md (CRITICAL, 288 findings)",
   "description": "Build incremental data pipelines with cocoindex v1.4.0, a Python framework on a Rust engine for ETL, RAG indexing, vector search and knowledge graphs. Use when writing or debugging cocoindex v1 code - App, Environment, @coco.lifespan, @coco.fn memoization and batching, mount / mount_each / use_mount, target states, live components, the 22 built-in connectors (Postgres, Qdrant, LanceDB, Neo4j, Kafka, S3, Google Drive, Snowflake and more), embedding and text-splitting ops, or the cocoindex CLI - and when porting a v0.3 flow. The v0.3 API (flow_def, FlowBuilder, DataScope, DataSlice) does not exist in v1; do not mix the two vocabularies.",
   "language": "python",
-  "ast_node_count": 145,
+  "ast_node_count": 451,
   "exports": [
     "App",
     "AppConfig",
@@ -434,7 +434,7 @@
   "tool_versions": {
     "ast_grep": "0.51.3",
     "qmd": "2.0.1",
-    "skf": "14.1.2"
+    "skf": "14.1.5"
   },
   "confidence_distribution": {
     "t1": 451,
@@ -451,11 +451,20 @@
     "total_coverage": 1.4104,
     "scripts_count": 0,
     "assets_count": 0,
-    "exports_documented_in_array": 115,
-    "documented_surface_components": 36
+    "exports_documented_in_array": 412,
+    "documented_surface_components": 24
   },
   "generated_by": "skf-update-skill",
   "previous_generated_by": "skf-create-skill",
-  "dependencies": [],
+  "dependencies": [
+    "typing-extensions>=4.12",
+    "click>=8.1.8",
+    "rich>=14.0.0",
+    "python-dotenv>=1.1.0",
+    "watchdog>=7.0.0",
+    "numpy>=1.23.2",
+    "psutil>=7.2.1",
+    "msgspec>=0.19.0"
+  ],
   "compatibility": "==1.4.0"
 }

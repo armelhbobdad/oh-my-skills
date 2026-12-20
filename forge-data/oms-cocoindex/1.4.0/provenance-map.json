@@ -10,7 +10,7 @@
   "previous_source_ref": "v0.3.37",
   "generated_at": "2026-04-25T03:43:35Z",
   "update_workflow": "skf-update-skill",
-  "last_update": "2026-12-19T01:15:13Z",
+  "last_update": "2026-12-20T04:18:58Z",
   "previous_update": {
     "date": "2026-04-25",
     "update_type": "full-rewrite",
@@ -8856,9 +8856,9 @@
     }
   ],
   "update_type": "gap-driven",
-  "test_report_run_id": "20261219T002622Z-d12740c2",
-  "files_changed": 1,
-  "exports_affected": 3,
+  "test_report_run_id": null,
+  "files_changed": 0,
+  "exports_affected": 0,
   "confidence_tier": "Deep",
   "manual_sections_preserved": 3
 }

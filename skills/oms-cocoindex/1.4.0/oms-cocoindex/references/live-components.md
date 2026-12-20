@@ -42,7 +42,7 @@ await coco.mount(coco.auto_refresh(sync_users, interval=datetime.timedelta(minut
 
 - The delay is fixed: it starts when a cycle ends, so cycles never overlap [SRC:python/cocoindex/_internal/live_component.py:L652].
 - In a one-shot update the function runs once and `interval` is ignored [SRC:python/cocoindex/_internal/live_component.py:L655].
-- A cycle that fails goes to the exception handlers, and the next cycle still runs [SRC:python/cocoindex/_internal/live_component.py:L660].
+- When a cycle fails, because the function raises or a target state it declares itself cannot be written, the error goes to the exception handlers, or to the log when none is set, and the next cycle still runs [SRC:python/cocoindex/_internal/live_component.py:L660]. But when handlers are set and every one of them raises, the refreshing ends [SRC:python/cocoindex/_internal/live_component.py:L694]. In the first cycle the component that mounted it then fails with the last handler's exception, and the update raises it when that component is the app's main function. Later nothing is raised and only an `ERROR` log line shows it.
 - The component is mounted under the function's own name [SRC:python/cocoindex/_internal/live_component.py:L696].
 
 ## LiveComponentOperator
@@ -61,10 +61,10 @@ class LiveComponentOperator:
 ```
 `update_full` [SRC:python/cocoindex/_internal/live_component.py:L292] · `update` [SRC:python/cocoindex/_internal/live_component.py:L333] · `delete` [SRC:python/cocoindex/_internal/live_component.py:L388] · `mark_ready` [SRC:python/cocoindex/_internal/live_component.py:L416] · `read_committed_state` [SRC:python/cocoindex/_internal/live_component.py:L420] · `write_committed_state` [SRC:python/cocoindex/_internal/live_component.py:L443] · `report_exception` [SRC:python/cocoindex/_internal/live_component.py:L458]
 
-- `update_full()` runs `process()` and waits until everything under it is ready. A failure in there goes to the exception handler chain and is **not** raised to you [SRC:python/cocoindex/_internal/live_component.py:L303].
+- `update_full()` runs `process()` and waits until everything under it is ready. When the pass itself fails, the error goes to the nearest handler around the `update_full()` call, one set around the mount of the live component included; the next one out, the environment's last, gets it only if that one raises. With no handler it goes to the log. A component that `process()` mounts in the background does not see those handlers, except the environment's: its failure goes to the handlers set inside `process()`, then to the environment's, or to the log when there is none. `update_full()` raises only when handlers are set, every one of them raises, and what failed is the pass itself, not a component it mounted in the background. You then get the last handler's exception, although the docstring says nothing propagates [SRC:python/cocoindex/_internal/live_component.py:L303] [SRC:python/cocoindex/_internal/component_ctx.py:L249].
 - `update(subpath, processor_fn, ...)` mounts or refreshes one child. `processor_fn` may be a `LiveComponent` class: it is then mounted as a nested live component [SRC:python/cocoindex/_internal/live_component.py:L350].
 - `delete(subpath)` removes one child and what it declared. If the cleanup fails, the next reconciliation tries it again [SRC:python/cocoindex/_internal/live_component.py:L398].
-- `read_committed_state(key)` returns what an earlier run stored under `key`, through `coco.use_state` in `process()` or through `write_committed_state`, or `None`. Use it to decide whether a full pass is needed at start [SRC:python/cocoindex/_internal/live_component.py:L423].
+- `read_committed_state(key)` returns the value last stored under `key` with `write_committed_state`, by an earlier run or by this one, or `None`. A value kept with `coco.use_state` is not visible to it, although its docstring says it is [SRC:python/cocoindex/_internal/live_component.py:L423]: the two are stored apart [SRC:rust/core/src/engine/live_component.rs:L682]. Use it to decide whether a full pass is needed at start [SRC:python/cocoindex/_internal/live_component.py:L423].
 - `report_exception(exc)` sends an error to the handlers with `mount_kind="process_live"` and keeps the component running [SRC:python/cocoindex/_internal/live_component.py:L476].
 
 ## LiveMapFeed and LiveMapView

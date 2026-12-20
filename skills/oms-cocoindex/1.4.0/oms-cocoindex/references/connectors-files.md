@@ -258,7 +258,7 @@ class S3FilePath(ObjectStoreFilePath):
 
 ## Azure Blob Storage — `cocoindex.connectors.azure_blob`
 
-Source only. `pip install "cocoindex[azure_blob]"`, which brings `azure-identity` and `azure-storage-blob` [SRC:pyproject.toml:L105]. Every call takes a container client. Use the async `ContainerClient` of `azure.storage.blob.aio`, which is the Azure SDK's type [SRC:docs/src/content/docs/connectors/azure_blob.mdx:L68]. The pipeline opens it in the lifespan and puts it in the `ContextKey`.
+Source only. `pip install "cocoindex[azure_blob]" aiohttp`: the extra brings `azure-identity` and `azure-storage-blob` [SRC:pyproject.toml:L105] but not `aiohttp`, which the async client below needs. Every call takes a container client. Use the async `ContainerClient` of `azure.storage.blob.aio`, which is the Azure SDK's type [SRC:docs/src/content/docs/connectors/azure_blob.mdx:L68]. The pipeline opens it in the lifespan and puts it in the `ContextKey`.
 
 ```python
 import pathlib
@@ -744,7 +744,7 @@ class BlockEdit:
 
 ### What the calls do
 
-- The context key's name and `name` together identify the doc [SRC:python/cocoindex/connectors/google_docs/_target.py:L106]. People may rename or move the doc [SRC:python/cocoindex/connectors/google_docs/_target.py:L470]. If you change `name` or the key's name, the old doc goes to the trash and a new one is created [SRC:python/cocoindex/connectors/google_docs/_target.py:L361].
+- The context key's name and `name` together identify the doc [SRC:python/cocoindex/connectors/google_docs/_target.py:L106]. People may rename or move the doc [SRC:python/cocoindex/connectors/google_docs/_target.py:L470]. If you change `name` or the key's name, the old doc goes to the trash and a new one is created [SRC:python/cocoindex/connectors/google_docs/_target.py:L361]. After you rename the key, keep providing the old key too until one update has succeeded: the old doc's account is looked up under the old name, and a missing key raises `KeyError` [SRC:python/cocoindex/connectors/google_docs/_target.py:L443].
 - `declare_doc` raises `ValueError` for an empty `name` [SRC:python/cocoindex/connectors/google_docs/_target.py:L475].
 - When the declaration goes away, the doc is moved to the trash, not deleted [SRC:python/cocoindex/connectors/google_docs/_target.py:L295].
 - When the content is the same as last time, the target makes no request to Google [SRC:python/cocoindex/connectors/google_docs/_target.py:L161]. So a doc that a person moved to the trash is created again only when the content changes [SRC:python/cocoindex/connectors/google_docs/_target.py:L370].

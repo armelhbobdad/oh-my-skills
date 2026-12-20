@@ -5,15 +5,15 @@
   "verdict": "PASS",
   "score": 99.15,
   "threshold": 80,
-  "report_path": "/home/armel/Projects/OSS/oms-wt-coco/forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261219T012107Z-6468cf9d.md",
-  "report_relative_path": "forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261219T012107Z-6468cf9d.md",
+  "report_path": "/home/armel/Projects/OSS/oms-wt-1414/forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261220T042302Z-f601e134.md",
+  "report_relative_path": "forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261220T042302Z-f601e134.md",
   "next_workflow": "export-skill",
   "exit_code": 0,
   "halt_reason": null,
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261219T012107Z-6468cf9d.md"
+      "path": "forge-data/oms-cocoindex/1.4.0/test-report-oms-cocoindex-20261220T042302Z-f601e134.md"
     }
   ],
   "summary": {
@@ -32,14 +32,14 @@
       "High": 0,
       "Medium": 3,
       "Low": 1,
-      "Info": 170
+      "Info": 136
     },
     "hardGate": "passed"
   },
-  "runId": "20261219T012107Z-6468cf9d",
+  "runId": "20261220T042302Z-f601e134",
   "healthCheckDispatched": true,
-  "timestamp": "2026-12-19T01:53:06Z",
-  "run_id": "20261219T012107Z-6468cf9d",
+  "timestamp": "2026-12-20T05:07:36Z",
+  "run_id": "20261220T042302Z-f601e134",
   "headless_decisions": [],
   "warnings": []
 }

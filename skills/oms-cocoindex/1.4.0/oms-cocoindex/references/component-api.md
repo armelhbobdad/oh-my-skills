@@ -255,7 +255,7 @@ def as_async(self, fn=None, /, *, memo: bool = False, memo_key: MemoKeySpec = No
 **`@coco.fn(...)` accepts none of `batching`, `max_batch_size`, `max_in_flight`, `rate_limiter` and `runner`.** Its implementation names them, and any one that is set raises `ValueError("@coco.fn does not support batching, ...")` at decoration time, for a sync or an async function [SRC:python/cocoindex/_internal/function.py:L2298]. Use `@coco.fn.as_async`.
 
 Behavior:
-- **Memoization** (`memo=True`): skips execution when the inputs are unchanged. Without batching or a runner the call must happen inside a processing component; with either, the memo is checked when a component is active [SRC:python/cocoindex/_internal/function.py:L2425].
+- **Memoization** (`memo=True`): skips execution when the inputs are unchanged. The memo is used only when the call happens inside a processing component: outside one the function simply runs [SRC:python/cocoindex/_internal/function.py:L1007].
 - **`memo_key`**: per parameter, `None` leaves the argument out of the memo key and a callable maps its value to what is fingerprinted [SRC:python/cocoindex/_internal/function.py:L2235].
 - **`version`**: when set, the integer replaces the fingerprint of the code. Bump it to force re-execution even when the code looks the same [SRC:python/cocoindex/_internal/function.py:L2246].
 - **`logic_tracking`**: see below.
@@ -493,7 +493,7 @@ class ExceptionContext:
 ```
 `exception_handler` [AST:python/cocoindex/_internal/component_ctx.py:L524] · `ExceptionHandler` [SRC:python/cocoindex/_internal/component_ctx.py:L42] · `ExceptionContext` [AST:python/cocoindex/_internal/component_ctx.py:L62] · `MountKind` (internal alias) [SRC:python/cocoindex/_internal/component_ctx.py:L56]
 
-A handler receives failures of components mounted in the background within its scope. Set one for the whole environment with `builder.set_exception_handler(handler)`, or one for a block with `async with coco.exception_handler(handler): ...`.
+A handler receives failures of components mounted in the background within its scope. Set one for the whole environment with `builder.set_exception_handler(handler)`, or one for a block with `async with coco.exception_handler(handler): ...`. A block's handler covers what `mount` and `mount_each` start in the block, also in a function called there [SRC:docs/src/content/docs/advanced_topics/exception_handlers.mdx:L276], and what a live component started there updates or deletes through its operator [SRC:python/cocoindex/_internal/live_component.py:L380]. It does not cover what a component mounts itself with `mount` or `mount_each`: for that, set the environment's handler, or a block inside that component [SRC:python/cocoindex/_internal/component_ctx.py:L388]. Some failures go to no handler: a failing `use_mount` or `mount_target` raises where you await it [SRC:docs/src/content/docs/advanced_topics/exception_handlers.mdx:L168]; an exception that leaves `process_live` before `mark_ready()` fails the component that mounted the live one, and one that leaves it later is only logged [SRC:rust/core/src/engine/live_component.rs:L1030].
 
 - The handler gets the **original exception object**, with its traceback. Failures of the engine itself arrive as `RuntimeError`, `ValueError` or `DeadlineExceededError` [SRC:python/cocoindex/_internal/component_ctx.py:L162].
 - The innermost handler runs first. **Returning swallows the failure; raising hands the new exception to the next outer handler**, with `source="handler"` and the component's failure in `original_exception`. On the first call `original_exception` is `None` [SRC:python/cocoindex/_internal/component_ctx.py:L229].
@@ -532,7 +532,7 @@ cur.value = Cursor(cur.value.pos + 1, "next")
 ```
 
 - The value is serialized once, when the component commits, so an object that cannot be serialized fails there and not at the assignment [SRC:python/cocoindex/_internal/api.py:L864].
-- It raises `RuntimeError` inside a `with coco.component_subpath()` block and inside a memoized function [SRC:python/cocoindex/_internal/api.py:L922] [SRC:python/cocoindex/_internal/api.py:L927]. Declaring one key twice in one run raises `AlreadyDeclaredError` (the docstring still says `RuntimeError`) [SRC:python/cocoindex/_internal/api.py:L933].
+- It raises `RuntimeError` inside a `with coco.component_subpath()` block and inside a memoized function that you call, also through a plain function it calls [SRC:python/cocoindex/_internal/api.py:L922] [SRC:python/cocoindex/_internal/api.py:L927]. A mounted component whose own function has `memo=True` may use it. Declaring one key twice in one run raises `AlreadyDeclaredError` (the docstring still says `RuntimeError`) [SRC:python/cocoindex/_internal/api.py:L933].
 
 ## Timeouts and cancellation
 
