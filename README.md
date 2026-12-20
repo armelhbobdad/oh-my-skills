@@ -101,7 +101,7 @@ A correction at the same upstream commit keeps the version number, so nothing in
 | Skill | Published | Corrected (UTC) | What was wrong |
 | --- | --- | --- | --- |
 | oms-cocoindex 1.4.0 | 2026-12-19 | 2026-12-20 05:29, [#30](https://github.com/armelhbobdad/oh-my-skills/pull/30) | More than 20 statements that the source contradicts or that left something out, such as which failures an exception handler sees, what a `*.md` pattern matches and what `cocoindex[azure_blob]` installs |
-| oms-cognee 1.6.16 | 2026-12-18 | [#33](https://github.com/armelhbobdad/oh-my-skills/pull/33) | More than 50 statements were wrong or misleading, among them two examples that did not work and what `forget` deletes; before that, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) had corrected one word on `HYBRID_COMPLETION` and the dependency list in `metadata.json` |
+| oms-cognee 1.6.16 | 2026-12-18 | 2026-12-20 20:31, [#33](https://github.com/armelhbobdad/oh-my-skills/pull/33) | More than 50 statements were wrong or misleading, among them two examples that did not work and what `forget` deletes; before that, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) had corrected one word on `HYBRID_COMPLETION` and the dependency list in `metadata.json` |
 | oms-storybook-react-vite 11.0.7 | 2026-12-18 | 2026-12-20 00:49, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) | 16 signatures were cut short, two left out part of a type with no mark, and one description broke off |
 | oms-uitripled 0.1.1 | 2026-12-17 | 2026-12-20 00:49, [#29](https://github.com/armelhbobdad/oh-my-skills/pull/29) | The skill did not mention the two upstream scripts it ships, and five counts in `metadata.json` were wrong |
 
