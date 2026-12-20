@@ -137,7 +137,10 @@ step = extract(graph_model=KnowledgeGraph) # BoundTask: kwargs captured, nothing
 ```python
 from cognee.pipelines import Drop   # also cognee.Drop
 
-async def filter_short(text: str) -> str:
+async def filter_short(data):
+    # The orchestrator hands its first task `[item]`, and a generator hands the next task a list of up
+    # to `batch_size` items (1 by default); other tasks get the returned value. Check each item of a longer list
+    text = data[0] if isinstance(data, list) else data
     if len(text) < 10:
         return Drop  # this item is removed from the pipeline
     return text
@@ -180,7 +183,7 @@ async def run_pipeline(
 
 21 params. `tasks` is either the task list every data item runs, or a callable mapping one item to its task list (a task resolver). For a task list, `needs_llm` is derived from the tasks; the parameter applies only to a resolver. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L118-L120]` · `[SRC:cognee/modules/pipelines/operations/pipeline.py:L127-L133]`
 
-- `datasets` takes names or ids; omitted, the run covers every dataset the user may write to. A name the user has no dataset for creates it; an unknown `UUID`, or no dataset at all, raises `DatasetNotFoundError`. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L110-L113]`
+- `datasets` takes names or ids; omitted, the run covers every dataset the user may write to. A name the user has no dataset for creates it; an unknown `UUID` raises `PermissionDeniedError` `[SRC:cognee/modules/users/permissions/methods/get_specific_user_permission_datasets.py:L35-L38]`, and no dataset at all `DatasetNotFoundError`. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L110-L113]`
 - `data=None` runs the whole dataset (only its pending rows with `incremental_loading` or `data_cache`); `data=[]` selects nothing: no task runs, but the run is still recorded and its hooks fire. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L113-L115]` · `[SRC:cognee/modules/pipelines/operations/pipeline.py:L122-L123]`
 - `extras` carries caller-resolved context into each item's `PipelineContext`. `before_run` is awaited with each dataset's selected rows and the dataset, under that dataset's lock, before its tasks run. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L121-L125]`
 - `after_run_completed` is awaited after each dataset's run completes, and `after_items_ran` also when items in the run failed, both inside that dataset's database context. `[SRC:cognee/modules/pipelines/operations/pipeline.py:L135-L139]`
@@ -346,7 +349,7 @@ Internally picks the blocking or background executor via `get_pipeline_executor(
 - Each data item runs through the task chain on its own: the first task receives a one-element list holding the item. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L42-L43]`
 - `data` omitted → the run covers every `Data` row in the dataset (with `incremental_loading` or `data_cache`, only the rows this `pipeline_name` has not completed). `Data` rows, or their ids as `UUID`, are read again under the dataset lock; an id that names no row of the dataset, or a row of another dataset, raises `CogneeValidationError`. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L50-L60]`
 - `incremental_loading` (or `data_cache`): an item whose `Data` row records this `pipeline_name` as completed in the dataset is skipped. Items that are not `Data` rows are first saved to cognee's storage to hash them, so they must be text, a path or URL, a file or a `DataItem`; any other type raises `IngestionError`. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L65-L77]`
-- `run_in_background=False` waits and returns a mapping of `dataset_id` to the final `PipelineRunInfo`; a failing task's error is raised after the run is recorded as errored (with `incremental_loading` or `data_cache`, only while `RAISE_INCREMENTAL_LOADING_ERRORS` is `"true"`, the default). `run_in_background=True` returns a mapping of `dataset_id` to the `PipelineRunStarted` info and continues in the background. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L79-L87]`
+- `run_in_background=False` waits and returns a mapping of `dataset_id` to the final `PipelineRunInfo`; a failing task's error is raised after the run is recorded as errored (with `incremental_loading` or `data_cache`, only while `RAISE_INCREMENTAL_LOADING_ERRORS` is `"true"`, the default). `run_in_background=True` returns a mapping of `dataset_id` to the `PipelineRunStarted` info and continues in the background; `dataset` must then be a name or a list such as `[dataset_id]`, because a bare `UUID` raises `TypeError`. `[SRC:cognee/modules/pipelines/layers/pipeline_execution_mode.py:L104-L134]` `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L79-L87]`
 
 Provenance: `[AST:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L15]`
 
@@ -369,6 +372,11 @@ from cognee.low_level import DataPoint, Edge, setup
 ### DataPoint pattern
 
 ```python
+from typing import Any
+
+from cognee.low_level import DataPoint
+from pydantic import SkipValidation
+
 class Person(DataPoint):
     name: str
     knows: SkipValidation[Any] = None   # single Person or list[Person]
@@ -379,7 +387,7 @@ Key rules:
 
 - Inherit from `DataPoint`.
 - Use `SkipValidation[Any]` for fields that hold other DataPoints (avoids forward-reference issues during Pydantic validation).
-- Set `metadata = {"index_fields": [...]}` to mark which fields should be embedded in the vector store (or mark fields `Annotated[str, Embeddable()]` and leave `metadata` undeclared). `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L48-L51]` · `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L61-L62]`
+- Set `metadata: dict = {"index_fields": [...]}` to mark which fields should be embedded in the vector store (or mark fields `Annotated[str, Embeddable()]` and leave `metadata` undeclared). `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L48-L51]` · `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L61-L62]`
 - Set `metadata["identity_fields"]` (or mark fields `Annotated[str, Dedup()]`) on any model whose nodes should merge: the id is then derived with `uuid5` from the class name and those values, and `Model.id_for(...)` recomputes it. A model without identity fields (and no explicit `id`) gets a random `uuid4` id and never merges across runs. `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L52-L57]` · `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L89-L95]` · `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L230-L247]`
 - Assigning another DataPoint instance (or list of DataPoints) to a field creates an edge; the field name becomes the relationship label. `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L40-L42]`
 
@@ -404,7 +412,7 @@ graph = SocialGraph(friends_with=[Edge(source=bob, target=charlie, weight=0.9)])
 - Inside a class body, endpoints of the class's own type are spelled as strings (`Edge["Person", "Person"]`) because the class is not bound yet. `[SRC:examples/guides/custom_graph_model.py:L33-L36]`
 - `Edge` is `Generic[Source, Target, RelationshipType]` with `source`, `target`, `relationship_type`, `weight`, `weights`, `properties` and `edge_text` fields. `[SRC:cognee/infrastructure/engine/models/Edge.py:L13]` · `[SRC:cognee/infrastructure/engine/models/Edge.py:L49-L56]`
 - On a custom graph model, `list[Edge[Source, Target]]` asks the LLM for flat relationship rows that cognee resolves into edges. The third generic sets the name: omitted → the field name; `Literal["a", "b"]` → the LLM picks one; `str` → free-form. `[SRC:cognee/infrastructure/engine/models/Edge.py:L16-L20]` Endpoint models need exactly one identity field. `[SRC:cognee/infrastructure/engine/models/DataPoint.py:L56-L57]`
-- A hand-built `Edge` may omit `source`: `fill_endpoints()` fills it from the declaring node and the relationship name from the field. On a parametrized edge the declaring node must match the declared `Source`, so set `source=` explicitly for edges declared on a container. A missing target is an error. `[SRC:cognee/infrastructure/engine/models/Edge.py:L22-L26]` · `[SRC:cognee/infrastructure/engine/models/Edge.py:L66-L109]`
+- A hand-built `Edge` may omit `source`: `fill_endpoints()` fills it from the declaring node and the relationship name from the field. On a parametrized edge the declaring node must match the declared `Source`, so set `source=` explicitly for edges declared on a container. An `Edge` without a `target` is dropped when its node is stored, at most with a logged warning (`fill_endpoints()` itself raises `ValueError`). `[SRC:cognee/modules/graph/utils/field_edges.py:L82-L83]` On a field typed with strings (`Edge["Person", "Person"]`), assign the edge after construction, `alice.reports_to = [Edge(target=bob)]`: one passed to the constructor raises `PydanticUserError` when stored. `[SRC:cognee/tests/unit/tasks/graph/test_extract_graph_and_summarize.py:L166-L169]` `[SRC:cognee/infrastructure/engine/models/Edge.py:L22-L26]` · `[SRC:cognee/infrastructure/engine/models/Edge.py:L66-L109]`
 - `to_properties()` returns the storage property bag: every set metadata field, endpoints excluded, with each `weights` entry also copied out as a scalar `weight_<name>` property. `[SRC:cognee/infrastructure/engine/models/Edge.py:L148-L164]`
 
 The `(Edge, target)` tuple is the older form, still supported:
@@ -418,9 +426,13 @@ Wrap the target (or a list of targets) in an `(Edge, target)` tuple to attach we
 ### add_data_points usage
 
 ```python
+import cognee
+from cognee.modules.pipelines import Task
 from cognee.tasks.storage import add_data_points
 
-await add_data_points([alice, bob, charlie])
+await cognee.run_custom_pipeline(
+    tasks=[Task(add_data_points)], data=[alice, bob, charlie], dataset="people"
+)
 ```
 
 ```python
@@ -437,7 +449,7 @@ async def add_data_points(
 
 `[SRC:cognee/tasks/storage/add_data_points.py:L91-L101]`
 
-Converts DataPoint instances into nodes and edges in the graph, automatically indexing fields listed in `metadata.index_fields` in the vector store. Can be called standalone or as a task inside a pipeline.
+Converts DataPoint instances into nodes and edges in the graph, automatically indexing fields listed in `metadata.index_fields` in the vector store. Run it as a pipeline task, as above: a standalone call names no dataset. With access control on (the default) it writes to the dataset last worked on by a blocking call such as `add`, `cognify` or `run_custom_pipeline` in the current async context (a `search` does not count) or, without one, to global stores that no dataset's `search` reads. `[SRC:cognee/context_global_variables.py:L411-L418]` · `[SRC:cognee/infrastructure/databases/graph/config.py:L199-L207]`
 
 - `data_points` must be a list of `DataPoint` instances, otherwise `InvalidDataPointsInAddDataPointsError`. `[SRC:cognee/tasks/storage/add_data_points.py:L140-L143]`
 - `graph_only=True` writes graph nodes and edges without touching a vector engine. `[SRC:cognee/tasks/storage/add_data_points.py:L112-L113]`
@@ -451,16 +463,21 @@ Converts DataPoint instances into nodes and edges in the graph, automatically in
 Custom tasks that extract structured data from text typically use `LLMGateway`:
 
 ```python
+from typing import List
+
 from cognee.infrastructure.llm.LLMGateway import LLMGateway
 from pydantic import BaseModel
 
-class People(BaseModel):
-    persons: List[Person]
+class ExtractedPerson(BaseModel):  # not a DataPoint: the LLM would be asked for id, metadata, ...
+    name: str
 
-async def extract_people(text: str) -> List[Person]:
+class People(BaseModel):
+    persons: List[ExtractedPerson]
+
+async def extract_people(texts: list[str]) -> List[Person]:  # a first task gets [text]
     system_prompt = "Extract people mentioned in the text. Return as persons: Person[]."
-    people = await LLMGateway.acreate_structured_output(text, system_prompt, People)
-    return people.persons
+    people = await LLMGateway.acreate_structured_output(texts[0], system_prompt, People)
+    return [Person(name=p.name) for p in people.persons]
 ```
 
 - `acreate_structured_output(text_input: str, system_prompt: str, response_model: type[T], **kwargs)` — static method returning a coroutine; await it to get a validated instance of the Pydantic model. `[SRC:cognee/infrastructure/llm/LLMGateway.py:L194-L200]`
@@ -472,8 +489,8 @@ async def extract_people(text: str) -> List[Person]:
 ## Pipeline naming rules
 
 - **`cognify_pipeline`** and **`add_pipeline`** are **reserved** — used by `cognify` and `add` internally. Do not reuse these names for custom pipelines. `[EXT:https://docs.cognee.ai/guides/custom-tasks-pipelines]` · `[SRC:cognee/api/v1/cognify/cognify.py:L1144]` · `[SRC:cognee/api/v1/add/add.py:L577]` · `[SRC:cognee/shared/pipeline_names.py:L13-L18]` `cognify()` also runs an **`indexing_pipeline`** run per dataset before its `cognify_pipeline` run. `[SRC:cognee/shared/pipeline_names.py:L9-L16]` · `[SRC:cognee/modules/cognify/memory_pipelines.py:L174]`
-- **`"custom_pipeline"`** is the safe default for any user-defined pipeline.
-- **The name keys incremental skipping:** with `incremental_loading` or `data_cache`, an item is skipped only when its `Data` row records this `pipeline_name` as completed in the dataset. Run history does not gate pipeline runs, so distinct names are not needed to keep runs apart. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L65-L67]` · `[SRC:cognee/modules/pipelines/operations/pipeline.py:L264-L266]`
+- **`"custom_pipeline"`** is the default name in `run_custom_pipeline` and the orchestrator `run_pipeline`. With `incremental_loading` or `data_cache`, give each pipeline a name of its own.
+- **The name keys incremental skipping:** with `incremental_loading` or `data_cache`, an item is skipped only when its `Data` row records this `pipeline_name` as completed in the dataset. A second pipeline under the same name therefore skips what the first completed, and still reports completed. Run history does not gate pipeline runs: without those flags every run executes, whatever its name. `[SRC:cognee/modules/run_custom_pipeline/run_custom_pipeline.py:L65-L67]` · `[SRC:cognee/modules/pipelines/operations/pipeline.py:L264-L266]`
 - Pipeline status is tracked per `(user_id, dataset_id, pipeline_name)` via `generate_pipeline_id`.
 
 `[AST:cognee/modules/pipelines/utils/generate_pipeline_id.py:L4]` · `[SRC:cognee/modules/pipelines/operations/run_tasks.py:L265]`

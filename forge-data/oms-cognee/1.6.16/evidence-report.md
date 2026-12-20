@@ -520,3 +520,139 @@
 - Notes: The repair changed one clause of SKILL.md and the dependencies list: no headline name, version, gotchas line (`gotchas resolve` returned the prior line) or anchor changed, so the snippet stays as it was.
 
 Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (a repair reads the pinned commit 29f88df7).
+
+## Update Operation: 2026-12-20 (79 corrections the maintainer named, gap-driven repair of 1.6.16)
+
+**Trigger:** the maintainer's request, run as `--from-test-report` beside test report 20261219T235125Z-e9284f6b (pass, 99%), none of whose gaps this run applied
+**Forge Tier:** Deep
+**Mode:** gap-driven
+**Source commit:** 29f88df7 (read as it stands)
+
+### Changes Detected
+- Files modified: 0
+- Files added: 0
+- Files deleted: 0
+- Exports affected: 0: 79 corrections of statements in SKILL.md (20), references/full-api-reference.md (24), references/core-workflow.md (15), references/pipelines-and-datapoints.md (12) and references/config.md (8)
+
+### Merge Results
+- Exports updated: 0
+- Exports added: 0
+- Exports removed: 0
+- [MANUAL] sections preserved: 2
+- Conflicts resolved: 0
+- Gotchas restated: 0
+- Tier counts rewritten in SKILL.md: none
+- The report's 48 gaps stay as they were, `run_migrations` (GAP-038) and `body.max_tokens` (GAP-048) among them
+
+### Scope and Targeted Re-Extraction
+- Authoritative files: none
+- Scope reconciliation before detection: none
+- Scope reconciliation after detection: none
+- Targeted re-extraction: none
+
+### Repairs Applied
+- Structural fixes (each was read against the source at 29f88df7 by this run; the `run` results are the maintainer's, not repeated here):
+  - {"correction_id": "skill-8", "summary": "Maintainer's correction; its evidence: forget.py:95-98, :330-372; run: another user's shared dataset and that user's session on it were deleted", "file": "SKILL.md", "line": 107}
+  - {"correction_id": "skill-9 a", "summary": "Maintainer's correction; its evidence: forget.py:474-476, :529; run: the session's Q&A turn and trace step were gone, the data record stayed", "file": "SKILL.md", "line": 107}
+  - {"correction_id": "skill-6", "summary": "Maintainer's correction; its evidence: decorator.py:53-56; LLMGateway.py:23-30 is the only reader; run with a stubbed model", "file": "SKILL.md", "line": 113}
+  - {"correction_id": "pipelines-2 b", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:230, :446 data=[data_item]; run: the old function as first task dropped every item; a def after a semicolon is a SyntaxError", "file": "SKILL.md", "line": 119}
+  - {"correction_id": "skill-10", "summary": "Maintainer's correction; its evidence: expand_with_nodes_and_edges.py:102; run: find(name='Alice') gave nothing, find(name='alice') one node; run: an imported graph kept 'Alice Smith'", "file": "SKILL.md", "line": 125}
+  - {"correction_id": "skill-9 b", "summary": "Maintainer's correction; its evidence: forget.py:474-476, :529, :675-676, :701-706; run for both cases", "file": "SKILL.md", "line": 160}
+  - {"correction_id": "evidence a", "summary": "Maintainer's correction; its evidence: forget.py:544-549, :621-624; datasets.py:825-831; run with delete_edge_evidence replaced by one that raises", "file": "SKILL.md", "line": 160}
+  - {"correction_id": "skill-5", "summary": "Maintainer's correction; its evidence: runtime.py:476-479; run: 0 trace writes with the default, 1 with the flag", "file": "SKILL.md", "line": 164}
+  - {"correction_id": "api-5 b", "summary": "Maintainer's correction; its evidence: get_schema_inventory.py:113-124; run: the name of dataset A returned the nodes of B", "file": "SKILL.md", "line": 178}
+  - {"correction_id": "api-7 b", "summary": "Maintainer's correction; its evidence: write_proposals.py:57; run: either flag alone raised ToolCallsDisabledError", "file": "SKILL.md", "line": 181}
+  - {"correction_id": "skill-3", "summary": "Maintainer's correction; its evidence: load_or_create_datasets.py:30-33; run: memify(dataset='typo_name') returned {} and created the dataset", "file": "SKILL.md", "line": 231}
+  - {"correction_id": "skill-2 a", "summary": "Maintainer's correction; its evidence: remember.py:1046-1050, :2664; run: remember(raise_on_error=False) raised RuntimeError, and gave 'errored' only with the setting; FeedbackEntry(qa_id='x') returned 'errored'; run: with both flags off it still raised; run: with the setting false a PDF that failed in add gave remember status 'completed'", "file": "SKILL.md", "line": 234}
+  - {"correction_id": "skill-1", "summary": "Maintainer's correction; its evidence: serve.py:93-97, :120-124; run: a dead url replaced the saved good connection, and so did a probe that answered 500", "file": "SKILL.md", "line": 236}
+  - {"correction_id": "skill-7 a", "summary": "Maintainer's correction; its evidence: add.py:384-386; cloud_client.py:198-230; run with a recording HTTP session; add.py:384-386 sends data, dataset_name and the code-graph options", "file": "SKILL.md", "line": 236}
+  - {"correction_id": "skill-11 a", "summary": "Maintainer's correction; its evidence: ui.py:632-641, :694-702, :706-730", "file": "SKILL.md", "line": 238}
+  - {"correction_id": "skill-4", "summary": "Maintainer's correction; its evidence: graph_summary_completion_retriever.py:71-72; run: 2 LLM calls against 1, and 1 against 0 with only_context", "file": "SKILL.md", "line": 259}
+  - {"correction_id": "skill-2 b", "summary": "Maintainer's correction; its evidence: as skill-2 a", "file": "SKILL.md", "line": 286}
+  - {"correction_id": "api-2 b", "summary": "Maintainer's correction; its evidence: DataPoint.py:111; run: without the annotation the class definition raised PydanticUserError", "file": "SKILL.md", "line": 294}
+  - {"correction_id": "core-6", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:205-222; update.py:386-388; run: after a re-add with ['b'] or [] the row kept ['a'], update(node_set=['b']) changed it", "file": "references/core-workflow.md", "line": 64}
+  - {"correction_id": "core-5", "summary": "Maintainer's correction; its evidence: get_specific_user_permission_datasets.py:35-38; run: add(dataset_id=uuid4()) raised PermissionDeniedError; the docstring at add.py:212-213 is wrong", "file": "references/core-workflow.md", "line": 67}
+  - {"correction_id": "core-7", "summary": "Maintainer's correction; its evidence: save_data_item_to_storage.py:161-172; run: file://rel.txt raised IngestionError although the file existed", "file": "references/core-workflow.md", "line": 87}
+  - {"correction_id": "core-9", "summary": "Maintainer's correction; its evidence: resolve_dlt_sources.py:183-187; run: a CSV path came back unchanged", "file": "references/core-workflow.md", "line": 126}
+  - {"correction_id": "skill-9 c + evidence b", "summary": "Maintainer's correction; its evidence: forget.py:518-571; run: forget(memory_only=True) on a dataset raised when the evidence delete failed, and could be repeated; run: after a failed forget, cognify() reported completed and processed nothing", "file": "references/core-workflow.md", "line": 232}
+  - {"correction_id": "core-2", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:300-301; cognify.py:1176-1190; run with and without the setting, and with both flags off", "file": "references/core-workflow.md", "line": 244}
+  - {"correction_id": "core-4 a", "summary": "Maintainer's correction; its evidence: run: twelve completion types gave a list with one entry; empty retrieval gave [] and the dict of lanes; run with nothing retrieved: AGENTIC_COMPLETION still answered, and it and GRAPH_SUMMARY_COMPLETION gave str with a response_model; run: BROAD gave a str with a response_model too", "file": "references/core-workflow.md", "line": 325}
+  - {"correction_id": "core-4 b", "summary": "Maintainer's correction; its evidence: said once, above the table (core-4 a)", "file": "references/core-workflow.md", "line": 331}
+  - {"correction_id": "core-3 a", "summary": "Maintainer's correction; its evidence: LanceDBAdapter.py:2097-2119, PGVectorAdapter.py:321-345, TursoVectorAdapter.py:414-434; run on both types", "file": "references/core-workflow.md", "line": 338}
+  - {"correction_id": "core-3 b", "summary": "Maintainer's correction; its evidence: the old citation shows the graph node, not the vector payload", "file": "references/core-workflow.md", "line": 338}
+  - {"correction_id": "core-8", "summary": "Maintainer's correction; its evidence: get_search_type_retriever_instance.py:395; run: also with retriever_specific_config={'with_scores': True}", "file": "references/core-workflow.md", "line": 340}
+  - {"correction_id": "core-10 a", "summary": "Maintainer's correction; its evidence: update.py:212-238; run with a fake remote client", "file": "references/core-workflow.md", "line": 414}
+  - {"correction_id": "evidence c", "summary": "Maintainer's correction; its evidence: forget.py:621-624, update.py:385; run with delete_edge_evidence replaced by one that raises", "file": "references/core-workflow.md", "line": 422}
+  - {"correction_id": "core-1 a", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:300-301, update.py:414-430 (no except); run with a failing model call, four settings; the retries after the raise rebuilt the graph", "file": "references/core-workflow.md", "line": 424}
+  - {"correction_id": "skill-7 b", "summary": "Maintainer's correction; its evidence: add.py:384-386; cloud_client.py:198-230; run with a recording HTTP session; a typed MemoryEntry keeps its node_set", "file": "references/full-api-reference.md", "line": 84}
+  - {"correction_id": "core-2 b", "summary": "Maintainer's correction; its evidence: as core-2", "file": "references/full-api-reference.md", "line": 145}
+  - {"correction_id": "core-3 c", "summary": "Maintainer's correction; its evidence: as core-3 a", "file": "references/full-api-reference.md", "line": 199}
+  - {"correction_id": "core-3 d", "summary": "Maintainer's correction; its evidence: as core-3 b", "file": "references/full-api-reference.md", "line": 199}
+  - {"correction_id": "api-1", "summary": "Maintainer's correction; its evidence: load_or_create_datasets.py:30-33; run: memify(dataset='typo_ds') returned {} and left the dataset", "file": "references/full-api-reference.md", "line": 223}
+  - {"correction_id": "core-10 b", "summary": "Maintainer's correction; its evidence: as core-10 a", "file": "references/full-api-reference.md", "line": 250}
+  - {"correction_id": "core-1 b", "summary": "Maintainer's correction; its evidence: as core-1 a; update.py:428-430, :444", "file": "references/full-api-reference.md", "line": 252}
+  - {"correction_id": "api-13 + evidence d", "summary": "Maintainer's correction; its evidence: datasets.py:703, :825-831, :849; run: 'soft', 'hard' and 'bogus' gave the same receipt; a repeated delete after a failed one succeeded", "file": "references/full-api-reference.md", "line": 272}
+  - {"correction_id": "api-3", "summary": "Maintainer's correction; its evidence: as pipelines-9", "file": "references/full-api-reference.md", "line": 288}
+  - {"correction_id": "api-4", "summary": "Maintainer's correction; its evidence: as pipelines-10", "file": "references/full-api-reference.md", "line": 289}
+  - {"correction_id": "pipelines-5 c", "summary": "Maintainer's correction; its evidence: get_specific_user_permission_datasets.py:35-38; run: run_pipeline(datasets=[uuid4()])", "file": "references/full-api-reference.md", "line": 310}
+  - {"correction_id": "pipelines-6 b", "summary": "Maintainer's correction; its evidence: as pipelines-6", "file": "references/full-api-reference.md", "line": 314}
+  - {"correction_id": "api-2", "summary": "Maintainer's correction; its evidence: DataPoint.py:111; run: PydanticUserError without the annotation", "file": "references/full-api-reference.md", "line": 325}
+  - {"correction_id": "api-5", "summary": "Maintainer's correction; its evidence: get_schema_inventory.py:102-124; context_global_variables.py:411-418; run: after filling A and then B, the name 'A' returned the nodes of B; run: after cognify d2, search d1 and recall d1 the call still read d2; add, cognify, remember and export switched it; run: update, improve, visualize_graph, run_custom_pipeline and others switch it too", "file": "references/full-api-reference.md", "line": 394}
+  - {"correction_id": "api-6", "summary": "Maintainer's correction; its evidence: memory_provenance.py:486-489, :881-884; run: with a graph engine that raises, include_memory=True raised; two datasets in one context gave the last one's memory; run: after a search in d2 it still read d1", "file": "references/full-api-reference.md", "line": 419}
+  - {"correction_id": "api-12", "summary": "Maintainer's correction; its evidence: distill.py:1483-1489, in the range the line cites; run: the second call returned no_new_entries", "file": "references/full-api-reference.md", "line": 443}
+  - {"correction_id": "api-10 + api-11", "summary": "Maintainer's correction; its evidence: operations.py:123-148; run: a connection 90 days old was listed for every range_key, and one bound only to a dataset was not", "file": "references/full-api-reference.md", "line": 498}
+  - {"correction_id": "api-9", "summary": "Maintainer's correction; its evidence: connections.py:128, crypto.py:49-76; run without a key, and with one", "file": "references/full-api-reference.md", "line": 585}
+  - {"correction_id": "api-7 + api-8", "summary": "Maintainer's correction; its evidence: write_proposals.py:55-65, :84-90; run: the statements were the UPDATE and a ROLLBACK", "file": "references/full-api-reference.md", "line": 588}
+  - {"correction_id": "api-7 c", "summary": "Maintainer's correction; its evidence: write_proposals.py:272; run: it raised the same error with one flag missing", "file": "references/full-api-reference.md", "line": 590}
+  - {"correction_id": "skill-11 b", "summary": "Maintainer's correction; its evidence: ui.py:619-730; cognee-mcp/src/server.py:481-520; read, not run (Docker)", "file": "references/full-api-reference.md", "line": 693}
+  - {"correction_id": "pipelines-2 a", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:230, :446; task.py:336-367; run in four positions: first task, after a generator, after a coroutine, lightweight runner", "file": "references/pipelines-and-datapoints.md", "line": 140}
+  - {"correction_id": "pipelines-5", "summary": "Maintainer's correction; its evidence: get_specific_user_permission_datasets.py:35-38; run: both cases; the docstring at pipeline.py:110-113 is wrong about the UUID", "file": "references/pipelines-and-datapoints.md", "line": 186}
+  - {"correction_id": "pipelines-6", "summary": "Maintainer's correction; its evidence: pipeline_execution_mode.py:104, :134; run: TypeError for the bare UUID, PipelineRunStarted for both other forms", "file": "references/pipelines-and-datapoints.md", "line": 352}
+  - {"correction_id": "api-2 c", "summary": "Maintainer's correction; its evidence: as api-2", "file": "references/pipelines-and-datapoints.md", "line": 385}
+  - {"correction_id": "pipelines-3", "summary": "Maintainer's correction; its evidence: field_edges.py:82-83, get_graph_from_model.py:74-84; run: no edge and no exception; the constructor form raised", "file": "references/pipelines-and-datapoints.md", "line": 410}
+  - {"correction_id": "pipelines-7 a", "summary": "Maintainer's correction; its evidence: run: two linked nodes as data, both nodes and their edge were in the dataset's graph", "file": "references/pipelines-and-datapoints.md", "line": 424}
+  - {"correction_id": "pipelines-7 b", "summary": "Maintainer's correction; its evidence: context_global_variables.py:411-418, graph/config.py:199-207; run in a fresh context and after runs on two datasets; run: after remember A, remember B, search A, recall A a standalone call wrote into B; run: after cognify d2 and visualize_graph d1 it wrote into d1", "file": "references/pipelines-and-datapoints.md", "line": 447}
+  - {"correction_id": "pipelines-1 + pipelines-8", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:230, :446; custom_pipeline_single_object_example.py:50-55; DataPoint.py:122-134; the block was run twice with add_data_points: one node per person", "file": "references/pipelines-and-datapoints.md", "line": 464}
+  - {"correction_id": "pipelines-4 a", "summary": "Maintainer's correction; its evidence: run: two pipelines under one name, both with incremental_loading=True: only the first did any work", "file": "references/pipelines-and-datapoints.md", "line": 485}
+  - {"correction_id": "pipelines-4 b", "summary": "Maintainer's correction; its evidence: run_tasks_data_item.py:205-222, :259-263; run as for pipelines-4 a", "file": "references/pipelines-and-datapoints.md", "line": 486}
+  - {"correction_id": "pipelines-11", "summary": "Maintainer's correction; its evidence: grep: nothing calls get_chunk_engine(); run: set_chunk_size(123) left the automatic chunk size", "file": "references/config.md", "line": 46}
+  - {"correction_id": "pipelines-9", "summary": "Maintainer's correction; its evidence: context_global_variables.py:138-144, vector/config.py:59-72, create_vector_engine.py:183-190; run for pgvector and turso", "file": "references/config.md", "line": 57}
+  - {"correction_id": "pipelines-10", "summary": "Maintainer's correction; its evidence: context_global_variables.py:130-136, graph/config.py:73-90, the handler table; run: six providers fail with the setter alone, three handler pairs pass; supported_dataset_database_handlers.py:37-85 also registers postgres_graph_shared and neo4j_aura_dev", "file": "references/config.md", "line": 65}
+  - {"correction_id": "pipelines-12", "summary": "Maintainer's correction; its evidence: graph/config.py:59, :140; cognify.py:417, :1216; run: cognify asked for KnowledgeGraph after the setter", "file": "references/config.md", "line": 71}
+  - {"correction_id": "pipelines-16", "summary": "Maintainer's correction; its evidence: recall.py:264-281, :1169-1199; run: an answer plus memory_extracting, an answer plus memory_extraction_failed, memory_staged, memory_empty", "file": "references/config.md", "line": 86}
+  - {"correction_id": "pipelines-13", "summary": "Maintainer's correction; its evidence: get_observe.py:278-298; run with 'langfuse' and 'langsmith'", "file": "references/config.md", "line": 93}
+  - {"correction_id": "pipelines-14", "summary": "Maintainer's correction; its evidence: grep: cognify/config.py:16, :74 and the config API only", "file": "references/config.md", "line": 94}
+  - {"correction_id": "pipelines-15", "summary": "Maintainer's correction; its evidence: summarize_text.py:51-70, cognify/config.py:22; run: not asked for by a default cognify; AttributeError without the field", "file": "references/config.md", "line": 95}
+  - {"correction_id": "add-1", "summary": "Maintainer's correction; its evidence: contradicted by core-1 a on the same line: update() can raise", "file": "references/core-workflow.md", "line": 424}
+  - {"correction_id": "add-2", "summary": "Maintainer's correction; its evidence: contradicted by pipelines-7 b: a standalone add_data_points() names no dataset", "file": "references/full-api-reference.md", "line": 671}
+  - {"correction_id": "add-3", "summary": "Maintainer's correction; its evidence: crypto.py:49-76; run: without a key the call raised RuntimeError; the details are in api-9", "file": "SKILL.md", "line": 181}
+  - {"correction_id": "add-4", "summary": "Maintainer's correction; its evidence: Python: a compound statement cannot follow a semicolon, so the one-liner was a SyntaxError", "file": "SKILL.md", "line": 116}
+  - {"correction_id": "add-5", "summary": "Maintainer's correction; its evidence: the block used Any and SkipValidation without an import anywhere on the page: NameError when copied", "file": "references/pipelines-and-datapoints.md", "line": 375}
+  - {"correction_id": "add-6", "summary": "Maintainer's correction; its evidence: the block used List without an import anywhere on the page: NameError when copied", "file": "references/pipelines-and-datapoints.md", "line": 466}
+  - {"correction_id": "add-7", "summary": "Maintainer's correction; its evidence: remember.py:1046-1050; run: FeedbackEntry(qa_id='x') returned status 'errored'", "file": "references/full-api-reference.md", "line": 656}
+  - {"correction_id": "skill-12", "summary": "Maintainer's correction; its evidence: contradicted by SKILL.md:157, which tells the reader to call it; background_tasks.py:3-11; run: after a background add, cognify or run_custom_pipeline the wait returned True at once and the work was lost, after a background remember or improve it was stored. Its absence from metadata.json exports stays: the skill brief leaves cognee/infrastructure/** out", "file": "references/full-api-reference.md", "line": 696}
+- Metadata patches: none
+- Metadata patch outcomes: none
+- Reclassified exports: none
+
+### Validation Summary
+- Spec compliance: WARN (quality score 90/100: frontmatter 30, description 30, body 10, links 10, file 10; 0 errors, 1 warning: body.max_tokens, body token estimate 7741 exceeds max 5000, 7450 before this run; --fix changed nothing; no split, at the maintainer's request)
+- Body split: none
+- [MANUAL] integrity: PASS
+- Confidence tiers: PASS
+- Provenance: PASS (110/110 entries, 109 exports; 0 missing/orphaned/stale; 0 citation findings (1439 citations scanned, 200 matched); 78 node kinds checked; 3 line checks skipped; no finding for fix or relabel)
+- Diff: SKIP
+- Security: PASS (the built-in checks found nothing in 7 files)
+
+### Description Guard
+- Restored: false
+- Triggering tool: none
+- Original description preserved: none
+- Notes: none
+
+### Context Snippet
+- Regenerated: false
+- Triggers fired: none
+- Notes: The repair changed statements only: no headline name, version, gotchas line (`gotchas resolve` returned the prior line) or anchor changed, so the snippet stays as it was.
+
+Active symlink: active_symlink_update: ok (1.6.16). Workspace clone: not moved (a repair reads the pinned commit 29f88df7).
