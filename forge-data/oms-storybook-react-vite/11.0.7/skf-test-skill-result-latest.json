@@ -5,15 +5,15 @@
   "verdict": "PASS",
   "score": 100,
   "threshold": 80,
-  "report_path": "/home/armel/Projects/OSS/oms-wt-1414/forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T224005Z-c80be211.md",
-  "report_relative_path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T224005Z-c80be211.md",
+  "report_path": "/home/armel/Projects/OSS/oms-wt-1414/forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T233901Z-218cb8cf.md",
+  "report_relative_path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T233901Z-218cb8cf.md",
   "next_workflow": "export-skill",
   "exit_code": 0,
   "halt_reason": null,
   "outputs": [
     {
       "type": "report",
-      "path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T224005Z-c80be211.md"
+      "path": "forge-data/oms-storybook-react-vite/11.0.7/test-report-oms-storybook-react-vite-20261219T233901Z-218cb8cf.md"
     }
   ],
   "summary": {
@@ -30,16 +30,16 @@
     "gapCounts": {
       "Critical": 0,
       "High": 0,
-      "Medium": 69,
+      "Medium": 64,
       "Low": 4,
       "Info": 149
     },
     "hardGate": "passed"
   },
-  "runId": "20261219T224005Z-c80be211",
+  "runId": "20261219T233901Z-218cb8cf",
   "healthCheckDispatched": true,
-  "timestamp": "2026-12-19T23:11:25Z",
-  "run_id": "20261219T224005Z-c80be211",
+  "timestamp": "2026-12-20T00:06:30Z",
+  "run_id": "20261219T233901Z-218cb8cf",
   "headless_decisions": [],
   "warnings": [
     "claim-check: unpinned-doc-provenance at SKILL.md:40: [EXT:https://storybook.js.org/docs/get-started/frameworks/react-vite/] (3 citations) cites a docs page whose URL names no version, and no doc_sources entry records it with a content hash and fetch date: the claim cannot be re-checked at v11.0.7",
