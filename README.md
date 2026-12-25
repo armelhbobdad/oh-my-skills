@@ -78,10 +78,10 @@ No guesswork: the skill cites the file and line behind both names.
 The [`skills`](https://www.npmjs.com/package/skills) CLI from [Vercel Labs](https://github.com/vercel-labs/skills) installs any skill from a GitHub URL — and it's the same CLI that powers [skills.sh](https://skills.sh), the open agent-skills directory where SKF-compatible skills are listed and ranked. One command, one placeholder:
 
 ```bash
-npx skills@1.10.1 add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
+npx skills@~1.12.2 add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
 ```
 
-Keep the `@1.10.1` for now. Version 1.11.0 of the CLI, the latest on 2026-12-20, stops with `No valid skills found` on these paths, because this repo has symbolic links under `skills/`. Its fix is merged ([vercel-labs/skills#3130](https://github.com/vercel-labs/skills/issues/3130)) but not released yet. Don't install by name with `--skill` instead: for cocoindex that gave us 0.3.37, the oldest version here.
+Keep the `@~1.12.2`: it is the version we tested, or a later fix of 1.12. Version 1.11.0 of the CLI stops with `No valid skills found` on these paths, because this repo has symbolic links under `skills/`; version 1.12.1 fixed it ([vercel-labs/skills#3130](https://github.com/vercel-labs/skills/issues/3130)). Don't install by name with `--skill` instead: for cocoindex that gave us 0.3.37, the oldest version here.
 
 Replace `<SKILL>` with the path for the skill you want:
 
@@ -108,10 +108,10 @@ A correction at the same upstream commit keeps the version number, so nothing in
 To get the corrected copy, run this in your project, or with `-g` in place of `-p` if you installed it for all your projects:
 
 ```bash
-npx skills@1.10.1 update -p
+npx skills@~1.12.2 update -p
 ```
 
-With 1.11.0, `update -g` fails with `No matching skills found`, for the same reason `add` does.
+This also updates a copy you installed with 1.10.1, the version this page named before. With 1.11.0, `update -g` fails with `No matching skills found`, for the same reason `add` does.
 
 If you copied the folder by hand, copy it again. [The scores, including the points we lost](#the-scores-including-the-points-we-lost) says how each correction was found and checked.
 
