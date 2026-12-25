@@ -1,6 +1,6 @@
 # TRUST.md — How to verify Oh-My-Skills
 
-The [README](README.md) makes a single promise: every claim in every skill traces back to a commit SHA, and you can prove it in 60 seconds. This document is the long form — the scoring math, the disclosed gaps, and the deeper audit trails for readers who want to drill past the headline.
+The [README](README.md) makes a single promise: almost every documented export cites a file and a line at a pinned commit, and you can check it yourself in three steps. This document is the long form: the scoring math, the disclosed gaps, and the deeper audit trails for readers who want to drill past the headline.
 
 If you haven't read the README's [Don't trust us. Audit us.](README.md#dont-trust-us-audit-us) section yet, start there. This file picks up where it leaves off.
 

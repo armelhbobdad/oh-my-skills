@@ -4,7 +4,7 @@
 
 # Oh-My-Skills
 
-**The verified instruction files [Skill Forge](https://github.com/armelhbobdad/bmad-module-skill-forge) produces when you point it at real libraries. Nothing is made up — every line traces back to a commit SHA.**
+**The verified instruction files [Skill Forge](https://github.com/armelhbobdad/bmad-module-skill-forge) produces when you point it at real libraries. Almost every documented export cites its source file and line at a pinned commit, so you can check it yourself.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-4-f59e0b)](#the-four-skills-pinned)
@@ -22,7 +22,7 @@
 
 Your AI coding assistant doesn't read documentation. It pattern-matches against a snapshot of the internet from months ago, and then confidently writes code against functions that were deprecated two releases back. You find out after three stack traces and a trip to GitHub to read the source — which is where the assistant should have been looking all along.
 
-This repository is the antidote. Not more curation. **Compilation.** Each skill is built from a specific upstream commit, every documented symbol cites its source file and line with a tag that says how it was read (`[AST:]` when an ast-grep rule matched the definition, `[SRC:]` when the source was read by eye), and every claim can be audited against the upstream in under 60 seconds. When we're wrong, the test report says we're wrong.
+This repository is the antidote. Not more curation. **Compilation.** Each skill is built from a specific upstream commit, almost every documented export cites its source file and line with a tag that says how it was read (`[AST:]` when an ast-grep rule matched the definition, `[SRC:]` when the source was read by eye), and three steps take you from that citation to the upstream line. When a test finds us wrong, its report says so. When a later check does, [Corrected versions](#corrected-versions) says so.
 
 This repo is what [Skill Forge](https://github.com/armelhbobdad/bmad-module-skill-forge) produces. Four libraries today, all Deep-tier. **All four pass Skill Forge's test gate** on a strict test of the version that ships, run as Skill Forge designs it, with its subagents, cocoindex under 14.1.5, cognee under 14.1.6 and the other two under 14.1.4: Storybook and uitripled at **100%**, cocoindex at **99.15%** and cognee at **99%**, its one point lost to SKF Skill Check's token budget for its `SKILL.md` body. cognee was blocked under 7.0.0 and 8.0.0 by two false positives in Skill Forge's own comparison, which checked one documented function against another function of the same name; 9.0.0 compares each form with the declaration its own citation names ([bmad-module-skill-forge#918](https://github.com/armelhbobdad/bmad-module-skill-forge/issues/918)). Getting here took two rounds of fixes under Skill Forge 7.0.0 (a third for Storybook), one change under 8.0.0, under 9.0.0 fixes to all four skills and to cocoindex's brief, under 10.0.0 a fix round for three skills and, for uitripled, a fix for [#21](https://github.com/armelhbobdad/oh-my-skills/issues/21) and nine more errors a sweep found, and under 14.0.2 one repair to uitripled 0.1.0 and two to cognee 1.6.14 (below), each made by Skill Forge's own Update Skill from a test report: 14.0.2 no longer counts a name a skill writes only in an import line or as a bare mention as documented, and its first test found eight such names in uitripled (98.9%). Since then uitripled has moved to upstream's `05d18376` as skill version 0.1.1, through Update Skill, and its strict test passed at 100% as well. cognee has moved the same way to upstream's v1.6.14 (`4fb106d3`) as skill version 1.6.14: its first two strict tests were blocked, first by two reference files the update left giving `run_tasks_parallel` different return types, then by one table cell whose `search` and `recall` calls the judges and the split-body check read as leaving out the required `query_text`, and after two repairs Update Skill made from those reports, its third passed at 99%. Under Skill Forge 14.1.0, cognee moved on to v1.6.16 (`29f88df7`), which passed at 99% on its first strict test, and Storybook to v11.0.7 (`d8b372ae`), which took four strict tests: the first was blocked by three Critical and one High gap in four lines, the second passed, the third was blocked by one Critical gap in a line that fifteen earlier reports had passed, and the fourth, after Update Skill repaired that line, passed at 100%. Under Skill Forge 14.1.2, cocoindex moved to v1.4.0 (`e64f3d6b`): its first strict test was blocked by four Critical and two High gaps, two of the Critical ones false, and its second, after two Update Skill runs, passed at 99.15%. Under Skill Forge 14.1.4 we corrected the other three in place, at the same versions and upstream commits, and each passed a new strict test at the score it already had. Under Skill Forge 14.1.5 we corrected cocoindex the same way, with the same result. Under Skill Forge 14.1.6 we corrected cognee a second time, after a check against the source found 51 wrong or misleading statements that its passing test had not, and it passed again at 99%. The 7.0.0 tests, with the reviews and source sweeps of each round, found real errors in all four skills, from a decorator form that raises at runtime to defaults written on props their type requires, and we fixed each one against the pinned source. Each pass also rests on calls the reader or the judge makes where Skill Forge's rules leave the case open, which its report lists, and the judges still read some cases differently from one run to the next. Under 10.0.0 and 9.0.0 we published 100% for cocoindex, Storybook and uitripled and 99% for cognee; under 8.0.0, 100% for cocoindex, Storybook and uitripled, with cognee blocked; under 7.0.0, 100% for cocoindex and uitripled and 98.23% for Storybook; under 4.0.0, 100% for cocoindex and 99% for cognee, with the other two blocked. The receipts are below: so is the demo, the dare, and the points we lost.
 
@@ -52,7 +52,7 @@ import { fn } from 'storybook/test';
 import { useArgs } from 'storybook/preview-api';
 ```
 
-No hallucinations. No guesswork. Just real code, cited by file and line.
+No guesswork: the skill cites the file and line behind both names.
 
 ---
 
@@ -142,15 +142,15 @@ A skeptical reader is already comparing this repo to four things in their head. 
 | Audit trail                | `provenance-map.json` + report  | depends on server  | none                       | none             |
 | Runtime cost               | zero (markdown + JSON)          | a running process  | zero                       | zero             |
 | Staleness visible          | upstream commit date in README  | no                 | no                         | no               |
-| Falsifiable                | yes — three steps, 60 seconds   | rarely             | no                         | no               |
+| Checkable by a reader      | yes, in three steps             | rarely             | no                         | no               |
 
-The others aren't bad. They solve different problems. This repo solves exactly one: **the claim your agent is reading was true at a specific commit on a specific day, and you can prove it.**
+The others aren't bad. They solve different problems. This repo solves exactly one: **where a documented export comes from. The citation names a file and a line at one commit, and you can open it and check.**
 
 ---
 
 ## Don't trust us. Audit us.
 
-Pick any symbol in any skill. You can trace it to the exact line of upstream source in under 60 seconds. **We are not asking for your trust. We are handing you the tools to withdraw it.**
+Pick any export a skill documents. Three steps take you to its line in the upstream source. On 2026-12-24 the four provenance maps give a file and a line for 1,798 of the 1,800 exports they list; `Chunk` in oms-cocoindex and `RegistryItemType` in oms-uitripled have none yet. A citation shows where an export is defined, not that each sentence about it is right: [the scores](#the-scores-including-the-points-we-lost) say what our tests missed. **We are not asking for your trust. We are handing you the tools to withdraw it.**
 
 1. **Open `skills/<name>/<version>/<name>/metadata.json`** — note `source_commit` and `source_repo`. This is the anchor.
 2. **Open `forge-data/<name>/<version>/provenance-map.json`** — find your symbol. This is a real entry from `oms-cocoindex` v1.4.0; the line number is not rounded, the commit SHA is not illustrative:
@@ -276,7 +276,7 @@ The skill now also covers the two behaviors v1.6.16 changed. This time an indepe
 
 ## What happens when the library ships a new version?
 
-Skills are pinned to a **source commit**, not a floating tag. When upstream ships, we recompile and publish a new skill version alongside the old one. **Your existing install will never change its mind while you sleep.**
+Skills are pinned to a **source commit**, not a floating tag. When upstream ships, we recompile and publish a new skill version alongside the old one. Your install is a copy, and it stays as it is until you update it. The address in [Install](#install) follows `main`, so `npx skills update` brings in a correction we made to the same version. To rule that out too, put a commit's full 40-character SHA in place of `main` in that address: the CLI reads a shorter one as a branch name and stops. **Pinned to a commit, your install will never change its mind while you sleep**, not even when you run `update`.
 
 This is not a hypothetical: it is what already happened to `oms-cognee`, four times. Upstream `topoteretes/cognee` shipped v1.0.0 on top of the v0.5.8 surface this repo was originally compiled against, then v1.6.2, then v1.6.14, then v1.6.16. Each time we recompiled from the new commit and wrote the new skill version next to the old ones:
 
@@ -300,7 +300,7 @@ The [export manifest](skills/.export-manifest.json) records the full version his
 
 Skill Forge can do a lot of things. This repo deliberately ships the narrowest useful slice.
 
-- **No "official" authority claim.** All four skills are tagged `source_authority: community` in `metadata.json`. Only library maintainers can publish official skills through the [agentskills.io](https://agentskills.io) open-format ecosystem ([spec repo](https://github.com/agentskills/agentskills), Anthropic-maintained). **Authority is a costume; audit is a garment.** These are accurate community builds — audited, not blessed.
+- **No "official" authority claim.** All four skills follow the [agentskills.io](https://agentskills.io) open format ([spec repo](https://github.com/agentskills/agentskills), Anthropic-maintained) and are tagged `source_authority: community` in `metadata.json`. `official` is for the skills a library's own maintainers make, and we are not them. **Authority is a costume; audit is a garment.** These are community builds: audited, not blessed.
 - **No MCP server, no runtime.** Skills are plain markdown and JSON. No process to run, no port to open, no dependency to manage. Your assistant reads them like any other file in the repo. If you want runtime doc-fetch, use an MCP server — this repo solves a different problem: reproducible, version-controlled, **grep-able** context.
 - **No "curated" anything.** Every awesome-list on GitHub is curated. Curation is trust-by-vibes. What this repo ships is **compilation** — extracted from the source at a pinned commit, tested against it, shipped with a receipt. *The skills are the demo; the pipeline is the moat.*
 - **No silent updates.** A skill version never moves to another upstream commit. We may correct the version that ships in place, and git history holds each change; the copy you installed stays as it is until you update it. [Corrected versions](#corrected-versions) says which copies need that.
@@ -364,7 +364,7 @@ Apache-2.0 — see [LICENSE](LICENSE).
 
 ---
 
-> Four libraries. Every line traceable. Every test report showing its own scars. Fork the repo, pick a symbol, break the claim — or send this to the teammate still debugging yesterday's hallucination.
+> Four libraries. Exports cited by file and line. Every test report showing its own scars. Fork the repo, pick a symbol, break the claim, or send this to the teammate still debugging yesterday's hallucination.
 
 [![Contributors](https://contrib.rocks/image?repo=armelhbobdad/oh-my-skills)](https://github.com/armelhbobdad/oh-my-skills/graphs/contributors)
 
