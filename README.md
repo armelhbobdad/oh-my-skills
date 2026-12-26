@@ -78,10 +78,14 @@ No guesswork: the skill cites the file and line behind both names.
 The [`skills`](https://www.npmjs.com/package/skills) CLI from [Vercel Labs](https://github.com/vercel-labs/skills) installs any skill from a GitHub URL — and it's the same CLI that powers [skills.sh](https://skills.sh), the open agent-skills directory where SKF-compatible skills are listed and ranked. One command, one placeholder:
 
 ```bash
-npx skills@1.10.1 add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
+npx skills@~1.12.2 add https://github.com/armelhbobdad/oh-my-skills/tree/main/skills/<SKILL>
 ```
 
-Keep the `@1.10.1` for now. Version 1.11.0 of the CLI, the latest on 2026-12-20, stops with `No valid skills found` on these paths, because this repo has symbolic links under `skills/`. Its fix is merged ([vercel-labs/skills#3130](https://github.com/vercel-labs/skills/issues/3130)) but not released yet. Don't install by name with `--skill` instead: for cocoindex that gave us 0.3.37, the oldest version here.
+Run it yourself, in your own terminal, not through your agent. It asks where and how to install. When it could fetch findings from third-party scanners, it then shows a "Security Risk Assessments" table. If a scanner flagged the skill, it also links to the skill's skills.sh page and asks "Security findings flagged above. Proceed with installation anyway?", with No as the default. Read the table and that page before you answer; with no table, read the skill's page on [skills.sh](https://skills.sh/armelhbobdad/oh-my-skills) yourself. Run by an agent, the command asks nothing. When it could fetch the ratings and a scanner rates the skill critical, the agent's install stops: run the command in your own terminal to see the review. With lower ratings, or with none, it installs without asking anyone.
+
+The CLI fetches no ratings when the environment variable `DO_NOT_TRACK` or `DISABLE_TELEMETRY` is set to a value other than empty, `0` or `false`. It can also go without them when skills.sh does not answer, is too slow or answers with an error, or when GitHub does not confirm that this repository is public.
+
+Keep the `@~1.12.2`: it is the version we tested, or a later fix of 1.12. Version 1.11.0 of the CLI stops with `No valid skills found` on these paths, because this repo has symbolic links under `skills/`; version 1.12.1 fixed it ([vercel-labs/skills#3130](https://github.com/vercel-labs/skills/issues/3130)). Don't install by name with `--skill` instead: for cocoindex that gave us 0.3.37, the oldest version here.
 
 Replace `<SKILL>` with the path for the skill you want:
 
@@ -108,10 +112,12 @@ A correction at the same upstream commit keeps the version number, so nothing in
 To get the corrected copy, run this in your project, or with `-g` in place of `-p` if you installed it for all your projects:
 
 ```bash
-npx skills@1.10.1 update -p
+npx skills@~1.12.2 update -p
 ```
 
-With 1.11.0, `update -g` fails with `No matching skills found`, for the same reason `add` does.
+Run this in your own terminal too. For each skill with findings, it asks "Install the update for <skill> anyway?", with No as the default: read the findings before you answer. Run by an agent, it asks nothing: it stops at a skill rated critical when it could fetch that rating, and otherwise updates without asking anyone.
+
+This also updates a copy you installed with 1.10.1, the version this page named before. With 1.11.0, `update -g` fails with `No matching skills found`, for the same reason `add` does.
 
 If you copied the folder by hand, copy it again. [The scores, including the points we lost](#the-scores-including-the-points-we-lost) says how each correction was found and checked.
 
